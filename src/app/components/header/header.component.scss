@@ -1,0 +1,327 @@
+
+// Brand colors
+$dark-green: #1d2b29;
+$lime: #d9f47b;
+$underline: #315b4a;
+$border: #dce3d8;
+$white: #ffffff;
+
+:host {
+  display: block;
+}
+
+.site-header {
+  width: 100%;
+  background: $white;
+  border-bottom: 1px solid #f1f1f1;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.header-container {
+  max-width: 1650px;
+  min-height: 116px;
+  padding: 0 32px;
+  margin: auto;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+
+// Logo
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: $dark-green;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 61px;
+  height: 61px;
+  background: $dark-green;
+  color: $lime;
+  border-radius: 16px;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.logo-arrow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+}
+
+// Navigation
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+
+  a {
+    position: relative;
+    color: $dark-green;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 12px 0;
+    transition: color 0.3s ease;
+  }
+
+  // Dynamic underline
+  a:not(.lab-button)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 100%;
+    height: 3px;
+    background: $underline;
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  // Underline on active and hover
+  a:not(.lab-button).active::after,
+  a:not(.lab-button):hover::after {
+    transform: scaleX(1);
+  }
+
+  a.active {
+    color: $underline;
+  }
+}
+
+// Request counter
+.requests-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.request-count {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 50px;
+  background: #f4f6f3;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// Laboratory button
+.navbar .lab-button {
+  min-height: 58px;
+  padding: 0 23px;
+  border: 1px solid $border;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  &:hover {
+    background: #f7faef;
+    border-color: $lime;
+  }
+}
+
+.external-arrow {
+  font-size: 18px;
+}
+
+// Hamburger button
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: $dark-green;
+    transition: all 0.3s ease;
+  }
+
+  &.open {
+    span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+}
+
+// Tablet
+@media (max-width: 1250px) {
+  .navbar {
+    gap: 20px;
+
+    a {
+      font-size: 15px;
+    }
+  }
+
+  .brand-name {
+    font-size: 32px;
+  }
+
+  .navbar .lab-button {
+    gap: 12px;
+    padding: 0 15px;
+  }
+}
+
+// Mobile
+@media (max-width: 992px) {
+  .header-container {
+    min-height: 82px;
+    padding: 0 20px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .logo-text {
+    font-size: 24px;
+  }
+
+  .brand-name {
+    font-size: 28px;
+  }
+
+  .brand-tagline {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: $white;
+    padding: 16px 20px 24px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    &.menu-open {
+      display: flex;
+    }
+
+    a {
+      font-size: 16px;
+      padding: 15px 10px;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    a:not(.lab-button)::after {
+      bottom: 4px;
+      width: 100%;
+    }
+
+    .requests-link {
+      justify-content: flex-start;
+    }
+
+    .lab-button {
+      margin-top: 16px;
+      min-height: 50px;
+      justify-content: space-between;
+      border: 1px solid $border;
+      border-radius: 10px;
+      padding: 0 16px;
+    }
+  }
+}
+
+// Small mobile
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0 14px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .brand-tagline {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}

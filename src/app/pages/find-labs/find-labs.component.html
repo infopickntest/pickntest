@@ -1,0 +1,124 @@
+
+<section class="find-labs-section">
+  <div class="find-labs-container">
+
+    <!-- Section Heading -->
+    <div class="section-heading">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        FIND LOCAL EXPERTISE
+      </div>
+
+      <h1>A lab that fits your project.</h1>
+
+      <p>
+        Choose your city and test, refine the results,
+        then compare up to three laboratories.
+      </p>
+    </div>
+
+    <!-- Search Form -->
+    <form
+      class="search-panel"
+      (ngSubmit)="findLabs()"
+    >
+
+      <!-- City -->
+      <div class="search-field city-field">
+        <label for="projectCity">
+          PROJECT CITY
+        </label>
+
+        <select
+          id="projectCity"
+          name="projectCity"
+          [(ngModel)]="selectedCity"
+        >
+          <option
+            *ngFor="let city of cities"
+            [value]="city"
+          >
+            {{ city }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Test -->
+      <div class="search-field test-field">
+        <label for="testType">
+          WHAT DO YOU NEED TO TEST?
+        </label>
+
+        <select
+          id="testType"
+          name="testType"
+          [(ngModel)]="selectedTest"
+        >
+          <option
+            *ngFor="let test of testTypes"
+            [value]="test"
+          >
+            {{ test }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Keyword -->
+      <div class="search-field keyword-field">
+        <label for="searchKeyword">
+          LAB, AREA OR KEYWORD
+        </label>
+
+        <input
+          id="searchKeyword"
+          type="text"
+          name="searchKeyword"
+          [(ngModel)]="searchKeyword"
+          placeholder="e.g. Hingna, soil"
+        />
+      </div>
+
+      <!-- Search Button -->
+      <button
+        type="submit"
+        class="find-button"
+      >
+        <span>Find labs</span>
+        <span class="arrow">↗</span>
+      </button>
+
+    </form>
+
+    <!-- Material Categories -->
+    <div class="material-filter">
+
+      <span class="filter-label">
+        Browse by material
+      </span>
+
+      <div class="material-list">
+
+        <button
+          type="button"
+          class="material-chip"
+          *ngFor="let material of materials"
+          [class.active]="selectedMaterial === material.name"
+          [attr.aria-pressed]="selectedMaterial === material.name"
+          (click)="selectMaterial(material.name)"
+        >
+          <span class="material-icon">
+            {{ material.icon }}
+          </span>
+
+          <span>{{ material.name }}</span>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+
+</section>
+
+<app-lab-results></app-lab-results>

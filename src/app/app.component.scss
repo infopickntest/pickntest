@@ -1,0 +1,11 @@
+.page-content {
+  padding-top: 117px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+@media (max-width: 992px) {
+  .page-content {
+    padding-top: 83px;
+  }
+}

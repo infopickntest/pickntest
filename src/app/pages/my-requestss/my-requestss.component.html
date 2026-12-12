@@ -1,0 +1,169 @@
+
+<header class="workspace-header">
+  <div class="container">
+    <p class="eyebrow">
+      <span aria-hidden="true"></span>
+      YOUR DEMO WORKSPACE
+    </p>
+
+    <h1>Every request, in one place.</h1>
+
+    <p class="header-description">
+      Your simulated quotes and lab applications are saved on this
+      device for you to explore.
+    </p>
+  </div>
+</header>
+
+<section class="requests-section" aria-label="My demo requests">
+  <div class="container">
+
+    <div class="request-toolbar">
+      <p class="request-count" role="status">
+        {{ requests.length }}
+        {{ requests.length === 1 ? 'demo request' : 'demo requests' }}
+        · Contact details and project notes are not stored.
+      </p>
+
+      <button
+        type="button"
+        class="clear-history-link"
+        *ngIf="requests.length > 0"
+        (click)="openClearModal()">
+        Clear demo history
+      </button>
+    </div>
+
+    <p class="storage-message" *ngIf="storageMessage">
+      {{ storageMessage }}
+    </p>
+
+    <div class="empty-state" *ngIf="requests.length === 0">
+      <h2>Your next test starts with a lab.</h2>
+
+      <p>
+        Try a quote request and it will appear here with a demo reference.
+        No lab will be contacted.
+      </p>
+
+      <a class="primary-button" routerLink="/find-labs">
+        Find a testing lab
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="request-list" *ngIf="requests.length > 0">
+
+      <article
+        class="request-card"
+        *ngFor="let request of requests; trackBy: trackByRequest">
+
+        <div class="request-heading">
+          <div>
+            <p class="request-reference">
+              {{ request.reference }}
+            </p>
+
+            <h2>{{ request.title }}</h2>
+          </div>
+
+          <span class="status-badge">Demo saved</span>
+        </div>
+
+        <dl class="request-details">
+          <div>
+            <dt>Request type</dt>
+            <dd>
+              {{ request.type === 'quote' ? 'Quote request' : 'Lab application' }}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Laboratory</dt>
+            <dd>{{ request.labName || 'Not selected' }}</dd>
+          </div>
+
+          <div>
+            <dt>City</dt>
+            <dd>{{ request.city || 'Not specified' }}</dd>
+          </div>
+
+          <div>
+            <dt>Created</dt>
+            <dd>{{ request.createdAt | date:'dd MMM yyyy' }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <a class="primary-button" routerLink="/find-labs">
+        Find another testing lab
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <p class="storage-note">
+      Demo summaries persist only in this browser. Clearing browser storage
+      removes them. They are not live bookings and cannot be tracked by
+      real laboratories.
+    </p>
+
+  </div>
+</section>
+
+<!-- Clear demo history confirmation modal -->
+<div
+  class="clear-modal-overlay"
+  *ngIf="showClearModal"
+  (click)="closeClearModal()">
+
+  <div
+    class="clear-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clear-modal-title"
+    (click)="$event.stopPropagation()">
+
+    <div class="clear-modal-header">
+      <div>
+        <p class="modal-eyebrow">9KLAB · DEMO</p>
+
+        <h2 id="clear-modal-title">
+          Clear your demo history?
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        aria-label="Close dialog"
+        (click)="closeClearModal()">
+        &times;
+      </button>
+    </div>
+
+    <div class="clear-modal-body">
+      <p>
+        This removes
+        <strong>{{ requests.length }}</strong>
+        simulated request summaries from this browser.
+      </p>
+    </div>
+
+    <div class="clear-modal-footer">
+      <button
+        type="button"
+        class="keep-history-btn"
+        (click)="closeClearModal()">
+        Keep history
+      </button>
+
+      <button
+        type="button"
+        class="confirm-clear-btn"
+        (click)="clearDemoHistory()">
+        Clear demo history
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<!-- Introduction and steps -->
+<section class="journey-section" aria-labelledby="journeyTitle">
+  <div class="container">
+
+    <header class="page-heading">
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        YOUR TESTING JOURNEY
+      </p>
+
+      <h1 id="journeyTitle">
+        A clearer path to material quality.
+      </h1>
+
+      <p class="subtitle">
+        Built for site engineers, quality teams, contractors and project owners.
+      </p>
+    </header>
+
+    <div class="steps-section">
+      <p class="section-label">LESS SEARCHING. MORE BUILDING.</p>
+
+      <h2>From material to clarity, in three steps.</h2>
+
+      <ol class="steps-grid">
+        <li class="step-card" *ngFor="let step of steps">
+          <div class="step-top">
+            <span>{{ step.number }}</span>
+
+            <svg
+              class="step-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <g *ngIf="step.icon === 'search'">
+                <circle cx="10" cy="10" r="6"></circle>
+                <path d="m15 15 5 5"></path>
+              </g>
+
+              <g *ngIf="step.icon === 'compare'">
+                <path d="M4 7h16m-5-5 5 5-5 5"></path>
+                <path d="M20 17H4m5-5-5 5 5 5"></path>
+              </g>
+
+              <g *ngIf="step.icon === 'request'">
+                <path d="M6 18 18 6M12 6h6v6"></path>
+              </g>
+            </svg>
+          </div>
+
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ and laboratory CTA -->
+<section class="information-section" aria-labelledby="faqTitle">
+  <div class="container">
+
+    <div class="faq-section">
+      <h2 id="faqTitle">A few things to know.</h2>
+
+      <div class="faq-list">
+        <article
+          class="faq-item"
+          *ngFor="let faq of faqs; let i = index"
+        >
+          <h3>
+            <button
+              type="button"
+              class="faq-toggle"
+              [id]="'faq-button-' + i"
+              [attr.aria-expanded]="activeFaqIndex === i"
+              [attr.aria-controls]="'faq-panel-' + i"
+              (click)="toggleFaq(i)"
+            >
+              <span class="faq-arrow" aria-hidden="true">
+                {{ activeFaqIndex === i ? '▾' : '▸' }}
+              </span>
+
+              <span>{{ faq.question }}</span>
+            </button>
+          </h3>
+
+          <div
+            class="faq-answer"
+            [id]="'faq-panel-' + i"
+            [attr.aria-labelledby]="'faq-button-' + i"
+            [hidden]="activeFaqIndex !== i"
+          >
+            <p>{{ faq.answer }}</p>
+          </div>
+        </article>
+      </div>
+
+      <a class="explore-button" routerLink="/find-labs">
+        Explore local labs
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <aside class="lab-cta" aria-labelledby="labCtaTitle">
+      <div class="cta-content">
+        <p class="cta-label">FOR TESTING LABORATORIES</p>
+
+        <h2 id="labCtaTitle">
+          Your expertise. More discoverable.
+        </h2>
+
+        <p class="cta-description">
+          Showcase your capabilities to the construction teams that need them.
+        </p>
+      </div>
+
+      <a class="join-button" routerLink="/for-laboratories">
+        Join the lab network
+        <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+
+  </div>
+</section>

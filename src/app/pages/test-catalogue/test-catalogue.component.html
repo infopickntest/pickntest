@@ -1,0 +1,129 @@
+<!-- Heading -->
+<header class="catalogue-banner">
+  <div class="container">
+    <div class="eyebrow">
+      <span aria-hidden="true"></span>
+      THE TEST CATALOGUE
+    </div>
+
+    <h1>Know what you're testing.</h1>
+
+    <p>
+      Common tests, clear descriptions, and indicative costs
+      to help you plan your project.
+    </p>
+  </div>
+</header>
+
+<!-- Catalogue -->
+<section class="catalogue-section" aria-label="Construction material tests">
+  <div class="container">
+
+    <!-- Notice -->
+    <aside class="notice">
+      All prices and timelines shown are illustrative, not market quotes.
+      Confirm methods, sample quantity, test age and acceptance criteria
+      with your chosen laboratory. Curing and preparation time may be additional.
+    </aside>
+
+    <!-- Filters -->
+    <div class="toolbar">
+      <div
+        class="category-list"
+        role="group"
+        aria-label="Filter tests by material"
+      >
+        <button
+          *ngFor="let category of categories"
+          type="button"
+          [class.active]="selectedCategory === category"
+          [attr.aria-pressed]="selectedCategory === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      </div>
+
+      <div class="search-field">
+        <label for="testSearch" class="sr-only">
+          Search a test or material
+        </label>
+
+        <input
+          id="testSearch"
+          type="search"
+          placeholder="Search a test or material..."
+          [value]="searchText"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Count -->
+    <p class="result-count" role="status">
+      {{ filteredTests.length }} common construction material
+      {{ filteredTests.length === 1 ? 'test' : 'tests' }}
+    </p>
+
+    <!-- Cards -->
+    <div class="test-grid">
+      <article
+        class="test-card"
+        *ngFor="let test of filteredTests; trackBy: trackByTest"
+      >
+        <div class="test-icon" aria-hidden="true">
+          {{ test.icon }}
+        </div>
+
+        <p class="test-category">
+          {{ test.category }}
+        </p>
+
+        <h2>{{ test.name }}</h2>
+
+        <p class="test-description">
+          {{ test.description }}
+        </p>
+
+        <div class="test-meta">
+          <div class="price">
+            <strong>{{ test.price }}</strong>
+            <span>Illustrative range · confirm with lab</span>
+          </div>
+
+          <div class="turnaround">
+            <span>{{ test.days }} working days*</span>
+            <small>Typical demo estimate</small>
+          </div>
+        </div>
+
+        <details class="sample-guidance">
+          <summary>Sample guidance &amp; timing</summary>
+
+          <p>{{ test.guidance }}</p>
+        </details>
+
+        <a
+          class="find-button"
+          routerLink="/find-labs"
+          [queryParams]="{ test: test.name }"
+          [attr.aria-label]="'Find labs for ' + test.name"
+        >
+          Find labs for this test
+          <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    </div>
+
+    <!-- No results -->
+    <div class="empty-state" *ngIf="filteredTests.length === 0">
+      <h2>No matching tests found</h2>
+      <p>Try another keyword or choose a different category.</p>
+
+      <button type="button" (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+  </div>
+</section>

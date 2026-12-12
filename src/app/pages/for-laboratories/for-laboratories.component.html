@@ -1,0 +1,425 @@
+
+<section class="lab-page">
+
+  <!-- Hero Section -->
+  <section class="lab-banner">
+    <div class="container">
+      <div class="banner-content">
+        <span class="eyebrow">GROW WITH 9KLAB</span>
+        <h1>Bring Your Laboratory to the Right Customers.</h1>
+        <p>
+          Join the 9KLab network and connect with engineers,
+          contractors, builders and construction professionals
+          looking for reliable material testing services.
+        </p>
+        <a href="#lab-registration" class="banner-btn">
+          Register Your Laboratory
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="section-heading">
+        <span>WHY JOIN 9KLAB?</span>
+        <h2>Grow Your Laboratory Business</h2>
+        <p>Make your laboratory easier to discover.</p>
+      </div>
+
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">⌕</div>
+          <h3>More Visibility</h3>
+          <p>Help customers discover your laboratory and testing capabilities.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">↗</div>
+          <h3>New Enquiries</h3>
+          <p>Connect with construction professionals seeking testing services.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>Better Reach</h3>
+          <p>Showcase your laboratory's services and capabilities in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Section -->
+  <section class="registration-section" id="lab-registration">
+    <div class="container registration-layout">
+
+      <!-- Left Information -->
+      <div class="registration-info">
+        <span class="eyebrow">LABORATORY PARTNERSHIP</span>
+
+        <h2>Let's Grow Together.</h2>
+
+        <p>
+          Register your laboratory with 9KLab to make your
+          testing services easier to find.
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <span class="info-check">✓</span>
+            <div>
+              <h4>Showcase Your Services</h4>
+              <p>Display your available material testing categories.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-check">✓</span>
+            <div>
+              <h4>Reach Relevant Customers</h4>
+              <p>Get discovered by construction industry professionals.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-check">✓</span>
+            <div>
+              <h4>Simple Registration</h4>
+              <p>Share your laboratory details through one form.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice-card">
+          <strong>Important Information</strong>
+          <p>
+            Submitting this form does not automatically verify
+            your laboratory or grant NABL accreditation.
+            Verification is required before actual onboarding.
+          </p>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="registration-card">
+
+        <div class="form-heading">
+          <span class="eyebrow">JOIN OUR NETWORK</span>
+          <h2>Laboratory Registration</h2>
+          <p>Fill in your laboratory details to get started.</p>
+        </div>
+
+        <form [formGroup]="labForm" (ngSubmit)="onSubmit()">
+
+          <!-- Laboratory Details -->
+          <div class="form-section-title">
+            <span>01</span>
+            <h3>Laboratory Information</h3>
+          </div>
+
+          <div class="form-group">
+            <label>Laboratory Name <span>*</span></label>
+            <input
+              type="text"
+              formControlName="labName"
+              placeholder="Enter laboratory name"
+              [class.invalid]="isInvalid('labName')"
+            />
+            <small class="error" *ngIf="isInvalid('labName')">
+              Please enter a valid laboratory name.
+            </small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City <span>*</span></label>
+              <select formControlName="city"
+                [class.invalid]="isInvalid('city')">
+                <option value="">Select city</option>
+                <option *ngFor="let city of cities" [value]="city">
+                  {{ city }}
+                </option>
+              </select>
+              <small class="error" *ngIf="isInvalid('city')">
+                Please select a city.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Area / Location <span>*</span></label>
+              <input
+                type="text"
+                formControlName="area"
+                placeholder="Enter area"
+                [class.invalid]="isInvalid('area')"
+              />
+              <small class="error" *ngIf="isInvalid('area')">
+                Please enter the area.
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Complete Laboratory Address <span>*</span></label>
+            <textarea
+              rows="3"
+              formControlName="address"
+              placeholder="Enter complete laboratory address"
+              [class.invalid]="isInvalid('address')">
+            </textarea>
+            <small class="error" *ngIf="isInvalid('address')">
+              Please enter laboratory address.
+            </small>
+          </div>
+
+          <!-- Accreditation -->
+          <div class="form-section-title">
+            <span>02</span>
+            <h3>Accreditation Details</h3>
+          </div>
+
+          <div class="form-group">
+            <label>Laboratory Accreditation <span>*</span></label>
+
+            <div class="radio-options">
+              <label class="radio-card">
+                <input
+                  type="radio"
+                  formControlName="accreditation"
+                  value="NABL Accredited"
+                />
+                <span>
+                  <strong>NABL Accredited</strong>
+                  <small>Accredited laboratory</small>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input
+                  type="radio"
+                  formControlName="accreditation"
+                  value="Non-NABL"
+                />
+                <span>
+                  <strong>Non-NABL</strong>
+                  <small>Non-accredited laboratory</small>
+                </span>
+              </label>
+            </div>
+
+            <small class="error" *ngIf="isInvalid('accreditation')">
+              Please select accreditation status.
+            </small>
+          </div>
+
+          <div class="form-group"
+            *ngIf="labForm.get('accreditation')?.value === 'NABL Accredited'">
+            <label>NABL Certificate Number</label>
+            <input
+              type="text"
+              formControlName="certificate"
+              placeholder="Enter certificate number"
+            />
+          </div>
+
+          <!-- Capabilities -->
+          <div class="form-section-title">
+            <span>03</span>
+            <h3>Testing Capabilities</h3>
+          </div>
+
+          <p class="field-description">
+            Select all the testing services available in your laboratory.
+          </p>
+
+          <div class="capability-grid">
+            <label class="capability-option"
+              *ngFor="let capability of capabilities">
+              <input
+                type="checkbox"
+                [checked]="isCapabilitySelected(capability)"
+                (change)="onCapabilityChange($event, capability)"
+              />
+              <span>{{ capability }}</span>
+            </label>
+          </div>
+
+          <small class="error" *ngIf="submitted && selectedCapabilities.length === 0">
+            Please select at least one testing capability.
+          </small>
+
+          <!-- Logistics -->
+          <div class="form-section-title">
+            <span>04</span>
+            <h3>Sample Collection</h3>
+          </div>
+
+          <div class="form-group">
+            <label>Sample Pickup Facility <span>*</span></label>
+
+            <div class="radio-options">
+              <label class="radio-card">
+                <input
+                  type="radio"
+                  formControlName="pickup"
+                  value="Available"
+                />
+                <span>
+                  <strong>Available</strong>
+                  <small>Pickup facility available</small>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input
+                  type="radio"
+                  formControlName="pickup"
+                  value="Not Available"
+                />
+                <span>
+                  <strong>Not Available</strong>
+                  <small>Customer delivers samples</small>
+                </span>
+              </label>
+            </div>
+
+            <small class="error" *ngIf="isInvalid('pickup')">
+              Please select pickup availability.
+            </small>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="form-section-title">
+            <span>05</span>
+            <h3>Contact Information</h3>
+          </div>
+
+          <div class="form-group">
+            <label>Contact Person Name <span>*</span></label>
+            <input
+              type="text"
+              formControlName="contactName"
+              placeholder="Enter contact person's name"
+              [class.invalid]="isInvalid('contactName')"
+            />
+            <small class="error" *ngIf="isInvalid('contactName')">
+              Please enter contact person name.
+            </small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mobile Number <span>*</span></label>
+              <input
+                type="tel"
+                formControlName="mobile"
+                maxlength="10"
+                placeholder="10-digit mobile number"
+                [class.invalid]="isInvalid('mobile')"
+              />
+              <small class="error" *ngIf="isInvalid('mobile')">
+                Enter a valid 10-digit mobile number.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Email Address <span>*</span></label>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="example@email.com"
+                [class.invalid]="isInvalid('email')"
+              />
+              <small class="error" *ngIf="isInvalid('email')">
+                Enter a valid email address.
+              </small>
+            </div>
+          </div>
+
+          <!-- Consent -->
+          <div class="consent-box">
+            <label>
+              <input type="checkbox" formControlName="consent" />
+              <span>
+                I confirm that the information provided is accurate
+                and agree to be contacted by 9KLab regarding laboratory
+                onboarding and verification.
+              </span>
+            </label>
+          </div>
+
+          <small class="error" *ngIf="isInvalid('consent')">
+            Please accept the declaration before submitting.
+          </small>
+
+          <div class="form-error" *ngIf="submitError">
+            {{ submitError }}
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Submitting...' : 'Submit Laboratory Application' }}
+            <span>↗</span>
+          </button>
+
+          <p class="form-footer">
+            Your details will be used for laboratory onboarding purposes.
+          </p>
+
+        </form>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- SUCCESS / DEMO MODAL -->
+<div class="modal-overlay" *ngIf="showSuccessModal"
+  (click)="closeSuccessModal()">
+
+  <div class="success-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">SIMULATION COMPLETE</span>
+        <h2>Your demo application is ready.</h2>
+      </div>
+
+      <button type="button" class="close-btn"
+        (click)="closeSuccessModal()">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="success-icon">✓</div>
+
+      <h1>Welcome to the next step.</h1>
+
+      <p class="lab-details">
+        {{ submittedLab?.labName }} · {{ submittedLab?.city }}
+      </p>
+
+      <div class="reference-box">
+        <strong>Demo reference: {{ submittedLab?.reference }}</strong>
+      </div>
+
+      <p class="demo-disclaimer">
+        No real application was sent or listing created.
+        Only your laboratory name, city and capability categories
+        were saved in this browser. Real onboarding would require verification.
+      </p>
+
+      <button type="button" class="view-applications-btn"
+        (click)="viewDemoApplications()">
+        View demo applications
+        <span>↗</span>
+      </button>
+
+    </div>
+  </div>
+</div>

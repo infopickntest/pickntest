@@ -1,0 +1,455 @@
+$primary: #20312d;
+$accent: #315e50;
+$muted: #697874;
+$background: #f5f7f2;
+$border: #d4dece;
+$lime: #d8ef8c;
+$white: #ffffff;
+
+:host {
+  display: block;
+  color: $primary;
+  background: $white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.container {
+  width: calc(100% - 64px);
+  max-width: 1650px;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  &:focus-visible {
+    outline: 3px solid #81ad98;
+    outline-offset: 4px;
+  }
+}
+
+/* Introduction */
+
+.journey-section {
+  padding: 56px 0 88px;
+  background: $background;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: $accent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1.8px;
+}
+
+.eyebrow-line {
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+  background: $accent;
+}
+
+.page-heading {
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(32px, 3vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: $muted;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+}
+
+/* Three steps */
+
+.steps-section {
+  margin-top: 132px;
+
+  > h2 {
+    margin: 0 0 44px;
+    font-size: clamp(26px, 2.4vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+  }
+}
+
+.section-label {
+  margin: 0 0 20px;
+  color: $accent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 70px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-card {
+  min-width: 0;
+  padding-top: 24px;
+  border-top: 1px solid #c7d5bd;
+
+  h3 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+  }
+
+  > p {
+    margin: 0;
+    color: $muted;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 42px;
+  color: $accent;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.step-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* FAQ */
+
+.information-section {
+  padding: 64px 0 120px;
+  border-bottom: 1px solid $border;
+  background: $white;
+}
+
+.faq-section {
+  max-width: 1200px;
+
+  > h2 {
+    margin: 0 0 48px;
+    font-size: 42px;
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+  }
+}
+
+.faq-item {
+  border-top: 1px solid $border;
+
+  h3 {
+    margin: 0;
+    font-size: inherit;
+  }
+}
+
+.faq-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: transparent;
+  color: $primary;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.faq-arrow {
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 0 0 24px;
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
+
+.explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 52px;
+  margin-top: 36px;
+  padding: 16px 24px;
+  border-radius: 7px;
+  background: $primary;
+  color: $white;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  &:hover {
+    background: $accent;
+  }
+}
+
+/* Laboratory CTA */
+
+.lab-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 88px;
+  padding: 48px 56px;
+  border-radius: 18px;
+  background: $primary;
+  color: $white;
+}
+
+.cta-content {
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    line-height: 1.25;
+    letter-spacing: -1px;
+  }
+}
+
+.cta-label {
+  margin: 0 0 20px;
+  color: $lime;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+}
+
+.cta-description {
+  margin: 0;
+  color: #d4ded5;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.join-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 16px 24px;
+  border-radius: 7px;
+  background: $lime;
+  color: $primary;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  &:hover {
+    background: #e4f6b3;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .journey-section {
+    padding: 48px 0 64px;
+  }
+
+  .steps-section {
+    margin-top: 88px;
+  }
+
+  .steps-grid {
+    gap: 32px;
+  }
+
+  .step-card {
+    h3 {
+      font-size: 23px;
+    }
+
+    > p {
+      font-size: 16px;
+    }
+  }
+
+  .information-section {
+    padding: 48px 0 72px;
+  }
+
+  .faq-section > h2 {
+    font-size: 34px;
+  }
+
+  .lab-cta {
+    padding: 36px;
+  }
+
+  .cta-content h2 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .journey-section {
+    padding: 36px 0 44px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+
+  .page-heading {
+    h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+    }
+  }
+
+  .steps-section {
+    margin-top: 56px;
+
+    > h2 {
+      margin-bottom: 28px;
+      font-size: 28px;
+      letter-spacing: -0.8px;
+    }
+  }
+
+  .section-label {
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .step-card {
+    padding-top: 18px;
+
+    h3 {
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+  }
+
+  .step-top {
+    margin-bottom: 24px;
+  }
+
+  .information-section {
+    padding: 36px 0 48px;
+  }
+
+  .faq-section > h2 {
+    margin-bottom: 28px;
+    font-size: 28px;
+    letter-spacing: -0.7px;
+  }
+
+  .faq-toggle {
+    gap: 10px;
+    padding: 20px 0;
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    padding-bottom: 20px;
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+  .explore-button {
+    margin-top: 24px;
+  }
+
+  .lab-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 28px 24px;
+    border-radius: 12px;
+  }
+
+  .cta-label {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+
+  .cta-content h2 {
+    font-size: 28px;
+  }
+
+  .cta-description {
+    font-size: 14px;
+  }
+
+  .join-button {
+    width: 100%;
+  }
+}

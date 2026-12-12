@@ -1,0 +1,847 @@
+<div id="lab-results" class="lab-results-page">
+  <div class="page-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">YOUR LAB SHORTLIST</p>
+
+        <h1>Suitable labs, side by side.</h1>
+
+        <p class="subtitle">
+          Compare capabilities, indicative cost and sample logistics
+          before requesting a quote.
+        </p>
+      </div>
+
+      <a routerLink="/test-catalogue" class="catalogue-link">
+        Not sure which test? Explore catalogue
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="content-layout">
+
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar">
+        <div class="filter-heading">
+          <h3>Refine your search</h3>
+
+          <button type="button" (click)="resetFilters()">
+            Reset
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label for="material">Material category</label>
+
+          <select
+            id="material"
+            [(ngModel)]="selectedMaterial"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All materials</option>
+
+            <option *ngFor="let item of materials" [value]="item">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="price">Indicative cost / unit</label>
+
+          <select
+            id="price"
+            [(ngModel)]="selectedPrice"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="all">Any price</option>
+            <option value="500">Under ₹500</option>
+            <option value="1000">Under ₹1,000</option>
+            <option value="2000">Under ₹2,000</option>
+          </select>
+        </div>
+
+        <div class="filter-group preferences">
+          <p>Lab preferences</p>
+
+          <label class="check-option">
+            <input
+              type="checkbox"
+              [(ngModel)]="nablOnly"
+              (ngModelChange)="applyFilters()"
+            />
+            Declared NABL (demo)
+          </label>
+
+          <label class="check-option">
+            <input
+              type="checkbox"
+              [(ngModel)]="pickupOnly"
+              (ngModelChange)="applyFilters()"
+            />
+            Sample pickup offered
+          </label>
+
+          <label class="check-option">
+            <input
+              type="checkbox"
+              [(ngModel)]="priorityOnly"
+              (ngModelChange)="applyFilters()"
+            />
+            Priority service offered
+          </label>
+        </div>
+
+        <div class="filter-note">
+          Demo declarations only. Actual accreditation validity,
+          test scope and pickup coverage must be verified before
+          a real booking.
+        </div>
+      </aside>
+
+      <!-- Main Results -->
+      <main class="results-content">
+        <div class="results-toolbar">
+          <span>{{ filteredLabs.length }} demo labs in Nagpur</span>
+
+          <div class="sort-box">
+            <label for="sort">Sort by</label>
+
+            <select
+              id="sort"
+              [(ngModel)]="sortBy"
+              (ngModelChange)="applyFilters()"
+            >
+              <option value="recommended">Recommended</option>
+              <option value="priceLow">Price: Low to High</option>
+              <option value="priceHigh">Price: High to Low</option>
+              <option value="tat">Fastest turnaround</option>
+              <option value="distance">Nearest first</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lab Cards -->
+        <div class="labs-grid">
+          <article
+            class="lab-card"
+            *ngFor="let lab of filteredLabs"
+          >
+            <div class="card-top">
+              <div class="lab-avatar">
+                {{ lab.initials }}
+              </div>
+
+              <span
+                class="accreditation-badge"
+                [class.independent]="!lab.nabl"
+              >
+                {{ lab.nabl
+                  ? '✳ Declared NABL · demo'
+                  : 'Independent lab · demo' }}
+              </span>
+            </div>
+
+            <h2>{{ lab.name }}</h2>
+
+            <p class="location">
+              <span aria-hidden="true">⌖</span>
+              {{ lab.location }} · {{ lab.distance }} km*
+            </p>
+
+            <div class="material-tags">
+              <span
+                *ngFor="let material of lab.materials | slice:0:4"
+              >
+                {{ material }}
+              </span>
+
+              <span *ngIf="lab.materials.length > 4">
+                +{{ lab.materials.length - 4 }} more
+              </span>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="lab-stats">
+              <div class="price-info">
+                <span class="stat-label">
+                  INDICATIVE TEST PRICE
+                </span>
+
+                <div class="price">
+                  ₹{{ lab.price }}
+                  <small>/ {{ lab.unit }}</small>
+                </div>
+              </div>
+
+              <div class="tat-info">
+                <span class="stat-label">
+                  REPORT TURNAROUND
+                </span>
+
+                <p>
+                  {{ lab.tat }} working
+                  {{ lab.tat === 1 ? 'day' : 'days' }}*
+                </p>
+              </div>
+            </div>
+
+            <p class="test-description">
+              {{ lab.testName }}
+            </p>
+
+            <div class="card-actions">
+              <label class="compare-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isCompared(lab.id)"
+                  (change)="toggleCompare(lab.id)"
+                />
+                Compare
+              </label>
+
+              <!-- Opens the quote popup -->
+              <button
+                class="quote-button"
+                type="button"
+                aria-haspopup="dialog"
+                (click)="requestQuote(lab)"
+              >
+                Request quote
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="card-footer">
+              <a
+                href="#"
+                (click)="viewDetails($event, lab)"
+              >
+                View lab &amp; test details
+              </a>
+
+              <span [class.no-pickup]="!lab.pickup">
+                {{ lab.pickup
+                  ? '✓ Pickup offered'
+                  : 'Drop-off only' }}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty Results -->
+        <div
+          class="empty-state"
+          *ngIf="filteredLabs.length === 0"
+        >
+          <h3>No matching laboratories found</h3>
+
+          <p>
+            Try changing your filters to see more laboratories.
+          </p>
+
+          <button type="button" (click)="resetFilters()">
+            Clear filters
+          </button>
+        </div>
+
+        <p class="disclaimer">
+          Illustrative prices, excluding GST, pickup, travel and
+          specimen preparation. Final scope and cost require a lab quote.
+          *Distances are fictional from a sample city reference point,
+          not your location. Report estimates start after sample receipt;
+          scheduled test age/cure is additional.
+        </p>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Compare Bottom Bar -->
+<div
+  class="compare-bar"
+  *ngIf="compareIds.length > 0 && !quoteOpen"
+>
+  <div>
+    <strong>{{ compareIds.length }} labs selected</strong>
+    <span>Choose up to 3 labs to compare</span>
+  </div>
+
+  <div class="compare-actions">
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearCompare()"
+    >
+      Clear
+    </button>
+
+    <button
+      type="button"
+      class="compare-button"
+      [disabled]="compareIds.length < 2"
+      (click)="showComparison = true"
+    >
+      Compare now
+    </button>
+  </div>
+</div>
+
+<!-- Comparison Modal -->
+<div
+  class="modal-backdrop"
+  *ngIf="showComparison"
+  (click)="showComparison = false"
+>
+  <div
+    class="compare-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Compare laboratories"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-header">
+      <h2>Compare laboratories</h2>
+
+      <button
+        type="button"
+        (click)="showComparison = false"
+        aria-label="Close comparison"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Details</th>
+
+            <th scope="col" *ngFor="let lab of comparedLabs">
+              {{ lab.name }}
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td *ngFor="let lab of comparedLabs">
+              ₹{{ lab.price }} / {{ lab.unit }}
+            </td>
+          </tr>
+
+          <tr>
+            <td>Turnaround</td>
+            <td *ngFor="let lab of comparedLabs">
+              {{ lab.tat }} working
+              {{ lab.tat === 1 ? 'day' : 'days' }}
+            </td>
+          </tr>
+
+          <tr>
+            <td>Distance</td>
+            <td *ngFor="let lab of comparedLabs">
+              {{ lab.distance }} km*
+            </td>
+          </tr>
+
+          <tr>
+            <td>Accreditation</td>
+            <td *ngFor="let lab of comparedLabs">
+              {{ lab.nabl
+                ? 'Declared NABL (demo)'
+                : 'Independent' }}
+            </td>
+          </tr>
+
+          <tr>
+            <td>Sample pickup</td>
+            <td *ngFor="let lab of comparedLabs">
+              {{ lab.pickup ? 'Offered' : 'Not offered' }}
+            </td>
+          </tr>
+
+          <tr>
+            <td>Materials</td>
+            <td *ngFor="let lab of comparedLabs">
+              {{ lab.materials.join(', ') }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- REQUEST QUOTE MODAL -->
+<!-- Keep this outside the lab cards and comparison modal. -->
+<div
+  class="rq-backdrop"
+  *ngIf="quoteOpen"
+  (click)="closeQuote()"
+>
+  <section
+    #quoteDialog
+    class="rq-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rq-title"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+    (keydown)="onQuoteKeydown($event)"
+  >
+    <header class="rq-header">
+      <div>
+        <p class="rq-eyebrow">
+          SIMULATED TESTING REQUEST
+        </p>
+
+        <h2 id="rq-title">Request a testing quote</h2>
+
+        <p class="rq-lab">
+          {{ selectedQuoteLab?.name }}
+          · {{ selectedQuoteLab?.location }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="rq-close"
+        aria-label="Close quote form"
+        (click)="closeQuote()"
+      >
+        ×
+      </button>
+    </header>
+
+    <div class="rq-body">
+      <ng-container *ngIf="!quoteCompleted">
+
+        <!-- Step indicator -->
+        <ol class="rq-steps" aria-label="Request progress">
+          <li
+            [class.active]="quoteStep === 1"
+            [attr.aria-current]="quoteStep === 1 ? 'step' : null"
+          >
+            1. Test &amp; samples
+          </li>
+
+          <li
+            [class.active]="quoteStep === 2"
+            [attr.aria-current]="quoteStep === 2 ? 'step' : null"
+          >
+            2. Project &amp; contact
+          </li>
+
+          <li
+            [class.active]="quoteStep === 3"
+            [attr.aria-current]="quoteStep === 3 ? 'step' : null"
+          >
+            3. Review
+          </li>
+        </ol>
+
+        <!-- STEP 1: TEST AND SAMPLES -->
+        <form
+          *ngIf="quoteStep === 1"
+          #sampleForm="ngForm"
+          (ngSubmit)="nextQuoteStep(sampleForm)"
+        >
+          <div class="rq-field">
+            <label for="rq-test">Test required *</label>
+
+            <select
+              id="rq-test"
+              name="testName"
+              [(ngModel)]="quoteData.testName"
+              required
+            >
+              <option [value]="selectedQuoteLab?.testName">
+                {{ selectedQuoteLab?.testName }}
+              </option>
+            </select>
+
+            <small>
+              Confirm sample dimensions, preparation and curing
+              history with the laboratory.
+            </small>
+          </div>
+
+          <div class="rq-grid">
+            <div class="rq-field">
+              <label for="rq-quantity">
+                Quantity ({{ selectedQuoteLab?.unit }}) *
+              </label>
+
+              <input
+                id="rq-quantity"
+                type="number"
+                name="quantity"
+                [(ngModel)]="quoteData.quantity"
+                min="1"
+                step="1"
+                pattern="[1-9][0-9]*"
+                required
+                #quantityControl="ngModel"
+              />
+
+              <small
+                class="rq-error"
+                *ngIf="
+                  quantityControl.invalid &&
+                  (quantityControl.touched || sampleForm.submitted)
+                "
+              >
+                Enter a positive whole number.
+              </small>
+            </div>
+
+            <div class="rq-field">
+              <label for="rq-date">
+                Preferred receipt / visit date *
+              </label>
+
+              <input
+                id="rq-date"
+                type="date"
+                name="preferredDate"
+                [(ngModel)]="quoteData.preferredDate"
+                required
+                #dateControl="ngModel"
+              />
+
+              <small
+                class="rq-error"
+                *ngIf="
+                  dateControl.invalid &&
+                  (dateControl.touched || sampleForm.submitted)
+                "
+              >
+                Select a preferred date.
+              </small>
+            </div>
+          </div>
+
+          <div class="rq-field">
+            <label for="rq-logistics">
+              Sample logistics *
+            </label>
+
+            <select
+              id="rq-logistics"
+              name="logistics"
+              [(ngModel)]="quoteData.logistics"
+              required
+            >
+              <option
+                *ngIf="selectedQuoteLab?.pickup"
+                value="pickup"
+              >
+                Request pickup / site visit (extra cost)
+              </option>
+
+              <option value="dropoff">
+                I will deliver samples to the laboratory
+              </option>
+            </select>
+
+            <small>
+              For on-site tests, choose a visit date. Availability
+              requires laboratory confirmation in a live service.
+            </small>
+          </div>
+
+          <div class="rq-estimate">
+            <div class="rq-cost-row">
+              <span>
+                ₹{{ selectedQuoteLab?.price }}
+                × {{ quoteData.quantity || 0 }}
+                {{ selectedQuoteLab?.unit }}
+              </span>
+
+              <strong>
+                ₹{{ quoteTotal | number:'1.0-0' }}
+              </strong>
+            </div>
+
+            <div class="rq-cost-row">
+              <span>Pickup / travel</span>
+
+              <span>
+                {{ quoteData.logistics === 'pickup'
+                  ? 'To be quoted'
+                  : 'Not requested' }}
+              </span>
+            </div>
+
+            <div class="rq-cost-row rq-total">
+              <span>Estimated base cost</span>
+
+              <strong>
+                ₹{{ quoteTotal | number:'1.0-0' }}
+              </strong>
+            </div>
+
+            <small>
+              Illustrative only. GST, sample preparation, pickup and
+              travel are excluded. No payment is collected.
+            </small>
+          </div>
+
+          <p class="rq-note">
+            Indicative report turnaround:
+            {{ selectedQuoteLab?.tat }} working
+            {{ selectedQuoteLab?.tat === 1 ? 'day' : 'days' }}.
+            Confirm the reporting schedule and required test age
+            with the laboratory. Curing and preparation may take
+            additional time.
+          </p>
+
+          <footer class="rq-actions">
+            <button
+              type="button"
+              class="rq-secondary"
+              (click)="closeQuote()"
+            >
+              Cancel
+            </button>
+
+            <button type="submit" class="rq-primary">
+              Continue ↗
+            </button>
+          </footer>
+        </form>
+
+        <!-- STEP 2: PROJECT AND CONTACT -->
+        <form
+          *ngIf="quoteStep === 2"
+          #contactForm="ngForm"
+          (ngSubmit)="nextQuoteStep(contactForm)"
+        >
+          <div class="rq-field">
+            <label for="rq-project">
+              Project / company
+            </label>
+
+            <input
+              id="rq-project"
+              type="text"
+              name="project"
+              [(ngModel)]="quoteData.project"
+              placeholder="Project or company name"
+            />
+          </div>
+
+          <div class="rq-field">
+            <label for="rq-location">
+              Project location *
+            </label>
+
+            <input
+              id="rq-location"
+              type="text"
+              name="location"
+              [(ngModel)]="quoteData.location"
+              placeholder="Site address and city"
+              required
+              pattern=".*\S.*"
+            />
+          </div>
+
+          <div class="rq-grid">
+            <div class="rq-field">
+              <label for="rq-name">Full name *</label>
+
+              <input
+                id="rq-name"
+                type="text"
+                name="customerName"
+                autocomplete="name"
+                [(ngModel)]="quoteData.customerName"
+                required
+                pattern=".*\S.*"
+              />
+            </div>
+
+            <div class="rq-field">
+              <label for="rq-phone">
+                Mobile number *
+              </label>
+
+              <input
+                id="rq-phone"
+                type="tel"
+                name="phone"
+                autocomplete="tel-national"
+                inputmode="numeric"
+                maxlength="10"
+                pattern="[6-9][0-9]{9}"
+                [(ngModel)]="quoteData.phone"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="rq-field">
+            <label for="rq-email">
+              Email address
+            </label>
+
+            <input
+              id="rq-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              [(ngModel)]="quoteData.email"
+              email
+            />
+          </div>
+
+          <p
+            class="rq-error"
+            role="alert"
+            *ngIf="contactForm.submitted && contactForm.invalid"
+          >
+            Complete all required fields. Enter a valid 10-digit
+            Indian mobile number and check your email if provided.
+          </p>
+
+          <footer class="rq-actions">
+            <button
+              type="button"
+              class="rq-secondary"
+              (click)="setQuoteStep(1)"
+            >
+              ← Back
+            </button>
+
+            <button type="submit" class="rq-primary">
+              Review request ↗
+            </button>
+          </footer>
+        </form>
+
+        <!-- STEP 3: REVIEW -->
+        <div *ngIf="quoteStep === 3">
+          <h3>Review your request</h3>
+
+          <dl class="rq-review">
+            <div>
+              <dt>Laboratory</dt>
+              <dd>{{ selectedQuoteLab?.name }}</dd>
+            </div>
+
+            <div>
+              <dt>Test</dt>
+              <dd>{{ quoteData.testName }}</dd>
+            </div>
+
+            <div>
+              <dt>Quantity</dt>
+              <dd>
+                {{ quoteData.quantity }}
+                {{ selectedQuoteLab?.unit }}
+              </dd>
+            </div>
+
+            <div>
+              <dt>Preferred date</dt>
+              <dd>{{ quoteData.preferredDate }}</dd>
+            </div>
+
+            <div>
+              <dt>Logistics</dt>
+              <dd>
+                {{ quoteData.logistics === 'pickup'
+                  ? 'Pickup / site visit requested'
+                  : 'Customer delivers samples' }}
+              </dd>
+            </div>
+
+            <div>
+              <dt>Project / company</dt>
+              <dd>{{ quoteData.project || '—' }}</dd>
+            </div>
+
+            <div>
+              <dt>Project location</dt>
+              <dd>{{ quoteData.location }}</dd>
+            </div>
+
+            <div>
+              <dt>Full name</dt>
+              <dd>{{ quoteData.customerName }}</dd>
+            </div>
+
+            <div>
+              <dt>Mobile</dt>
+              <dd>{{ quoteData.phone }}</dd>
+            </div>
+
+            <div>
+              <dt>Email</dt>
+              <dd>{{ quoteData.email || '—' }}</dd>
+            </div>
+
+            <div>
+              <dt>Estimated base cost</dt>
+              <dd>
+                ₹{{ quoteTotal | number:'1.0-0' }}
+              </dd>
+            </div>
+          </dl>
+
+          <p class="rq-note">
+            This is a simulated request. No laboratory is contacted
+            and no payment is collected.
+          </p>
+
+          <footer class="rq-actions">
+            <button
+              type="button"
+              class="rq-secondary"
+              (click)="setQuoteStep(2)"
+            >
+              ← Back
+            </button>
+
+            <button
+              type="button"
+              class="rq-primary"
+              (click)="completeQuote()"
+            >
+              Complete demo request ↗
+            </button>
+          </footer>
+        </div>
+      </ng-container>
+
+      <!-- DEMO COMPLETION -->
+      <div
+        *ngIf="quoteCompleted"
+        class="rq-success"
+        role="status"
+      >
+        <h3>Demo request completed ✓</h3>
+
+        <p>
+          Your form for {{ selectedQuoteLab?.name }} is complete.
+          No request has been sent or saved.
+        </p>
+
+        <button
+          type="button"
+          class="rq-primary"
+          (click)="closeQuote()"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,32 @@
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Left: Logo and tagline -->
+    <div class="footer-brand">
+      <a routerLink="/" class="footer-logo" aria-label="9KLab Home">
+        9KLab <span class="logo-arrow">↗</span>
+      </a>
+
+      <p class="tagline">
+        Better testing. Stronger foundations.
+      </p>
+    </div>
+
+    <!-- Center: Navigation links -->
+    <nav class="footer-navigation" aria-label="Footer navigation">
+      <a
+        *ngFor="let link of footerLinks"
+        [routerLink]="link.path">
+        {{ link.label }}
+      </a>
+    </nav>
+
+    <!-- Right: Information -->
+    <div class="footer-info">
+      <p>Designed for India's construction teams.</p>
+      <p>Demo data · No live lab bookings or payments</p>
+    </div>
+
+  </div>
+</footer>

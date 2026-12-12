@@ -1,0 +1,632 @@
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">— MATERIAL TESTING, MADE SIMPLE</p>
+
+      <h1 id="hero-title">
+        The right test.<br />
+        The right lab.<br />
+        <span>A stronger build.</span>
+      </h1>
+
+      <p class="hero-description">
+        Find local construction material testing labs, compare your
+        options, and take the next step with confidence.
+      </p>
+
+      <ul class="benefits">
+        <li *ngFor="let benefit of benefits">
+          <span aria-hidden="true">✓</span>
+          {{ benefit }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-grid" aria-hidden="true"></div>
+
+      <div class="floating-label">
+        <span aria-hidden="true">▧</span>
+        Concrete. Confidence. Connected.
+      </div>
+
+      <svg
+        class="cube"
+        viewBox="0 0 380 380"
+        role="img"
+        aria-labelledby="home-cube-title"
+      >
+        <title id="home-cube-title">
+          Concrete material testing cube
+        </title>
+
+        <defs>
+          <pattern
+            id="home-concrete-texture"
+            width="22"
+            height="22"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="5" cy="6" r="1.6" fill="#fff" opacity=".3" />
+            <circle cx="16" cy="16" r="1.2" fill="#52684e" opacity=".2" />
+          </pattern>
+        </defs>
+
+        <path
+          d="M72 264 L72 299 L208 365 L329 285 L329 249"
+          fill="none"
+          stroke="#d6dfcd"
+          stroke-width="2"
+          stroke-dasharray="6 6"
+        />
+
+        <path d="M62 119 L181 48 L316 103 L196 182 Z" fill="#c5cebd" />
+        <path d="M62 119 L196 182 L208 329 L74 264 Z" fill="#a3b39c" />
+        <path d="M196 182 L316 103 L329 249 L208 329 Z" fill="#78917b" />
+
+        <path
+          d="M62 119 L181 48 L316 103 L329 249 L208 329 L74 264 Z"
+          fill="url(#home-concrete-texture)"
+        />
+
+        <path
+          d="M132 78 L263 139 M225 202 L287 159
+             M227 223 L289 180 M229 245 L266 219"
+          fill="none"
+          stroke="#d8e0d0"
+          stroke-width="2"
+          opacity=".55"
+        />
+
+        <path d="M121 145 L157 162 L160 204 L124 187 Z" fill="#d9f47b" />
+
+        <path
+          d="M130 160 L141 165 L142 176 L131 171 M146 178 L152 181"
+          fill="none"
+          stroke="#4e6c37"
+          stroke-width="3"
+        />
+      </svg>
+
+      <button
+        type="button"
+        class="quality-card"
+        (click)="browseMaterial('Concrete')"
+      >
+        <span>YOUR NEXT QUALITY CHECK</span>
+        <strong>Concrete cube</strong>
+        <span class="quality-bottom">
+          COMPARE LOCAL LABS
+          <span aria-hidden="true">↗</span>
+        </span>
+      </button>
+
+      <p class="art-caption">
+        FROM THE FIRST SAMPLE TO A STRONGER FOUNDATION.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section" aria-label="Search laboratories">
+  <div class="container">
+    <form class="search-panel" (ngSubmit)="search()">
+      <div class="search-field">
+        <label for="home-city">PROJECT CITY</label>
+
+        <select id="home-city" name="city" [(ngModel)]="selectedCity">
+          <option *ngFor="let city of cities" [value]="city">
+            {{ city }}
+          </option>
+        </select>
+      </div>
+
+      <div class="search-field">
+        <label for="home-test">WHAT DO YOU NEED TO TEST?</label>
+
+        <select id="home-test" name="test" [(ngModel)]="selectedTest">
+          <option value="">All construction tests</option>
+
+          <option *ngFor="let test of tests" [value]="test">
+            {{ test }}
+          </option>
+        </select>
+      </div>
+
+      <div class="search-field keyword-field">
+        <label for="home-keyword">LAB, AREA OR KEYWORD</label>
+
+        <input
+          id="home-keyword"
+          name="keyword"
+          type="search"
+          placeholder="e.g. Hingna, soil"
+          [(ngModel)]="keyword"
+        />
+      </div>
+
+      <button class="primary-button search-button" type="submit">
+        Find labs <span aria-hidden="true">↗</span>
+      </button>
+    </form>
+
+    <div class="material-list" aria-label="Browse by material">
+      <span class="browse-label">Browse by material</span>
+
+      <button
+        *ngFor="let material of materials"
+        type="button"
+        class="material-chip"
+        [class.selected]="materialFilter === material.name"
+        [attr.aria-pressed]="materialFilter === material.name"
+        (click)="browseMaterial(material.name)"
+      >
+        <span aria-hidden="true">{{ material.icon }}</span>
+        {{ material.name }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- LAB RESULTS -->
+<section
+  #resultsSection
+  class="results-section"
+  aria-labelledby="results-title"
+>
+  <div class="container">
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">A GOOD PLACE TO START</p>
+        <h2 id="results-title">Find your testing partner</h2>
+
+        <p class="description">
+          Compare capabilities, indicative cost and sample logistics
+          before requesting a quote.
+        </p>
+      </div>
+
+      <a routerLink="/test-catalogue" class="catalogue-link">
+        Not sure which test? Explore catalogue ↗
+      </a>
+    </header>
+
+    <div class="results-layout">
+      <aside class="filters" aria-label="Refine lab results">
+        <div class="filter-heading">
+          <h3>Refine your search</h3>
+
+          <button type="button" class="text-button" (click)="resetFilters()">
+            Reset
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label for="home-material">Material category</label>
+
+          <select id="home-material" [(ngModel)]="materialFilter">
+            <option value="">All materials</option>
+            <option *ngFor="let material of materials" [value]="material.name">
+              {{ material.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="home-price">Indicative cost / unit</label>
+
+          <select id="home-price" [(ngModel)]="priceFilter">
+            <option value="">Any price</option>
+            <option value="500">Up to ₹500</option>
+            <option value="750">Up to ₹750</option>
+            <option value="1000">Up to ₹1,000</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <h3>Lab preferences</h3>
+
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="nablOnly" />
+            Declared NABL (demo)
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="pickupOnly" />
+            Sample pickup offered
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="priorityOnly" />
+            Priority service offered
+          </label>
+        </div>
+
+        <p class="filter-note">
+          Demo declarations only. Actual accreditation validity,
+          test scope and pickup coverage must be verified
+          before a real booking.
+        </p>
+      </aside>
+
+      <div class="results-content">
+        <div class="toolbar">
+          <p aria-live="polite">
+            {{ filteredLabs.length }} demo
+            {{ filteredLabs.length === 1 ? 'lab' : 'labs' }}
+            in {{ appliedCity }}
+          </p>
+
+          <div class="sort-control">
+            <label for="home-sort">Sort by</label>
+
+            <select id="home-sort" [(ngModel)]="sortBy">
+              <option value="recommended">Recommended</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="days">Fastest turnaround</option>
+              <option value="distance">Nearest first</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lab-grid" *ngIf="filteredLabs.length; else emptyState">
+          <article
+            class="lab-card"
+            *ngFor="let lab of filteredLabs; trackBy: trackByLab"
+          >
+            <div class="card-top">
+              <span class="avatar">{{ lab.initials }}</span>
+
+              <span class="badge" [class.independent]="!lab.nabl">
+                {{ lab.nabl
+                  ? '✳ Declared NABL · demo'
+                  : 'Independent lab · demo' }}
+              </span>
+            </div>
+
+            <h3>{{ lab.name }}</h3>
+
+            <p class="location">
+              {{ lab.area }}, {{ lab.city }} · {{ lab.distance }} km*
+            </p>
+
+            <div class="tags">
+              <span *ngFor="let material of lab.materials.slice(0, 4)">
+                {{ material }}
+              </span>
+
+              <span *ngIf="lab.materials.length > 4">
+                +{{ lab.materials.length - 4 }} more
+              </span>
+            </div>
+
+            <div class="pricing">
+              <div>
+                <p class="detail-label">INDICATIVE TEST PRICE</p>
+
+                <p class="price">
+                  {{ lab.price | currency:'INR':'symbol':'1.0-0' }}
+                  <span>/ {{ lab.unit }}</span>
+                </p>
+              </div>
+
+              <div class="turnaround">
+                <p class="detail-label">REPORT TURNAROUND</p>
+                <p>
+                  {{ lab.days }} working
+                  {{ lab.days === 1 ? 'day' : 'days' }}*
+                </p>
+              </div>
+            </div>
+
+            <p class="test-name">{{ lab.test }}</p>
+
+            <div class="card-actions">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(lab.id)"
+                  [disabled]="selectedIds.length >= 3 && !isSelected(lab.id)"
+                  [attr.aria-label]="'Compare ' + lab.name"
+                  (change)="toggleCompare(lab.id)"
+                />
+                Compare
+              </label>
+
+              <button
+                type="button"
+                class="primary-button"
+                (click)="openQuote(lab, quoteForm)"
+              >
+                Request quote ↗
+              </button>
+            </div>
+
+            <div class="card-footer">
+              <button
+                type="button"
+                class="details-link"
+                (click)="showDetails(lab)"
+              >
+                View lab &amp; test details
+              </button>
+
+              <span>
+                {{ lab.pickup ? '✓ Pickup offered' : 'Drop-off only' }}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <ng-template #emptyState>
+          <div class="empty-state">
+            <h3>No laboratories found</h3>
+            <p>Try another search or clear your filters.</p>
+
+            <button class="text-button" type="button" (click)="clearSearch()">
+              Clear search and filters
+            </button>
+          </div>
+        </ng-template>
+
+        <p class="disclaimer">
+          Illustrative prices, excluding GST, pickup, travel and specimen
+          preparation. Final scope and cost require a lab quote.
+          *Distances and turnaround times are illustrative.
+          Prices apply to the listed test and unit.
+        </p>
+
+        <p class="status-message" role="status">
+          {{ statusMessage }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" aria-labelledby="steps-title">
+  <div class="container">
+    <p class="eyebrow">LESS SEARCHING. MORE BUILDING.</p>
+    <h2 id="steps-title">From material to clarity, in three steps.</h2>
+
+    <div class="steps-grid">
+      <article class="step" *ngFor="let step of steps">
+        <div class="step-top">
+          <span>{{ step.number }}</span>
+          <span aria-hidden="true">{{ step.icon }}</span>
+        </div>
+
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LAB PARTNER CTA -->
+<section class="partner-section" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="partner-banner">
+      <div>
+        <p class="eyebrow">FOR TESTING LABORATORIES</p>
+        <h2 id="partner-title">Your expertise. More discoverable.</h2>
+        <p>
+          Showcase your capabilities to the construction teams
+          that need them.
+        </p>
+      </div>
+
+      <a routerLink="/for-laboratories" class="partner-button">
+        Join the lab network <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON BAR -->
+<div class="compare-bar" *ngIf="selectedIds.length">
+  <div class="container compare-inner">
+    <span aria-live="polite">{{ selectedIds.length }} / 3 labs selected</span>
+
+    <div>
+      <button
+        type="button"
+        class="text-button"
+        (click)="selectedIds = []"
+      >
+        Clear
+      </button>
+
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="selectedIds.length < 2"
+        (click)="openComparison()"
+      >
+        Compare now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON DIALOG -->
+<dialog #comparisonDialog aria-labelledby="compare-title">
+  <div class="dialog-heading">
+    <h2 id="compare-title">Compare laboratories</h2>
+
+    <button
+      class="close-button"
+      type="button"
+      aria-label="Close comparison"
+      (click)="comparisonDialog.close()"
+    >×</button>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <caption>
+        Prices refer to the listed test and unit for each lab.
+      </caption>
+
+      <thead>
+        <tr>
+          <th scope="col">Details</th>
+          <th scope="col" *ngFor="let lab of selectedLabs">
+            {{ lab.name }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">Test</th>
+          <td *ngFor="let lab of selectedLabs">{{ lab.test }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Indicative price</th>
+          <td *ngFor="let lab of selectedLabs">
+            {{ lab.price | currency:'INR':'symbol':'1.0-0' }}
+            / {{ lab.unit }}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Turnaround</th>
+          <td *ngFor="let lab of selectedLabs">
+            {{ lab.days }} working day(s)*
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Distance</th>
+          <td *ngFor="let lab of selectedLabs">{{ lab.distance }} km*</td>
+        </tr>
+        <tr>
+          <th scope="row">Pickup</th>
+          <td *ngFor="let lab of selectedLabs">
+            {{ lab.pickup ? 'Offered' : 'Drop-off only' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>
+
+<!-- DETAILS DIALOG -->
+<dialog #detailsDialog aria-labelledby="details-title">
+  <div *ngIf="activeLab as lab">
+    <div class="dialog-heading">
+      <h2 id="details-title">{{ lab.name }}</h2>
+
+      <button
+        class="close-button"
+        type="button"
+        aria-label="Close details"
+        (click)="detailsDialog.close()"
+      >×</button>
+    </div>
+
+    <p>{{ lab.area }}, {{ lab.city }}</p>
+    <p><strong>Listed test:</strong> {{ lab.test }}</p>
+    <p><strong>Materials:</strong> {{ lab.materials.join(', ') }}</p>
+    <p>
+      <strong>Accreditation:</strong>
+      {{ lab.nabl ? 'Declared NABL · demo' : 'Independent lab · demo' }}
+    </p>
+    <p>
+      <strong>Priority service:</strong>
+      {{ lab.priority ? 'Offered' : 'Not listed' }}
+    </p>
+  </div>
+</dialog>
+
+<!-- QUOTE DIALOG -->
+<dialog #quoteDialog aria-labelledby="quote-title">
+  <div class="dialog-heading">
+    <h2 id="quote-title">Request a quote</h2>
+
+    <button
+      class="close-button"
+      type="button"
+      aria-label="Close quote form"
+      (click)="quoteDialog.close()"
+    >×</button>
+  </div>
+
+  <p>{{ activeLab?.name }}</p>
+  <p class="description">{{ activeLab?.test }}</p>
+
+  <form
+    #quoteForm="ngForm"
+    class="quote-form"
+    (ngSubmit)="saveQuote(quoteForm)"
+  >
+    <label for="quote-name">Your name</label>
+    <input
+      id="quote-name"
+      name="name"
+      autocomplete="name"
+      required
+      pattern=".*\S.*"
+      [(ngModel)]="quote.name"
+      #nameInput="ngModel"
+    />
+    <small class="error" *ngIf="nameInput.invalid && nameInput.touched">
+      Enter your name.
+    </small>
+
+    <label for="quote-phone">Mobile number</label>
+    <input
+      id="quote-phone"
+      name="phone"
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel-national"
+      pattern="[6-9][0-9]{9}"
+      maxlength="10"
+      required
+      [(ngModel)]="quote.phone"
+      #phoneInput="ngModel"
+    />
+    <small class="error" *ngIf="phoneInput.invalid && phoneInput.touched">
+      Enter a valid 10-digit Indian mobile number.
+    </small>
+
+    <label for="quote-quantity">Number of samples</label>
+    <input
+      id="quote-quantity"
+      name="quantity"
+      type="number"
+      min="1"
+      step="1"
+      required
+      pattern="[1-9][0-9]*"
+      [(ngModel)]="quote.quantity"
+      #quantityInput="ngModel"
+    />
+    <small class="error" *ngIf="quantityInput.invalid && quantityInput.touched">
+      Enter a positive whole number.
+    </small>
+
+    <label class="checkbox-label" *ngIf="activeLab?.pickup">
+      <input
+        name="pickup"
+        type="checkbox"
+        [(ngModel)]="quote.pickup"
+      />
+      I need sample pickup
+    </label>
+
+    <p class="description">
+      Demo only. This request stays in memory until you reload the page.
+    </p>
+
+    <button class="primary-button" type="submit">
+      Save demo request
+    </button>
+  </form>
+</dialog>
+
+<div class="bottom-space" *ngIf="selectedIds.length"></div>

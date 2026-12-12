@@ -1,0 +1,376 @@
+
+$primary: #20312d;
+$accent: #365f50;
+$background: #f6f8f4;
+$muted: #697874;
+$border: #dce4dd;
+$white: #ffffff;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.find-labs-section {
+  width: 100%;
+  min-height: 540px;
+  padding: 70px 24px 85px;
+  background: $background;
+  color: $primary;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.find-labs-container {
+  width: 100%;
+  max-width: 1650px;
+  margin: 0 auto;
+}
+
+// Section heading
+.section-heading {
+  margin-bottom: 36px;
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 30px;
+    color: $accent;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  .eyebrow-line {
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    flex-shrink: 0;
+    background: $accent;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    color: $primary;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -2px;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+}
+
+// Main search bar
+.search-panel {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.3fr)
+    minmax(0, 1.35fr)
+    177px;
+  align-items: center;
+  width: 100%;
+  min-height: 110px;
+  padding: 14px;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(30, 48, 40, 0.04);
+}
+
+// Search inputs
+.search-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 80px;
+  padding: 0 30px;
+  border-right: 1px solid $border;
+
+  label {
+    display: block;
+    margin-bottom: 14px;
+    color: #66746f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+  }
+
+  select,
+  input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: $primary;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  select {
+    cursor: pointer;
+    padding-right: 10px;
+  }
+
+  input::placeholder {
+    color: #9aa49e;
+    font-weight: 400;
+  }
+
+  &:focus-within {
+    label {
+      color: $accent;
+    }
+  }
+
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+// Search button
+.find-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 12px;
+  background: $primary;
+  color: $white;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  .arrow {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: $accent;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $accent;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Material category buttons
+.material-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.filter-label {
+  color: $muted;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.material-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.material-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 51px;
+  padding: 0 19px;
+  border: 1px solid $border;
+  border-radius: 30px;
+  background: $white;
+  color: $muted;
+  font-family: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  .material-icon {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  &:hover {
+    color: $accent;
+    border-color: $accent;
+  }
+
+  &.active {
+    background: $accent;
+    color: $white;
+    border-color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+}
+
+// Tablet
+@media (max-width: 1100px) {
+  .find-labs-section {
+    padding: 60px 30px;
+  }
+
+  .search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .search-field {
+    min-height: 80px;
+    padding: 12px 20px;
+    border: 1px solid $border;
+    border-radius: 10px;
+  }
+
+  .find-button {
+    min-height: 80px;
+  }
+
+  .material-filter {
+    gap: 16px;
+  }
+}
+
+// Mobile
+@media (max-width: 600px) {
+  .find-labs-section {
+    min-height: auto;
+    padding: 45px 18px 60px;
+  }
+
+  .section-heading {
+    margin-bottom: 26px;
+
+    .eyebrow {
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+  }
+
+  .search-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .search-field {
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 16px;
+
+    label {
+      margin-bottom: 10px;
+      font-size: 10px;
+    }
+
+    select,
+    input {
+      font-size: 15px;
+    }
+  }
+
+  .find-button {
+    width: 100%;
+    min-height: 58px;
+    font-size: 15px;
+  }
+
+  .material-filter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 25px;
+  }
+
+  .material-list {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .material-chip {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .section-heading h1 {
+    font-size: 31px;
+  }
+
+  .material-chip {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
