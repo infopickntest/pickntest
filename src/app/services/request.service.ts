@@ -199,4 +199,15 @@ export class RequestService {
 
     }
   }
+
+//   readonly requests$ = this.requestsSubject.asObservable();
+
+// getRequests(): DemoRequest[] {
+//   return this.requestsSubject.value;
+// }
+
+clearDemoHistory(): void {
+  localStorage.removeItem('9klab-demo-requests');
+  this.requestsSubject.next([]);
+}
 }

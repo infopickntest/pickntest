@@ -1,12 +1,23 @@
 
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
 
-export interface DemoRequest {
-  reference: string;
-  type: 'quote' | 'lab-application';
-  title: string;
-  labName: string;
-  city: string;
+import {
+  RequestService,
+  AppRequest,
+  TestingRequest,
+  LabApplication
+} from '../../services/request.service';
+
+// =====================================
+// RATING INTERFACE
+// =====================================
+
+interface AppRating {
+  requestId: string;
+  laboratory: string;
+  rating: number;
+  feedback: string;
   createdAt: string;
 }
 
@@ -15,122 +26,439 @@ export interface DemoRequest {
   templateUrl: './my-requestss.component.html',
   styleUrls: ['./my-requestss.component.scss']
 })
-export class MyRequestssComponent implements OnInit {
 
-  private readonly storageKey = '9klab-demo-requests';
+export class MyRequestssComponent implements OnInit, OnDestroy {
 
-  requests: DemoRequest[] = [];
+  // =====================================
+  // REQUEST VARIABLES
+  // =====================================
+
+  requests: AppRequest[] = [];
+
   storageMessage = '';
+
   showClearModal = false;
+
+  private requestSubscription?: Subscription;
+
+  // =====================================
+  // RATING VARIABLES
+  // =====================================
+
+  showRatingModal = false;
+
+  selectedRequest: AppRequest | null = null;
+
+  selectedRating = 0;
+
+  hoverRating = 0;
+
+  feedback = '';
+
+  ratingSubmitted = false;
+
+  isEditingRating = false;
+
+  stars: number[] = [1, 2, 3, 4, 5];
+
+  ratingText: { [key: number]: string } = {
+    1: 'Poor',
+    2: 'Fair',
+    3: 'Good',
+    4: 'Very Good',
+    5: 'Excellent!'
+  };
+
+  private readonly ratingsStorageKey = 'PickNTestRatings';
+
+  // =====================================
+  // CONSTRUCTOR
+  // =====================================
+
+  constructor(
+    private requestService: RequestService
+  ) {}
+
+  // =====================================
+  // COMPONENT INITIALIZATION
+  // =====================================
 
   ngOnInit(): void {
     this.loadRequests();
   }
 
-  // Update the list if another browser tab changes the saved history.
-  @HostListener('window:storage', ['$event'])
-  onStorageChange(event: StorageEvent): void {
-    if (event.key === this.storageKey || event.key === null) {
-      this.loadRequests();
-    }
-  }
+  // =====================================
+  // LOAD REQUESTS
+  // =====================================
 
-  // Load demo requests from localStorage.
   loadRequests(): void {
-    this.storageMessage = '';
 
-    if (typeof window === 'undefined') {
-      return;
-    }
+    this.requestSubscription = this.requestService.requests$
+      .subscribe({
 
-    try {
-      const savedValue = window.localStorage.getItem(this.storageKey);
+        next: (data: AppRequest[]) => {
 
-      if (!savedValue) {
-        this.requests = [];
-        return;
-      }
+          this.requests = data || [];
 
-      const parsed: unknown = JSON.parse(savedValue);
+          this.storageMessage = '';
 
-      if (!Array.isArray(parsed)) {
-        this.requests = [];
-        this.storageMessage = 'Saved demo data could not be read.';
-        return;
-      }
+        },
 
-      this.requests = parsed
-        .filter((item: unknown): item is DemoRequest =>
-          this.isDemoRequest(item)
-        )
-        .map((item: DemoRequest): DemoRequest => ({
-          reference: item.reference,
-          type: item.type,
-          title: item.title,
-          labName: item.labName,
-          city: item.city,
-          createdAt: item.createdAt
-        }))
-        .sort(
-          (a: DemoRequest, b: DemoRequest) =>
-            Date.parse(b.createdAt) - Date.parse(a.createdAt)
-        );
+        error: (error: any) => {
 
-    } catch {
-      this.requests = [];
-      this.storageMessage =
-        'Browser storage is unavailable or the saved demo data could not be read.';
-    }
+          console.error('Unable to load requests:', error);
+
+          this.storageMessage = 'Unable to load app requests.';
+
+          this.requests = [];
+
+        }
+
+      });
+
   }
 
-  // Track each request using its unique reference.
-  trackByRequest(_index: number, request: DemoRequest): string {
+  // =====================================
+  // TRACK REQUEST
+  // =====================================
+
+  trackByRequest(index: number, request: AppRequest): string {
     return request.reference;
   }
 
-  // Validate the saved request structure.
-  private isDemoRequest(value: unknown): value is DemoRequest {
-    if (typeof value !== 'object' || value === null) {
-      return false;
+  // =====================================
+  // GET LABORATORY NAME
+  // =====================================
+
+  getRequestLabName(request: AppRequest): string {
+
+    if (request.type === 'lab-application') {
+
+      return (request as LabApplication).labName || 'Not selected';
+
     }
 
-    const item = value as Record<string, unknown>;
+    return 'Not selected';
 
-    return (
-      typeof item['reference'] === 'string' &&
-      (item['type'] === 'quote' ||
-        item['type'] === 'lab-application') &&
-      typeof item['title'] === 'string' &&
-      typeof item['labName'] === 'string' &&
-      typeof item['city'] === 'string' &&
-      typeof item['createdAt'] === 'string' &&
-      Number.isFinite(Date.parse(item['createdAt']))
-    );
   }
 
-  // Open confirmation modal.
-  openClearModal(): void {
-    this.showClearModal = true;
+  // =====================================
+  // GET CITY / LOCATION
+  // =====================================
+
+  getRequestCity(request: AppRequest): string {
+
+    if (request.type === 'lab-application') {
+
+      return (request as LabApplication).city || 'Not specified';
+
+    }
+
+    return (request as TestingRequest).location || 'Not specified';
+
   }
 
-  // Close confirmation modal.
-  closeClearModal(): void {
-    this.showClearModal = false;
+  // =====================================
+  // OPEN RATING MODAL
+  // =====================================
+
+  openRatingModal(request: AppRequest): void {
+
+    this.selectedRequest = request;
+
+    const existingRating = this.getSavedRating(request);
+
+    this.selectedRating = existingRating
+      ? existingRating.rating
+      : 0;
+
+    this.hoverRating = 0;
+
+    this.feedback = existingRating
+      ? existingRating.feedback
+      : '';
+
+    this.ratingSubmitted = false;
+
+    this.isEditingRating = !!existingRating;
+
+    this.showRatingModal = true;
+
   }
 
-  // Remove all saved demo request history.
-  clearDemoHistory(): void {
+  // =====================================
+  // SELECT STAR RATING
+  // =====================================
+
+  selectRating(rating: number): void {
+
+    if (rating < 1 || rating > 5) {
+      return;
+    }
+
+    this.selectedRating = rating;
+
+    this.hoverRating = 0;
+
+  }
+
+  // =====================================
+  // STAR HOVER PREVIEW
+  // =====================================
+
+  setHoverRating(rating: number): void {
+
+    this.hoverRating = rating;
+
+  }
+
+  // =====================================
+  // CLEAR STAR HOVER
+  // =====================================
+
+  clearHoverRating(): void {
+
+    this.hoverRating = 0;
+
+  }
+
+  // =====================================
+  // DYNAMIC RATING TEXT
+  // =====================================
+
+  getRatingText(): string {
+
+    const rating = this.hoverRating || this.selectedRating;
+
+    return this.ratingText[rating] || 'Select your rating';
+
+  }
+
+  // =====================================
+  // CHECK ACTIVE STAR
+  // =====================================
+
+  isStarActive(star: number): boolean {
+
+    return star <= (this.hoverRating || this.selectedRating);
+
+  }
+
+  // =====================================
+  // GET ALL SAVED RATINGS
+  // =====================================
+
+  getRatings(): AppRating[] {
+
     try {
-      if (typeof window !== 'undefined') {
-        window.localStorage.removeItem(this.storageKey);
+
+      const savedRatings = localStorage.getItem(
+        this.ratingsStorageKey
+      );
+
+      if (!savedRatings) {
+        return [];
       }
 
-      this.requests = [];
-      this.storageMessage = '';
-      this.closeClearModal();
+      const parsedRatings: unknown = JSON.parse(savedRatings);
 
-    } catch {
-      this.storageMessage = 'Unable to clear saved demo history.';
+      if (!Array.isArray(parsedRatings)) {
+        return [];
+      }
+
+      return parsedRatings as AppRating[];
+
+    } catch (error) {
+
+      console.error('Unable to read ratings:', error);
+
+      this.storageMessage = 'Unable to read saved ratings.';
+
+      return [];
+
     }
+
   }
+
+  // =====================================
+  // GET RATING FOR PARTICULAR REQUEST
+  // =====================================
+
+  getSavedRating(request: AppRequest): AppRating | undefined {
+
+    return this.getRatings().find(
+      item => item.requestId === request.reference
+    );
+
+  }
+
+  // =====================================
+  // DISPLAY SAVED STARS
+  // =====================================
+
+  getStarDisplay(rating: number): string {
+
+    const safeRating = Math.max(
+      0,
+      Math.min(5, Math.floor(Number(rating) || 0))
+    );
+
+    return '★'.repeat(safeRating) +
+           '☆'.repeat(5 - safeRating);
+
+  }
+
+  // =====================================
+  // SUBMIT OR UPDATE RATING
+  // =====================================
+
+  submitRating(): void {
+
+    if (!this.selectedRequest || this.selectedRating < 1) {
+      return;
+    }
+
+    const ratings = this.getRatings();
+
+    const ratingData: AppRating = {
+
+      requestId: this.selectedRequest.reference,
+
+      laboratory: this.getRequestLabName(this.selectedRequest),
+
+      rating: this.selectedRating,
+
+      feedback: this.feedback.trim(),
+
+      createdAt: new Date().toISOString()
+
+    };
+
+    const existingIndex = ratings.findIndex(
+      item => item.requestId === ratingData.requestId
+    );
+
+    if (existingIndex >= 0) {
+
+      ratings[existingIndex] = ratingData;
+
+    } else {
+
+      ratings.push(ratingData);
+
+    }
+
+    try {
+
+      localStorage.setItem(
+        this.ratingsStorageKey,
+        JSON.stringify(ratings)
+      );
+
+      this.ratingSubmitted = true;
+
+      this.isEditingRating = true;
+
+      this.storageMessage = '';
+
+    } catch (error) {
+
+      console.error('Unable to save rating:', error);
+
+      this.storageMessage = 'Unable to save your rating. Please try again.';
+
+    }
+
+  }
+
+  // =====================================
+  // CLOSE RATING MODAL
+  // =====================================
+
+  closeRatingModal(): void {
+
+    this.showRatingModal = false;
+
+    this.ratingSubmitted = false;
+
+    this.selectedRating = 0;
+
+    this.hoverRating = 0;
+
+    this.feedback = '';
+
+    this.selectedRequest = null;
+
+    this.isEditingRating = false;
+
+  }
+
+  // =====================================
+  // OPEN CLEAR HISTORY MODAL
+  // =====================================
+
+  openClearModal(): void {
+
+    this.showClearModal = true;
+
+  }
+
+  // =====================================
+  // CLOSE CLEAR HISTORY MODAL
+  // =====================================
+
+  closeClearModal(): void {
+
+    this.showClearModal = false;
+
+  }
+
+  // =====================================
+  // CLEAR APP HISTORY
+  // =====================================
+
+  clearAppHistory(): void {
+
+    try {
+
+      // Remove saved ratings
+      localStorage.removeItem(this.ratingsStorageKey);
+
+      // Clear requests through RequestService
+      this.requestService.clearDemoHistory();
+
+      // Clear local request list
+      this.requests = [];
+
+      // Close modals
+      this.showClearModal = false;
+
+      this.closeRatingModal();
+
+      // Clear messages
+      this.storageMessage = '';
+
+    } catch (error) {
+
+      console.error('Unable to clear app history:', error);
+
+      this.storageMessage =
+        'Unable to clear app history. Please try again.';
+
+    }
+
+  }
+
+  // =====================================
+  // COMPONENT DESTROY
+  // =====================================
+
+  ngOnDestroy(): void {
+
+    if (this.requestSubscription) {
+      this.requestSubscription.unsubscribe();
+    }
+
+  }
+
 }

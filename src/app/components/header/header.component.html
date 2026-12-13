@@ -1,13 +1,8 @@
-
 <header class="site-header">
   <div class="header-container">
 
     <!-- Brand -->
-    <a
-      class="brand"
-      routerLink="/"
-      (click)="closeMenu()"
-      aria-label="9KLab Home">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="9KLab Home">
 
       <div class="brand-icon">
         <span class="logo-text">9K</span>
@@ -15,48 +10,37 @@
       </div>
 
       <div class="brand-info">
-        <span class="brand-name">9KLab</span>
+        <!-- <span class="brand-name">9KLab</span>
         <span class="brand-tagline">
           BUILD WITH CONFIDENCE
-        </span>
+        </span> -->
+
+        <a class="brand" routerLink="/">
+          <img src="../../../assets/logo/PickNTest Logo with Tagline.png" alt="PickNTest - Find Compare Test"
+            class="brand-logo" />
+        </a>
       </div>
     </a>
 
-    <!-- Navigation -->
-    <nav
-      id="main-navigation"
-      class="navbar"
-      [class.menu-open]="isMenuOpen"
-      aria-label="Main navigation">
 
-      <a
-        routerLink="/find-labs"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
+    <!-- Navigation -->
+    <nav id="main-navigation" class="navbar" [class.menu-open]="isMenuOpen" aria-label="Main navigation">
+
+      <a routerLink="/find-labs" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
         (click)="closeMenu()">
         Find labs
       </a>
 
-      <a
-        routerLink="/test-catalogue"
-        routerLinkActive="active"
-        (click)="closeMenu()">
+      <a routerLink="/test-catalogue" routerLinkActive="active" (click)="closeMenu()">
         Test catalogue
       </a>
 
-      <a
-        routerLink="/how-it-works"
-        routerLinkActive="active"
-        (click)="closeMenu()">
+      <a routerLink="/how-it-works" routerLinkActive="active" (click)="closeMenu()">
         How it works
       </a>
 
       <!-- My Requests -->
-      <a
-        class="requests-link"
-        routerLink="/my-requests"
-        routerLinkActive="active"
-        (click)="closeMenu()">
+      <a class="requests-link" routerLink="/my-requests" routerLinkActive="active" (click)="closeMenu()">
 
         My requests
 
@@ -66,11 +50,7 @@
       </a>
 
       <!-- Laboratory -->
-      <a
-        class="lab-button"
-        routerLink="/for-laboratories"
-        routerLinkActive="active"
-        (click)="closeMenu()">
+      <a class="lab-button" routerLink="/for-laboratories" routerLinkActive="active" (click)="closeMenu()">
 
         For laboratories
 
@@ -82,13 +62,8 @@
     </nav>
 
     <!-- Mobile Hamburger -->
-    <button
-      class="menu-toggle"
-      type="button"
-      (click)="toggleMenu()"
-      [class.open]="isMenuOpen"
-      [attr.aria-expanded]="isMenuOpen"
-      [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" [class.open]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
       aria-controls="main-navigation">
 
       <span></span>

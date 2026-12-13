@@ -1,6 +1,11 @@
 
+<!-- ========================================= -->
+<!-- WORKSPACE HEADER -->
+<!-- ========================================= -->
+
 <header class="workspace-header">
   <div class="container">
+
     <p class="eyebrow">
       <span aria-hidden="true"></span>
       YOUR DEMO WORKSPACE
@@ -12,17 +17,26 @@
       Your simulated quotes and lab applications are saved on this
       device for you to explore.
     </p>
+
   </div>
 </header>
 
+
+<!-- ========================================= -->
+<!-- REQUEST SECTION -->
+<!-- ========================================= -->
+
 <section class="requests-section" aria-label="My demo requests">
+
   <div class="container">
 
+    <!-- REQUEST TOOLBAR -->
     <div class="request-toolbar">
+
       <p class="request-count" role="status">
         {{ requests.length }}
         {{ requests.length === 1 ? 'demo request' : 'demo requests' }}
-        · Contact details and project notes are not stored.
+        · Demo data is stored locally in this browser.
       </p>
 
       <button
@@ -30,15 +44,33 @@
         class="clear-history-link"
         *ngIf="requests.length > 0"
         (click)="openClearModal()">
+
         Clear demo history
+
       </button>
+
     </div>
 
-    <p class="storage-message" *ngIf="storageMessage">
+
+    <!-- STORAGE MESSAGE -->
+    <p
+      class="storage-message"
+      *ngIf="storageMessage"
+      role="alert">
+
       {{ storageMessage }}
+
     </p>
 
-    <div class="empty-state" *ngIf="requests.length === 0">
+
+    <!-- ========================================= -->
+    <!-- EMPTY STATE -->
+    <!-- ========================================= -->
+
+    <div
+      class="empty-state"
+      *ngIf="requests.length === 0">
+
       <h2>Your next test starts with a lab.</h2>
 
       <p>
@@ -46,71 +78,309 @@
         No lab will be contacted.
       </p>
 
-      <a class="primary-button" routerLink="/find-labs">
+      <a
+        class="primary-button"
+        routerLink="/find-labs">
+
         Find a testing lab
         <span aria-hidden="true">↗</span>
+
       </a>
+
     </div>
 
-    <div class="request-list" *ngIf="requests.length > 0">
+
+    <!-- ========================================= -->
+    <!-- REQUEST LIST -->
+    <!-- ========================================= -->
+
+    <div
+      class="request-list"
+      *ngIf="requests.length > 0">
 
       <article
         class="request-card"
         *ngFor="let request of requests; trackBy: trackByRequest">
 
+
+        <!-- REQUEST HEADING -->
         <div class="request-heading">
+
           <div>
+
             <p class="request-reference">
               {{ request.reference }}
             </p>
 
-            <h2>{{ request.title }}</h2>
+            <h2>
+              {{ request.title }}
+            </h2>
+
           </div>
 
-          <span class="status-badge">Demo saved</span>
+          <span class="status-badge">
+            Demo saved
+          </span>
+
         </div>
 
+
+        <!-- ========================================= -->
+        <!-- REQUEST DETAILS -->
+        <!-- ========================================= -->
+
         <dl class="request-details">
+
           <div>
             <dt>Request type</dt>
             <dd>
-              {{ request.type === 'quote' ? 'Quote request' : 'Lab application' }}
+              {{ request.type === 'lab-application'
+                ? 'Lab application'
+                : 'Quote request' }}
             </dd>
           </div>
 
           <div>
             <dt>Laboratory</dt>
-            <dd>{{ request.labName || 'Not selected' }}</dd>
+            <dd>
+              {{ getRequestLabName(request) }}
+            </dd>
           </div>
 
           <div>
-            <dt>City</dt>
-            <dd>{{ request.city || 'Not specified' }}</dd>
+            <dt>City / Location</dt>
+            <dd>
+              {{ getRequestCity(request) }}
+            </dd>
           </div>
 
           <div>
             <dt>Created</dt>
-            <dd>{{ request.createdAt | date:'dd MMM yyyy' }}</dd>
+            <dd>
+              {{ request.createdAt | date:'dd MMM yyyy' }}
+            </dd>
           </div>
+
         </dl>
+
+
+        <!-- ========================================= -->
+        <!-- RATING ACTIONS -->
+        <!-- ========================================= -->
+
+        <div class="request-actions">
+
+          <!-- SAVED RATING -->
+          <div
+            class="saved-rating"
+            *ngIf="getSavedRating(request) as rating">
+
+            <span class="saved-stars">
+              {{ getStarDisplay(rating.rating) }}
+            </span>
+
+            <span class="saved-rating-text">
+              {{ rating.rating }}/5
+            </span>
+
+          </div>
+
+
+          <!-- GIVE / EDIT RATING BUTTON -->
+          <button
+            type="button"
+            class="rating-btn"
+            (click)="openRatingModal(request)">
+
+            <span aria-hidden="true">★</span>
+
+            {{ getSavedRating(request)
+              ? 'Edit Rating'
+              : 'Give Rating' }}
+
+          </button>
+
+        </div>
+
       </article>
 
-      <a class="primary-button" routerLink="/find-labs">
+
+      <!-- FIND ANOTHER LAB -->
+      <a
+        class="primary-button"
+        routerLink="/find-labs">
+
         Find another testing lab
         <span aria-hidden="true">↗</span>
+
       </a>
+
     </div>
 
+
+    <!-- ========================================= -->
+    <!-- STORAGE NOTE -->
+    <!-- ========================================= -->
+
     <p class="storage-note">
-      Demo summaries persist only in this browser. Clearing browser storage
-      removes them. They are not live bookings and cannot be tracked by
-      real laboratories.
+
+      Demo summaries persist only in this browser. Clearing demo history
+      removes saved requests and ratings. These are not live bookings and
+      cannot be tracked by real laboratories.
+
     </p>
 
   </div>
+
 </section>
 
-<!-- Clear demo history confirmation modal -->
+
+<!-- ========================================= -->
+<!-- GIVE RATING MODAL -->
+<!-- ========================================= -->
+
+<div
+  class="modal-overlay"
+  *ngIf="showRatingModal"
+  (click)="closeRatingModal()">
+
+  <div
+    class="rating-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rating-modal-title"
+    (click)="$event.stopPropagation()">
+
+
+    <!-- CLOSE BUTTON -->
+    <button
+      type="button"
+      class="close-btn"
+      aria-label="Close rating popup"
+      (click)="closeRatingModal()">
+
+      &times;
+
+    </button>
+
+
+    <!-- MODAL HEADER -->
+    <div class="rating-header">
+
+      <div class="star-icon">
+        ★
+      </div>
+
+      <h2 id="rating-modal-title">
+        Rate Your Experience
+      </h2>
+
+      <p>
+        How was your experience with
+
+        <strong>
+          {{ selectedRequest
+            ? getRequestLabName(selectedRequest)
+            : 'this laboratory' }}
+        </strong>?
+      </p>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- DYNAMIC STAR SELECTION -->
+    <!-- ========================================= -->
+
+    <div class="stars" aria-label="Select rating">
+
+      <button
+        type="button"
+        *ngFor="let star of stars"
+        [class.active]="isStarActive(star)"
+        [attr.aria-label]="'Rate ' + star + ' out of 5 stars'"
+        [attr.aria-pressed]="star === selectedRating"
+        (mouseenter)="setHoverRating(star)"
+        (mouseleave)="clearHoverRating()"
+        (click)="selectRating(star)">
+
+        ★
+
+      </button>
+
+    </div>
+
+
+    <!-- DYNAMIC RATING TEXT -->
+    <p class="rating-text">
+      {{ getRatingText() }}
+    </p>
+
+
+    <!-- ========================================= -->
+    <!-- FEEDBACK SECTION -->
+    <!-- ========================================= -->
+
+    <div class="feedback-section">
+
+      <label for="feedback">
+        Share your feedback
+      </label>
+
+      <textarea
+        id="feedback"
+        name="feedback"
+        [(ngModel)]="feedback"
+        placeholder="Tell us about your experience..."
+        rows="4"
+        maxlength="500">
+      </textarea>
+
+      <small>
+        {{ feedback.length }}/500 characters
+      </small>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- SUBMIT / UPDATE RATING -->
+    <!-- ========================================= -->
+
+    <button
+      type="button"
+      class="submit-rating"
+      [disabled]="selectedRating === 0"
+      (click)="submitRating()">
+
+      {{ isEditingRating
+        ? 'Update Rating'
+        : 'Submit Rating' }}
+
+    </button>
+
+
+    <!-- SUCCESS MESSAGE -->
+    <div
+      class="success-message"
+      *ngIf="ratingSubmitted"
+      role="status">
+
+      <span>✓</span>
+
+      Thank you! Your feedback has been saved.
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- CLEAR HISTORY CONFIRMATION MODAL -->
+<!-- ========================================= -->
+
 <div
   class="clear-modal-overlay"
   *ngIf="showClearModal"
@@ -123,47 +393,82 @@
     aria-labelledby="clear-modal-title"
     (click)="$event.stopPropagation()">
 
+
+    <!-- MODAL HEADER -->
     <div class="clear-modal-header">
+
       <div>
-        <p class="modal-eyebrow">9KLAB · DEMO</p>
+
+        <p class="modal-eyebrow">
+          PICKNTEST · DEMO
+        </p>
 
         <h2 id="clear-modal-title">
           Clear your demo history?
         </h2>
+
       </div>
 
+
+      <!-- CLOSE BUTTON -->
       <button
         type="button"
         class="modal-close-btn"
         aria-label="Close dialog"
         (click)="closeClearModal()">
+
         &times;
+
       </button>
+
     </div>
 
+
+    <!-- MODAL BODY -->
     <div class="clear-modal-body">
+
       <p>
+
         This removes
-        <strong>{{ requests.length }}</strong>
-        simulated request summaries from this browser.
+
+        <strong>
+          {{ requests.length }}
+        </strong>
+
+        simulated request summaries and their saved ratings from this
+        browser.
+
       </p>
+
     </div>
 
+
+    <!-- MODAL FOOTER -->
     <div class="clear-modal-footer">
+
+      <!-- CANCEL BUTTON -->
       <button
         type="button"
         class="keep-history-btn"
         (click)="closeClearModal()">
+
         Keep history
+
       </button>
 
+
+      <!-- CONFIRM CLEAR BUTTON -->
       <button
         type="button"
         class="confirm-clear-btn"
-        (click)="clearDemoHistory()">
+        (click)="clearAppHistory()">
+
         Clear demo history
+
       </button>
+
     </div>
 
   </div>
+
 </div>
