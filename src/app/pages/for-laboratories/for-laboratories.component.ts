@@ -1,5 +1,6 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+
 import {
   FormBuilder,
   FormGroup,
@@ -13,23 +14,19 @@ import {
   LabApplication
 } from 'src/app/services/request.service';
 
+import { Subscription } from 'rxjs';
+
 @Component({
   selector: 'app-for-laboratories',
   templateUrl: './for-laboratories.component.html',
   styleUrls: ['./for-laboratories.component.scss']
 })
-export class ForLaboratoriesComponent implements OnInit {
-
-  // ==========================================
-  // PROPERTIES
-  // ==========================================
+export class ForLaboratoriesComponent implements OnInit, OnDestroy {
 
   labForm!: FormGroup;
 
   submitted = false;
-
   isSubmitting = false;
-
   showSuccessModal = false;
 
   submitError = '';
@@ -38,9 +35,7 @@ export class ForLaboratoriesComponent implements OnInit {
 
   submittedLab: LabApplication | null = null;
 
-  // ==========================================
-  // CITY OPTIONS
-  // ==========================================
+  private formSubscription?: Subscription;
 
   cities: string[] = [
     'Nagpur',
@@ -52,10 +47,6 @@ export class ForLaboratoriesComponent implements OnInit {
     'Bengaluru'
   ];
 
-  // ==========================================
-  // TESTING CAPABILITIES
-  // ==========================================
-
   capabilities: string[] = [
     'Concrete',
     'Cement',
@@ -66,27 +57,22 @@ export class ForLaboratoriesComponent implements OnInit {
     'Water'
   ];
 
-  // ==========================================
-  // CONSTRUCTOR
-  // ==========================================
-
   constructor(
     private fb: FormBuilder,
     private requestService: RequestService,
     private router: Router
   ) {}
 
-  // ==========================================
-  // INITIALIZATION
-  // ==========================================
-
   ngOnInit(): void {
     this.initializeForm();
+    this.watchAccreditation();
   }
 
-  // ==========================================
-  // INITIALIZE REGISTRATION FORM
-  // ==========================================
+  ngOnDestroy(): void {
+    this.formSubscription?.unsubscribe();
+  }
+
+  // FORM INITIALIZATION
 
   initializeForm(): void {
 
@@ -96,45 +82,42 @@ export class ForLaboratoriesComponent implements OnInit {
         '',
         [
           Validators.required,
-          Validators.minLength(3)
+          Validators.minLength(3),
+          Validators.maxLength(100)
         ]
       ],
 
-      city: [
-        '',
-        Validators.required
-      ],
+      city: ['', Validators.required],
 
       area: [
         '',
-        Validators.required
+        [
+          Validators.required,
+          Validators.minLength(2)
+        ]
       ],
 
       address: [
         '',
         [
           Validators.required,
-          Validators.minLength(5)
+          Validators.minLength(5),
+          Validators.maxLength(300)
         ]
       ],
 
-      accreditation: [
-        '',
-        Validators.required
-      ],
+      accreditation: ['', Validators.required],
 
       certificate: [''],
 
-      pickup: [
-        '',
-        Validators.required
-      ],
+      pickup: ['', Validators.required],
 
       contactName: [
         '',
         [
           Validators.required,
-          Validators.minLength(3)
+          Validators.minLength(3),
+          Validators.maxLength(80)
         ]
       ],
 
@@ -154,18 +137,123 @@ export class ForLaboratoriesComponent implements OnInit {
         ]
       ],
 
-      consent: [
-        false,
-        Validators.requiredTrue
-      ]
+      consent: [false, Validators.requiredTrue]
 
     });
 
   }
 
-  // ==========================================
-  // FORM VALIDATION
-  // ==========================================
+  // DYNAMIC NABL VALIDATION
+
+  watchAccreditation(): void {
+
+    const accreditationControl =
+      this.labForm.get('accreditation');
+
+    const certificateControl =
+      this.labForm.get('certificate');
+
+    if (!accreditationControl || !certificateControl) {
+      return;
+    }
+
+    this.formSubscription =
+      accreditationControl.valueChanges.subscribe(value => {
+
+        if (value === 'NABL Accredited') {
+
+          certificateControl.setValidators([
+            Validators.required,
+            Validators.minLength(3)
+          ]);
+
+        } else {
+
+          certificateControl.clearValidators();
+          certificateControl.setValue('', { emitEvent: false });
+          certificateControl.markAsUntouched();
+
+        }
+
+        certificateControl.updateValueAndValidity();
+
+      });
+
+  }
+
+  // LIVE FORM PROGRESS
+
+  get totalFieldCount(): number {
+
+    const baseCount = 11;
+
+    return this.labForm?.get('accreditation')?.value === 'NABL Accredited'
+      ? baseCount + 1
+      : baseCount;
+
+  }
+
+  get completedFieldCount(): number {
+
+    if (!this.labForm) {
+      return 0;
+    }
+
+    const requiredControls = [
+      'labName',
+      'city',
+      'area',
+      'address',
+      'accreditation',
+      'pickup',
+      'contactName',
+      'mobile',
+      'email',
+      'consent'
+    ];
+
+    let completed = 0;
+
+    requiredControls.forEach(controlName => {
+
+      const control = this.labForm.get(controlName);
+
+      if (control && control.valid) {
+        completed++;
+      }
+
+    });
+
+    // Capability selection counts as one completed section.
+    if (this.selectedCapabilities.length > 0) {
+      completed++;
+    }
+
+    // Certificate is required for NABL selection.
+    if (
+      this.labForm.get('accreditation')?.value === 'NABL Accredited' &&
+      this.labForm.get('certificate')?.valid
+    ) {
+      completed++;
+    }
+
+    return completed;
+
+  }
+
+  get completionPercentage(): number {
+
+    if (!this.labForm) {
+      return 0;
+    }
+
+    return Math.round(
+      (this.completedFieldCount / this.totalFieldCount) * 100
+    );
+
+  }
+
+  // FIELD VALIDATION
 
   isInvalid(controlName: string): boolean {
 
@@ -179,19 +267,13 @@ export class ForLaboratoriesComponent implements OnInit {
 
   }
 
-  // ==========================================
-  // CHECK SELECTED CAPABILITY
-  // ==========================================
+  // CAPABILITY SELECTION
 
   isCapabilitySelected(capability: string): boolean {
 
     return this.selectedCapabilities.includes(capability);
 
   }
-
-  // ==========================================
-  // SELECT / UNSELECT CAPABILITIES
-  // ==========================================
 
   onCapabilityChange(
     event: Event,
@@ -203,9 +285,10 @@ export class ForLaboratoriesComponent implements OnInit {
     if (checkbox.checked) {
 
       if (!this.selectedCapabilities.includes(capability)) {
-
-        this.selectedCapabilities.push(capability);
-
+        this.selectedCapabilities = [
+          ...this.selectedCapabilities,
+          capability
+        ];
       }
 
     } else {
@@ -219,9 +302,7 @@ export class ForLaboratoriesComponent implements OnInit {
 
   }
 
-  // ==========================================
-  // GENERATE APPLICATION REFERENCE
-  // ==========================================
+  // APPLICATION REFERENCE
 
   generateReference(): string {
 
@@ -235,35 +316,32 @@ export class ForLaboratoriesComponent implements OnInit {
       .toUpperCase()
       .slice(-5);
 
-    return `LAB-${datePart}-${randomPart}`;
+    return `PNT-LAB-${datePart}-${randomPart}`;
 
   }
 
-  // ==========================================
-  // SUBMIT LABORATORY APPLICATION
-  // ==========================================
+  // SUBMIT APPLICATION
 
   onSubmit(): void {
 
     this.submitted = true;
-
     this.submitError = '';
 
-    // Prevent multiple submissions
     if (this.isSubmitting) {
       return;
     }
 
-    // Validate form
     if (this.labForm.invalid) {
 
       this.labForm.markAllAsTouched();
+
+      this.submitError =
+        'Please complete all required fields correctly.';
 
       return;
 
     }
 
-    // Validate testing capabilities
     if (this.selectedCapabilities.length === 0) {
 
       this.submitError =
@@ -276,10 +354,6 @@ export class ForLaboratoriesComponent implements OnInit {
     this.isSubmitting = true;
 
     const formValue = this.labForm.getRawValue();
-
-    // ==========================================
-    // CREATE LABORATORY APPLICATION
-    // ==========================================
 
     const application: LabApplication = {
 
@@ -319,31 +393,16 @@ export class ForLaboratoriesComponent implements OnInit {
 
     };
 
-    // ==========================================
-    // SAVE APPLICATION USING REQUEST SERVICE
-    // ==========================================
-
     try {
 
-      // IMPORTANT:
-      // This application uses the SAME LabApplication
-      // interface imported from request.service.ts.
-
+      // Existing local RequestService integration.
       this.requestService.addRequest(application);
 
-      // Save submitted application for popup
       this.submittedLab = application;
 
-      // Show success modal
       this.showSuccessModal = true;
 
-      // Reset form
-      this.labForm.reset();
-
-      // Clear selected capabilities
-      this.selectedCapabilities = [];
-
-      this.submitted = false;
+      this.resetForm();
 
     } catch (error) {
 
@@ -353,7 +412,7 @@ export class ForLaboratoriesComponent implements OnInit {
       );
 
       this.submitError =
-        'Something went wrong while submitting. Please try again.';
+        'Unable to save the demo application. Please try again.';
 
     } finally {
 
@@ -363,9 +422,31 @@ export class ForLaboratoriesComponent implements OnInit {
 
   }
 
-  // ==========================================
-  // CLOSE SUCCESS MODAL
-  // ==========================================
+  // RESET FORM
+
+  resetForm(): void {
+
+    this.labForm.reset({
+      labName: '',
+      city: '',
+      area: '',
+      address: '',
+      accreditation: '',
+      certificate: '',
+      pickup: '',
+      contactName: '',
+      mobile: '',
+      email: '',
+      consent: false
+    });
+
+    this.selectedCapabilities = [];
+    this.submitted = false;
+    this.submitError = '';
+
+  }
+
+  // CLOSE MODAL
 
   closeSuccessModal(): void {
 
@@ -373,9 +454,7 @@ export class ForLaboratoriesComponent implements OnInit {
 
   }
 
-  // ==========================================
-  // VIEW DEMO APPLICATIONS
-  // ==========================================
+  // NAVIGATE TO DEMO REQUESTS
 
   viewDemoApplications(): void {
 

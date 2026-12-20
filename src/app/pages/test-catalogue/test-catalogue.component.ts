@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 
 interface CatalogueTest {
@@ -17,11 +18,16 @@ interface CatalogueTest {
   styleUrls: ['./test-catalogue.component.scss']
 })
 export class TestCatalogueComponent implements OnInit {
-   constructor() { }
 
-  ngOnInit(): void {
-  }
-categories: string[] = [
+  constructor() {}
+
+  ngOnInit(): void {}
+
+  // ==================================
+  // CATEGORY CONFIGURATION
+  // ==================================
+
+  categories: string[] = [
     'All tests',
     'Concrete',
     'Cement',
@@ -32,10 +38,26 @@ categories: string[] = [
     'Water'
   ];
 
+  // ==================================
+  // FILTER AND VIEW STATE
+  // ==================================
+
   selectedCategory = 'All tests';
+
   searchText = '';
 
+  sortBy = 'default';
+
+  viewMode: 'grid' | 'list' = 'grid';
+
+
+  // ==================================
+  // TEST CATALOGUE DATA
+  // Existing illustrative demo records
+  // ==================================
+
   tests: CatalogueTest[] = [
+
     {
       id: 1,
       category: 'Concrete',
@@ -48,6 +70,7 @@ categories: string[] = [
       guidance:
         'Confirm cube dimensions, specimen count, casting date and required test age with the laboratory.'
     },
+
     {
       id: 2,
       category: 'Concrete',
@@ -60,6 +83,7 @@ categories: string[] = [
       guidance:
         'Share the site location, member details and accessible test areas. Confirm the assessment scope before booking.'
     },
+
     {
       id: 3,
       category: 'Cement',
@@ -72,6 +96,7 @@ categories: string[] = [
       guidance:
         'Confirm sample quantity and test method. Keep cement dry in a sealed, labelled container.'
     },
+
     {
       id: 4,
       category: 'Cement',
@@ -84,6 +109,7 @@ categories: string[] = [
       guidance:
         'Confirm cement type, required quantity and test ages. Preparation and curing affect the total timeline.'
     },
+
     {
       id: 5,
       category: 'Aggregates',
@@ -96,6 +122,7 @@ categories: string[] = [
       guidance:
         'Share the aggregate type and nominal size so the laboratory can confirm the required sample quantity.'
     },
+
     {
       id: 6,
       category: 'Aggregates',
@@ -108,6 +135,7 @@ categories: string[] = [
       guidance:
         'Confirm the applicable size fraction and quantity. Supply a representative sample in a secure bag.'
     },
+
     {
       id: 7,
       category: 'Soil',
@@ -120,6 +148,7 @@ categories: string[] = [
       guidance:
         'Confirm whether sieve analysis, hydrometer analysis or both are required. Label the location and depth.'
     },
+
     {
       id: 8,
       category: 'Soil',
@@ -132,6 +161,7 @@ categories: string[] = [
       guidance:
         'Confirm sample quantity and preparation requirements. Include borehole ID, depth and soil description.'
     },
+
     {
       id: 9,
       category: 'Soil',
@@ -144,6 +174,7 @@ categories: string[] = [
       guidance:
         'Confirm grading, mould size and required bulk sample quantity with the laboratory before dispatch.'
     },
+
     {
       id: 10,
       category: 'Steel',
@@ -156,6 +187,7 @@ categories: string[] = [
       guidance:
         'Confirm bar diameter, grade, specimen length and sample count. Include batch or heat references.'
     },
+
     {
       id: 11,
       category: 'Bricks',
@@ -168,6 +200,7 @@ categories: string[] = [
       guidance:
         'Confirm brick type, required number of units and conditioning time. Protect specimens during transport.'
     },
+
     {
       id: 12,
       category: 'Water',
@@ -180,42 +213,132 @@ categories: string[] = [
       guidance:
         'Ask the laboratory for the correct container, sample volume, preservation and delivery requirements.'
     }
+
   ];
 
+
+  // ==================================
+  // FILTERED TESTS
+  // ==================================
+
   get filteredTests(): CatalogueTest[] {
+
     const query = this.searchText.trim().toLowerCase();
 
-    return this.tests.filter((test) => {
+    let result = this.tests.filter(test => {
+
       const matchesCategory =
         this.selectedCategory === 'All tests' ||
         test.category === this.selectedCategory;
 
-      const searchableText =
-        `${test.name} ${test.category} ${test.description}`
-          .toLowerCase();
+      const searchableText = [
+        test.name,
+        test.category,
+        test.description,
+        test.guidance
+      ].join(' ').toLowerCase();
 
-      const matchesSearch = searchableText.includes(query);
+      const matchesSearch =
+        !query || searchableText.includes(query);
 
       return matchesCategory && matchesSearch;
+
     });
+
+
+    // Sorting
+    if (this.sortBy === 'name') {
+
+      result = [...result].sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+
+    } else if (this.sortBy === 'days') {
+
+      result = [...result].sort((a, b) =>
+        a.days - b.days
+      );
+
+    }
+
+    return result;
+
   }
+
+
+  // ==================================
+  // ACTIVE FILTER DETECTION
+  // ==================================
+
+  get hasActiveFilters(): boolean {
+
+    return (
+      this.selectedCategory !== 'All tests' ||
+      this.searchText.trim().length > 0 ||
+      this.sortBy !== 'default'
+    );
+
+  }
+
+
+  // ==================================
+  // CATEGORY FILTER
+  // ==================================
 
   selectCategory(category: string): void {
+
     this.selectedCategory = category;
+
   }
 
-  onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.searchText = input.value;
+
+  // ==================================
+  // CATEGORY TEST COUNT
+  // ==================================
+
+  getCategoryCount(category: string): number {
+
+    if (category === 'All tests') {
+
+      return this.tests.length;
+
+    }
+
+    return this.tests.filter(
+      test => test.category === category
+    ).length;
+
   }
+
+
+  // ==================================
+  // CLEAR ALL FILTERS
+  // ==================================
 
   clearFilters(): void {
+
     this.selectedCategory = 'All tests';
+
     this.searchText = '';
+
+    this.sortBy = 'default';
+
+    this.viewMode = 'grid';
+
   }
 
-  trackByTest(_index: number, test: CatalogueTest): number {
+
+  // ==================================
+  // OPTIMIZED CARD RENDERING
+  // ==================================
+
+  trackByTest(
+    index: number,
+    test: CatalogueTest
+  ): number {
+
     return test.id;
+
   }
- 
+
 }

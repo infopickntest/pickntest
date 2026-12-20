@@ -461,4 +461,15 @@ export class LabResultsComponent implements OnInit {
        first.focus();
      }
    }
+
+   // Rating and review
+showReviewModal = false;
+selectedRating = 0;
+reviewText = '';
+
+// Final success popup
+showFinalSuccess = false;
+
+// Review data
+submittedReview: any = null;
  }

@@ -1,18 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+html,
 body {
   margin: 0;
+  padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+app-root {
+  display: block;
 }
 
-#lab-results {
-  scroll-margin-top: 90px;
+app-header {
+  display: block;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.page-content {
+  margin: 0;
+  padding: 0;
+  min-height: auto;
+}
+
+router-outlet {
+  display: none;
 }

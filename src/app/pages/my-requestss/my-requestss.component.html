@@ -1,243 +1,269 @@
 
-<!-- ========================================= -->
-<!-- WORKSPACE HEADER -->
-<!-- ========================================= -->
+<!-- =========================================
+     PICKNTEST — MY REQUESTS WORKSPACE
+========================================= -->
 
 <header class="workspace-header">
   <div class="container">
+    <div class="header-content">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          PICKNTEST · YOUR WORKSPACE
+        </p>
 
-    <p class="eyebrow">
-      <span aria-hidden="true"></span>
-      YOUR DEMO WORKSPACE
-    </p>
+        <h1>Your testing activity.<br /><span>All in one place.</span></h1>
 
-    <h1>Every request, in one place.</h1>
+        <p class="header-description">
+          Keep track of your simulated quote requests and laboratory
+          applications from one convenient workspace.
+        </p>
+      </div>
 
-    <p class="header-description">
-      Your simulated quotes and lab applications are saved on this
-      device for you to explore.
-    </p>
+      <a routerLink="/find-labs" class="header-cta">
+        Find a testing lab <span aria-hidden="true">↗</span>
+      </a>
+    </div>
 
+    <div class="workspace-meta">
+      <span><span class="live-dot"></span> Demo workspace</span>
+      <span>Saved in this browser</span>
+    </div>
   </div>
 </header>
 
-
-<!-- ========================================= -->
-<!-- REQUEST SECTION -->
-<!-- ========================================= -->
-
-<section class="requests-section" aria-label="My demo requests">
-
+<section class="dashboard-section">
   <div class="container">
 
-    <!-- REQUEST TOOLBAR -->
-    <div class="request-toolbar">
+    <!-- DASHBOARD STATISTICS -->
+    <div class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-icon green-icon">▤</div>
+        <p>Total requests</p>
+        <strong>{{ requests.length }}</strong>
+        <span>Saved demo records</span>
+      </article>
 
-      <p class="request-count" role="status">
-        {{ requests.length }}
-        {{ requests.length === 1 ? 'demo request' : 'demo requests' }}
-        · Demo data is stored locally in this browser.
-      </p>
+      <article class="stat-card">
+        <div class="stat-icon lime-icon">⌂</div>
+        <p>Lab applications</p>
+        <strong>{{ labApplicationCount }}</strong>
+        <span>Laboratory registrations</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon blue-icon">⇄</div>
+        <p>Quote requests</p>
+        <strong>{{ quoteRequestCount }}</strong>
+        <span>Testing enquiries</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon gold-icon">★</div>
+        <p>Ratings submitted</p>
+        <strong>{{ ratingsCount }}</strong>
+        <span>Saved feedback entries</span>
+      </article>
+    </div>
+
+    <!-- REQUEST MANAGEMENT -->
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">YOUR ACTIVITY</p>
+        <h2>Request history</h2>
+        <p>Search, filter and review your saved demo activity.</p>
+      </div>
 
       <button
         type="button"
         class="clear-history-link"
         *ngIf="requests.length > 0"
         (click)="openClearModal()">
-
-        Clear demo history
-
+        <span aria-hidden="true">⌫</span> Clear history
       </button>
-
     </div>
 
-
-    <!-- STORAGE MESSAGE -->
-    <p
-      class="storage-message"
-      *ngIf="storageMessage"
-      role="alert">
-
+    <!-- STORAGE ERROR -->
+    <div class="storage-message" *ngIf="storageMessage" role="alert">
       {{ storageMessage }}
-
-    </p>
-
-
-    <!-- ========================================= -->
-    <!-- EMPTY STATE -->
-    <!-- ========================================= -->
-
-    <div
-      class="empty-state"
-      *ngIf="requests.length === 0">
-
-      <h2>Your next test starts with a lab.</h2>
-
-      <p>
-        Try a quote request and it will appear here with a demo reference.
-        No lab will be contacted.
-      </p>
-
-      <a
-        class="primary-button"
-        routerLink="/find-labs">
-
-        Find a testing lab
-        <span aria-hidden="true">↗</span>
-
-      </a>
-
     </div>
 
+    <!-- SEARCH AND FILTER TOOLBAR -->
+    <div class="request-toolbar" *ngIf="requests.length > 0">
 
-    <!-- ========================================= -->
-    <!-- REQUEST LIST -->
-    <!-- ========================================= -->
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by reference, lab or city..."
+          aria-label="Search requests" />
+        <button
+          type="button"
+          *ngIf="searchTerm"
+          (click)="searchTerm = ''"
+          aria-label="Clear search">
+          &times;
+        </button>
+      </div>
 
-    <div
-      class="request-list"
-      *ngIf="requests.length > 0">
+      <div class="toolbar-controls">
+        <select
+          [(ngModel)]="selectedFilter"
+          aria-label="Filter requests">
+          <option value="all">All requests</option>
+          <option value="quote">Quote requests</option>
+          <option value="lab">Lab applications</option>
+        </select>
+
+        <select
+          [(ngModel)]="sortOrder"
+          aria-label="Sort requests">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- REQUEST COUNT -->
+    <div class="results-summary" *ngIf="requests.length > 0">
+      <span>
+        Showing <strong>{{ filteredRequests.length }}</strong>
+        of {{ requests.length }} requests
+      </span>
+      <button
+        type="button"
+        *ngIf="searchTerm || selectedFilter !== 'all'"
+        (click)="resetFilters()">
+        Reset filters
+      </button>
+    </div>
+
+    <!-- EMPTY WORKSPACE -->
+    <div class="empty-state" *ngIf="requests.length === 0">
+      <div class="empty-illustration">
+        <span>▤</span>
+      </div>
+      <p class="section-eyebrow">A FRESH START</p>
+      <h2>Your workspace is ready.</h2>
+      <p>
+        When you submit a demo quote request or laboratory application,
+        it will appear here.
+      </p>
+      <a routerLink="/find-labs" class="primary-button">
+        Explore testing labs <span>↗</span>
+      </a>
+    </div>
+
+    <!-- NO SEARCH RESULTS -->
+    <div class="no-results" *ngIf="requests.length > 0 && filteredRequests.length === 0">
+      <span>⌕</span>
+      <h3>No matching requests</h3>
+      <p>Try another search term or change your filters.</p>
+      <button type="button" class="reset-button" (click)="resetFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <!-- REQUEST CARDS -->
+    <div class="request-list" *ngIf="filteredRequests.length > 0">
 
       <article
         class="request-card"
-        *ngFor="let request of requests; trackBy: trackByRequest">
+        *ngFor="let request of filteredRequests; trackBy: trackByRequest">
 
+        <div class="request-card-top">
+          <div class="request-type">
+            <span class="type-icon"
+              [class.lab-type]="request.type === 'lab-application'"
+              [class.quote-type]="request.type !== 'lab-application'">
+              {{ request.type === 'lab-application' ? '⌂' : '⇄' }}
+            </span>
 
-        <!-- REQUEST HEADING -->
-        <div class="request-heading">
-
-          <div>
-
-            <p class="request-reference">
-              {{ request.reference }}
-            </p>
-
-            <h2>
-              {{ request.title }}
-            </h2>
-
+            <span>
+              {{ request.type === 'lab-application'
+                ? 'LABORATORY APPLICATION'
+                : 'QUOTE REQUEST' }}
+            </span>
           </div>
 
           <span class="status-badge">
-            Demo saved
+            <span></span> Demo saved
           </span>
-
         </div>
 
-
-        <!-- ========================================= -->
-        <!-- REQUEST DETAILS -->
-        <!-- ========================================= -->
-
-        <dl class="request-details">
-
+        <div class="request-heading">
           <div>
-            <dt>Request type</dt>
-            <dd>
+            <p class="request-reference">{{ request.reference }}</p>
+            <h3>{{ request.title || getRequestLabName(request) }}</h3>
+          </div>
+
+          <div class="request-date">
+            <span>CREATED</span>
+            <strong>{{ request.createdAt | date:'dd MMM yyyy' }}</strong>
+          </div>
+        </div>
+
+        <div class="request-details">
+          <div class="detail-item">
+            <span class="detail-label">Laboratory</span>
+            <strong>{{ getRequestLabName(request) }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">City / Location</span>
+            <strong>{{ getRequestCity(request) }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Request type</span>
+            <strong>
               {{ request.type === 'lab-application'
                 ? 'Lab application'
-                : 'Quote request' }}
-            </dd>
+                : 'Testing enquiry' }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="request-card-footer">
+
+          <div class="saved-rating" *ngIf="getSavedRating(request) as rating">
+            <span class="saved-stars">{{ getStarDisplay(rating.rating) }}</span>
+            <strong>{{ rating.rating }}/5</strong>
+            <span class="rating-caption">Your rating</span>
           </div>
 
-          <div>
-            <dt>Laboratory</dt>
-            <dd>
-              {{ getRequestLabName(request) }}
-            </dd>
+          <div class="not-rated" *ngIf="!getSavedRating(request)">
+            <span>★</span> Not rated yet
           </div>
 
-          <div>
-            <dt>City / Location</dt>
-            <dd>
-              {{ getRequestCity(request) }}
-            </dd>
-          </div>
-
-          <div>
-            <dt>Created</dt>
-            <dd>
-              {{ request.createdAt | date:'dd MMM yyyy' }}
-            </dd>
-          </div>
-
-        </dl>
-
-
-        <!-- ========================================= -->
-        <!-- RATING ACTIONS -->
-        <!-- ========================================= -->
-
-        <div class="request-actions">
-
-          <!-- SAVED RATING -->
-          <div
-            class="saved-rating"
-            *ngIf="getSavedRating(request) as rating">
-
-            <span class="saved-stars">
-              {{ getStarDisplay(rating.rating) }}
-            </span>
-
-            <span class="saved-rating-text">
-              {{ rating.rating }}/5
-            </span>
-
-          </div>
-
-
-          <!-- GIVE / EDIT RATING BUTTON -->
           <button
             type="button"
             class="rating-btn"
             (click)="openRatingModal(request)">
-
-            <span aria-hidden="true">★</span>
-
-            {{ getSavedRating(request)
-              ? 'Edit Rating'
-              : 'Give Rating' }}
-
+            <span>★</span>
+            {{ getSavedRating(request) ? 'Edit rating' : 'Rate experience' }}
           </button>
-
         </div>
-
       </article>
-
-
-      <!-- FIND ANOTHER LAB -->
-      <a
-        class="primary-button"
-        routerLink="/find-labs">
-
-        Find another testing lab
-        <span aria-hidden="true">↗</span>
-
-      </a>
-
     </div>
 
-
-    <!-- ========================================= -->
-    <!-- STORAGE NOTE -->
-    <!-- ========================================= -->
-
-    <p class="storage-note">
-
-      Demo summaries persist only in this browser. Clearing demo history
-      removes saved requests and ratings. These are not live bookings and
-      cannot be tracked by real laboratories.
-
-    </p>
+    <!-- FOOTNOTE -->
+    <div class="workspace-note">
+      <span class="note-icon">i</span>
+      <p>
+        <strong>Demo environment:</strong> These records and ratings are
+        stored in this browser only. They are not live bookings, confirmed
+        laboratory applications or verified customer reviews.
+      </p>
+    </div>
 
   </div>
-
 </section>
 
-
-<!-- ========================================= -->
-<!-- GIVE RATING MODAL -->
-<!-- ========================================= -->
+<!-- =========================================
+     RATING MODAL
+========================================= -->
 
 <div
   class="modal-overlay"
@@ -251,49 +277,29 @@
     aria-labelledby="rating-modal-title"
     (click)="$event.stopPropagation()">
 
-
-    <!-- CLOSE BUTTON -->
     <button
       type="button"
       class="close-btn"
       aria-label="Close rating popup"
       (click)="closeRatingModal()">
-
       &times;
-
     </button>
 
-
-    <!-- MODAL HEADER -->
     <div class="rating-header">
-
-      <div class="star-icon">
-        ★
-      </div>
-
+      <div class="star-icon">★</div>
+      <p class="section-eyebrow">YOUR FEEDBACK MATTERS</p>
       <h2 id="rating-modal-title">
-        Rate Your Experience
+        Rate your experience
       </h2>
-
       <p>
-        How was your experience with
-
+        Share your feedback about
         <strong>
-          {{ selectedRequest
-            ? getRequestLabName(selectedRequest)
-            : 'this laboratory' }}
-        </strong>?
+          {{ selectedRequest ? getRequestLabName(selectedRequest) : 'this request' }}
+        </strong>.
       </p>
-
     </div>
 
-
-    <!-- ========================================= -->
-    <!-- DYNAMIC STAR SELECTION -->
-    <!-- ========================================= -->
-
     <div class="stars" aria-label="Select rating">
-
       <button
         type="button"
         *ngFor="let star of stars"
@@ -302,84 +308,46 @@
         [attr.aria-pressed]="star === selectedRating"
         (mouseenter)="setHoverRating(star)"
         (mouseleave)="clearHoverRating()"
+        (focus)="setHoverRating(star)"
+        (blur)="clearHoverRating()"
         (click)="selectRating(star)">
-
         ★
-
       </button>
-
     </div>
 
-
-    <!-- DYNAMIC RATING TEXT -->
-    <p class="rating-text">
-      {{ getRatingText() }}
-    </p>
-
-
-    <!-- ========================================= -->
-    <!-- FEEDBACK SECTION -->
-    <!-- ========================================= -->
+    <p class="rating-text">{{ getRatingText() }}</p>
 
     <div class="feedback-section">
-
-      <label for="feedback">
-        Share your feedback
-      </label>
-
+      <label for="feedback">Your comments <span>(optional)</span></label>
       <textarea
         id="feedback"
         name="feedback"
         [(ngModel)]="feedback"
-        placeholder="Tell us about your experience..."
+        placeholder="What went well? What could be improved?"
         rows="4"
-        maxlength="500">
-      </textarea>
-
-      <small>
-        {{ feedback.length }}/500 characters
-      </small>
-
+        maxlength="500"></textarea>
+      <small>{{ feedback.length }}/500 characters</small>
     </div>
-
-
-    <!-- ========================================= -->
-    <!-- SUBMIT / UPDATE RATING -->
-    <!-- ========================================= -->
 
     <button
       type="button"
       class="submit-rating"
       [disabled]="selectedRating === 0"
       (click)="submitRating()">
-
-      {{ isEditingRating
-        ? 'Update Rating'
-        : 'Submit Rating' }}
-
+      {{ isEditingRating ? 'Update my rating' : 'Submit my rating' }}
+      <span>↗</span>
     </button>
 
-
-    <!-- SUCCESS MESSAGE -->
-    <div
-      class="success-message"
-      *ngIf="ratingSubmitted"
-      role="status">
-
+    <div class="success-message" *ngIf="ratingSubmitted" role="status">
       <span>✓</span>
-
-      Thank you! Your feedback has been saved.
-
+      Your demo feedback has been saved in this browser.
     </div>
-
   </div>
-
 </div>
 
-
-<!-- ========================================= -->
-<!-- CLEAR HISTORY CONFIRMATION MODAL -->
-<!-- ========================================= -->
+<!-- =========================================
+     CLEAR HISTORY MODAL
+========================================= -->
 
 <div
   class="clear-modal-overlay"
@@ -393,82 +361,39 @@
     aria-labelledby="clear-modal-title"
     (click)="$event.stopPropagation()">
 
+    <button
+      type="button"
+      class="modal-close-btn"
+      aria-label="Close dialog"
+      (click)="closeClearModal()">
+      &times;
+    </button>
 
-    <!-- MODAL HEADER -->
-    <div class="clear-modal-header">
+    <div class="delete-icon">⌫</div>
+    <p class="section-eyebrow">WORKSPACE MANAGEMENT</p>
 
-      <div>
+    <h2 id="clear-modal-title">Clear your demo history?</h2>
 
-        <p class="modal-eyebrow">
-          PICKNTEST · DEMO
-        </p>
+    <p class="clear-description">
+      This will remove
+      <strong>{{ requests.length }} saved request(s)</strong>
+      and their ratings from this browser. This action cannot be undone.
+    </p>
 
-        <h2 id="clear-modal-title">
-          Clear your demo history?
-        </h2>
-
-      </div>
-
-
-      <!-- CLOSE BUTTON -->
-      <button
-        type="button"
-        class="modal-close-btn"
-        aria-label="Close dialog"
-        (click)="closeClearModal()">
-
-        &times;
-
-      </button>
-
-    </div>
-
-
-    <!-- MODAL BODY -->
-    <div class="clear-modal-body">
-
-      <p>
-
-        This removes
-
-        <strong>
-          {{ requests.length }}
-        </strong>
-
-        simulated request summaries and their saved ratings from this
-        browser.
-
-      </p>
-
-    </div>
-
-
-    <!-- MODAL FOOTER -->
     <div class="clear-modal-footer">
-
-      <!-- CANCEL BUTTON -->
       <button
         type="button"
         class="keep-history-btn"
         (click)="closeClearModal()">
-
-        Keep history
-
+        Keep my history
       </button>
 
-
-      <!-- CONFIRM CLEAR BUTTON -->
       <button
         type="button"
         class="confirm-clear-btn"
         (click)="clearAppHistory()">
-
-        Clear demo history
-
+        Yes, clear history
       </button>
-
     </div>
-
   </div>
-
 </div>

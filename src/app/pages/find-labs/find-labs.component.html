@@ -1,100 +1,205 @@
 
 <section class="find-labs-section">
+
   <div class="find-labs-container">
 
-    <!-- Section Heading -->
-    <div class="section-heading">
+    <!-- Hero heading -->
+    <div class="hero-content">
+
       <div class="eyebrow">
-        <span class="eyebrow-line"></span>
-        FIND LOCAL EXPERTISE
+        <span class="eyebrow-dot"></span>
+        SMART LAB DISCOVERY
       </div>
 
-      <h1>A lab that fits your project.</h1>
+      <h1>
+        Find the right lab.
+        <span>Build with confidence.</span>
+      </h1>
 
-      <p>
-        Choose your city and test, refine the results,
-        then compare up to three laboratories.
+      <p class="hero-description">
+        Discover construction material testing laboratories,
+        explore testing services and compare your options
+        in one place.
       </p>
+
+      <div class="hero-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">⌖</span>
+          <span>Location-based search</span>
+        </div>
+
+        <span class="highlight-divider"></span>
+
+        <div class="highlight-item">
+          <span class="highlight-icon">◈</span>
+          <span>Multiple testing categories</span>
+        </div>
+
+        <span class="highlight-divider"></span>
+
+        <div class="highlight-item">
+          <span class="highlight-icon">⇄</span>
+          <span>Compare up to 3 labs</span>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Search Form -->
-    <form
-      class="search-panel"
-      (ngSubmit)="findLabs()"
-    >
+    <!-- Search card -->
+    <div class="search-card">
 
-      <!-- City -->
-      <div class="search-field city-field">
-        <label for="projectCity">
-          PROJECT CITY
-        </label>
+      <div class="search-card-header">
 
-        <select
-          id="projectCity"
-          name="projectCity"
-          [(ngModel)]="selectedCity"
-        >
-          <option
-            *ngFor="let city of cities"
-            [value]="city"
-          >
-            {{ city }}
-          </option>
-        </select>
+        <div>
+          <span class="card-eyebrow">START YOUR SEARCH</span>
+          <h2>What are you looking for?</h2>
+          <p>Choose your requirements to discover suitable labs.</p>
+        </div>
+
+        <div class="search-card-icon">
+          <span>⌕</span>
+        </div>
+
       </div>
 
-      <!-- Test -->
-      <div class="search-field test-field">
-        <label for="testType">
-          WHAT DO YOU NEED TO TEST?
-        </label>
-
-        <select
-          id="testType"
-          name="testType"
-          [(ngModel)]="selectedTest"
-        >
-          <option
-            *ngFor="let test of testTypes"
-            [value]="test"
-          >
-            {{ test }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Keyword -->
-      <div class="search-field keyword-field">
-        <label for="searchKeyword">
-          LAB, AREA OR KEYWORD
-        </label>
-
-        <input
-          id="searchKeyword"
-          type="text"
-          name="searchKeyword"
-          [(ngModel)]="searchKeyword"
-          placeholder="e.g. Hingna, soil"
-        />
-      </div>
-
-      <!-- Search Button -->
-      <button
-        type="submit"
-        class="find-button"
+      <form
+        class="search-form"
+        (ngSubmit)="findLabs()"
       >
-        <span>Find labs</span>
-        <span class="arrow">↗</span>
-      </button>
 
-    </form>
+        <!-- City -->
+        <div class="search-field">
 
-    <!-- Material Categories -->
-    <div class="material-filter">
+          <label for="projectCity">
+            <span class="field-icon">⌖</span>
+            PROJECT LOCATION
+          </label>
 
-      <span class="filter-label">
-        Browse by material
-      </span>
+          <div class="input-wrapper">
+
+            <select
+              id="projectCity"
+              name="projectCity"
+              [(ngModel)]="selectedCity"
+              required
+            >
+              <option
+                *ngFor="let city of cities"
+                [value]="city"
+              >
+                {{ city }}
+              </option>
+            </select>
+
+            <span class="select-arrow">⌄</span>
+
+          </div>
+
+        </div>
+
+        <!-- Testing category -->
+        <div class="search-field">
+
+          <label for="testType">
+            <span class="field-icon">◈</span>
+            TESTING CATEGORY
+          </label>
+
+          <div class="input-wrapper">
+
+            <select
+              id="testType"
+              name="testType"
+              [(ngModel)]="selectedTest"
+              (ngModelChange)="onTestChange()"
+              required
+            >
+              <option
+                *ngFor="let test of testTypes"
+                [value]="test"
+              >
+                {{ test }}
+              </option>
+            </select>
+
+            <span class="select-arrow">⌄</span>
+
+          </div>
+
+        </div>
+
+        <!-- Keyword -->
+        <div class="search-field keyword-field">
+
+          <label for="searchKeyword">
+            <span class="field-icon">⌕</span>
+            LAB / AREA / KEYWORD
+          </label>
+
+          <div class="input-wrapper keyword-wrapper">
+
+            <input
+              id="searchKeyword"
+              type="text"
+              name="searchKeyword"
+              [(ngModel)]="searchKeyword"
+              placeholder="Try Hingna, concrete, soil..."
+              autocomplete="off"
+            />
+
+            <button
+              *ngIf="searchKeyword"
+              type="button"
+              class="clear-button"
+              aria-label="Clear keyword"
+              (click)="searchKeyword = ''"
+            >
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Search button -->
+        <button
+          type="submit"
+          class="find-button"
+        >
+          <span>Find laboratories</span>
+
+          <span class="button-arrow">↗</span>
+        </button>
+
+      </form>
+
+      <div class="search-footer">
+        <span class="footer-check">✓</span>
+        Select your requirements and explore available options.
+      </div>
+
+    </div>
+
+    <!-- Material filters -->
+    <div class="material-section">
+
+      <div class="material-heading">
+
+        <div>
+          <span class="material-eyebrow">EXPLORE TESTING SERVICES</span>
+          <h3>Browse by material</h3>
+        </div>
+
+        <button
+          *ngIf="selectedMaterial"
+          type="button"
+          class="clear-filter"
+          (click)="clearMaterial()"
+        >
+          Clear filter <span>×</span>
+        </button>
+
+      </div>
 
       <div class="material-list">
 
@@ -106,19 +211,33 @@
           [attr.aria-pressed]="selectedMaterial === material.name"
           (click)="selectMaterial(material.name)"
         >
+
           <span class="material-icon">
             {{ material.icon }}
           </span>
 
-          <span>{{ material.name }}</span>
+          <span class="material-name">
+            {{ material.name }}
+          </span>
+
+          <span
+            class="chip-arrow"
+            *ngIf="selectedMaterial === material.name"
+          >
+            ✓
+          </span>
+
         </button>
 
       </div>
+
+      <p class="material-note">
+        Select a material to automatically update the testing category.
+      </p>
+
     </div>
 
   </div>
 
-
 </section>
-
 <app-lab-results></app-lab-results>

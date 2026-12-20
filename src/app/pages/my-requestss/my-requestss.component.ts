@@ -29,6 +29,91 @@ interface AppRating {
 
 export class MyRequestssComponent implements OnInit, OnDestroy {
 
+// =====================================
+// SEARCH, FILTER AND SORT
+// =====================================
+
+searchTerm = '';
+
+selectedFilter: 'all' | 'quote' | 'lab' = 'all';
+
+sortOrder: 'newest' | 'oldest' = 'newest';
+
+// Total laboratory applications
+get labApplicationCount(): number {
+  return this.requests.filter(
+    request => request.type === 'lab-application'
+  ).length;
+}
+
+// Total quote requests
+get quoteRequestCount(): number {
+  return this.requests.filter(
+    request => request.type !== 'lab-application'
+  ).length;
+}
+
+// Number of saved ratings
+get ratingsCount(): number {
+  return this.getRatings().length;
+}
+
+// Filtered and sorted requests
+get filteredRequests(): AppRequest[] {
+
+  const search = this.searchTerm.trim().toLowerCase();
+
+  let result = [...this.requests];
+
+  // Filter by request type
+  if (this.selectedFilter === 'lab') {
+    result = result.filter(
+      request => request.type === 'lab-application'
+    );
+  }
+
+  if (this.selectedFilter === 'quote') {
+    result = result.filter(
+      request => request.type !== 'lab-application'
+    );
+  }
+
+  // Search by reference, title, lab name or city
+  if (search) {
+    result = result.filter(request => {
+
+      const searchableText = [
+        request.reference,
+        request.title,
+        this.getRequestLabName(request),
+        this.getRequestCity(request)
+      ].join(' ').toLowerCase();
+
+      return searchableText.includes(search);
+    });
+  }
+
+  // Sort by date
+  result.sort((a, b) => {
+
+    const dateA = new Date(a.createdAt).getTime() || 0;
+    const dateB = new Date(b.createdAt).getTime() || 0;
+
+    return this.sortOrder === 'newest'
+      ? dateB - dateA
+      : dateA - dateB;
+  });
+
+  return result;
+}
+
+// Reset filters
+resetFilters(): void {
+  this.searchTerm = '';
+  this.selectedFilter = 'all';
+  this.sortOrder = 'newest';
+}
+
   // =====================================
   // REQUEST VARIABLES
   // =====================================

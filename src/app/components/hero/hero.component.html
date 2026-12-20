@@ -1,7 +1,8 @@
+
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-layout">
-    <div class="hero-copy">
+    <div class="hero-copy hero-reveal">
       <p class="eyebrow">— MATERIAL TESTING, MADE SIMPLE</p>
 
       <h1 id="hero-title">
@@ -23,7 +24,7 @@
       </ul>
     </div>
 
-    <div class="hero-art">
+    <div class="hero-art hero-visual-reveal">
       <div class="art-grid" aria-hidden="true"></div>
 
       <div class="floating-label">
@@ -37,9 +38,7 @@
         role="img"
         aria-labelledby="home-cube-title"
       >
-        <title id="home-cube-title">
-          Concrete material testing cube
-        </title>
+        <title id="home-cube-title">Concrete material testing cube</title>
 
         <defs>
           <pattern
@@ -115,7 +114,6 @@
     <form class="search-panel" (ngSubmit)="search()">
       <div class="search-field">
         <label for="home-city">PROJECT CITY</label>
-
         <select id="home-city" name="city" [(ngModel)]="selectedCity">
           <option *ngFor="let city of cities" [value]="city">
             {{ city }}
@@ -125,10 +123,8 @@
 
       <div class="search-field">
         <label for="home-test">WHAT DO YOU NEED TO TEST?</label>
-
         <select id="home-test" name="test" [(ngModel)]="selectedTest">
           <option value="">All construction tests</option>
-
           <option *ngFor="let test of tests" [value]="test">
             {{ test }}
           </option>
@@ -137,7 +133,6 @@
 
       <div class="search-field keyword-field">
         <label for="home-keyword">LAB, AREA OR KEYWORD</label>
-
         <input
           id="home-keyword"
           name="keyword"
@@ -181,7 +176,6 @@
       <div>
         <p class="eyebrow">A GOOD PLACE TO START</p>
         <h2 id="results-title">Find your testing partner</h2>
-
         <p class="description">
           Compare capabilities, indicative cost and sample logistics
           before requesting a quote.
@@ -193,11 +187,20 @@
       </a>
     </header>
 
+    <div class="demo-notice" role="note">
+      <span class="demo-indicator" aria-hidden="true"></span>
+      <p>
+        <strong>Illustrative demonstration data.</strong>
+        Laboratory names, prices, distances, service details and turnaround
+        times shown here are examples only. They are not verified listings,
+        confirmed quotations or accreditation claims.
+      </p>
+    </div>
+
     <div class="results-layout">
       <aside class="filters" aria-label="Refine lab results">
         <div class="filter-heading">
           <h3>Refine your search</h3>
-
           <button type="button" class="text-button" (click)="resetFilters()">
             Reset
           </button>
@@ -205,8 +208,11 @@
 
         <div class="filter-group">
           <label for="home-material">Material category</label>
-
-          <select id="home-material" [(ngModel)]="materialFilter">
+          <select
+            id="home-material"
+            name="materialFilter"
+            [(ngModel)]="materialFilter"
+          >
             <option value="">All materials</option>
             <option *ngFor="let material of materials" [value]="material.name">
               {{ material.name }}
@@ -215,9 +221,12 @@
         </div>
 
         <div class="filter-group">
-          <label for="home-price">Indicative cost / unit</label>
-
-          <select id="home-price" [(ngModel)]="priceFilter">
+          <label for="home-price">Indicative cost / listed unit</label>
+          <select
+            id="home-price"
+            name="priceFilter"
+            [(ngModel)]="priceFilter"
+          >
             <option value="">Any price</option>
             <option value="500">Up to ₹500</option>
             <option value="750">Up to ₹750</option>
@@ -226,28 +235,31 @@
         </div>
 
         <div class="filter-group">
-          <h3>Lab preferences</h3>
+          <h3>Service preferences</h3>
 
           <label class="checkbox-label">
-            <input type="checkbox" [(ngModel)]="nablOnly" />
-            Declared NABL (demo)
+            <input
+              type="checkbox"
+              name="pickupOnly"
+              [(ngModel)]="pickupOnly"
+            />
+            Sample pickup listed
           </label>
 
           <label class="checkbox-label">
-            <input type="checkbox" [(ngModel)]="pickupOnly" />
-            Sample pickup offered
-          </label>
-
-          <label class="checkbox-label">
-            <input type="checkbox" [(ngModel)]="priorityOnly" />
-            Priority service offered
+            <input
+              type="checkbox"
+              name="priorityOnly"
+              [(ngModel)]="priorityOnly"
+            />
+            Priority service listed
           </label>
         </div>
 
         <p class="filter-note">
-          Demo declarations only. Actual accreditation validity,
-          test scope and pickup coverage must be verified
-          before a real booking.
+          Service details are illustrative demo entries. Confirm availability,
+          service coverage and all laboratory credentials directly before
+          making a booking.
         </p>
       </aside>
 
@@ -261,8 +273,11 @@
 
           <div class="sort-control">
             <label for="home-sort">Sort by</label>
-
-            <select id="home-sort" [(ngModel)]="sortBy">
+            <select
+              id="home-sort"
+              name="sortBy"
+              [(ngModel)]="sortBy"
+            >
               <option value="recommended">Recommended</option>
               <option value="price-low">Price: low to high</option>
               <option value="price-high">Price: high to low</option>
@@ -279,12 +294,7 @@
           >
             <div class="card-top">
               <span class="avatar">{{ lab.initials }}</span>
-
-              <span class="badge" [class.independent]="!lab.nabl">
-                {{ lab.nabl
-                  ? '✳ Declared NABL · demo'
-                  : 'Independent lab · demo' }}
-              </span>
+              <span class="badge demo-badge">Demo listing · unverified</span>
             </div>
 
             <h3>{{ lab.name }}</h3>
@@ -297,7 +307,6 @@
               <span *ngFor="let material of lab.materials.slice(0, 4)">
                 {{ material }}
               </span>
-
               <span *ngIf="lab.materials.length > 4">
                 +{{ lab.materials.length - 4 }} more
               </span>
@@ -306,7 +315,6 @@
             <div class="pricing">
               <div>
                 <p class="detail-label">INDICATIVE TEST PRICE</p>
-
                 <p class="price">
                   {{ lab.price | currency:'INR':'symbol':'1.0-0' }}
                   <span>/ {{ lab.unit }}</span>
@@ -353,9 +361,8 @@
               >
                 View lab &amp; test details
               </button>
-
               <span>
-                {{ lab.pickup ? '✓ Pickup offered' : 'Drop-off only' }}
+                {{ lab.pickup ? '✓ Pickup listed' : 'Drop-off only' }}
               </span>
             </div>
           </article>
@@ -365,8 +372,11 @@
           <div class="empty-state">
             <h3>No laboratories found</h3>
             <p>Try another search or clear your filters.</p>
-
-            <button class="text-button" type="button" (click)="clearSearch()">
+            <button
+              class="text-button"
+              type="button"
+              (click)="clearSearch()"
+            >
               Clear search and filters
             </button>
           </div>
@@ -374,12 +384,12 @@
 
         <p class="disclaimer">
           Illustrative prices, excluding GST, pickup, travel and specimen
-          preparation. Final scope and cost require a lab quote.
-          *Distances and turnaround times are illustrative.
-          Prices apply to the listed test and unit.
+          preparation. Final scope and cost require a laboratory quotation.
+          *Distances and turnaround times are illustrative. Prices apply to
+          the listed test and unit.
         </p>
 
-        <p class="status-message" role="status">
+        <p class="status-message" role="status" aria-live="polite">
           {{ statusMessage }}
         </p>
       </div>
@@ -399,7 +409,6 @@
           <span>{{ step.number }}</span>
           <span aria-hidden="true">{{ step.icon }}</span>
         </div>
-
         <h3>{{ step.title }}</h3>
         <p>{{ step.description }}</p>
       </article>
@@ -436,7 +445,7 @@
       <button
         type="button"
         class="text-button"
-        (click)="selectedIds = []"
+        (click)="clearComparison()"
       >
         Clear
       </button>
@@ -457,7 +466,6 @@
 <dialog #comparisonDialog aria-labelledby="compare-title">
   <div class="dialog-heading">
     <h2 id="compare-title">Compare laboratories</h2>
-
     <button
       class="close-button"
       type="button"
@@ -469,7 +477,8 @@
   <div class="table-wrapper">
     <table>
       <caption>
-        Prices refer to the listed test and unit for each lab.
+        Demo prices refer to the listed test and unit. All details require
+        confirmation.
       </caption>
 
       <thead>
@@ -506,8 +515,12 @@
         <tr>
           <th scope="row">Pickup</th>
           <td *ngFor="let lab of selectedLabs">
-            {{ lab.pickup ? 'Offered' : 'Drop-off only' }}
+            {{ lab.pickup ? 'Listed' : 'Drop-off only' }}
           </td>
+        </tr>
+        <tr>
+          <th scope="row">Accreditation</th>
+          <td *ngFor="let lab of selectedLabs">Not verified</td>
         </tr>
       </tbody>
     </table>
@@ -519,7 +532,6 @@
   <div *ngIf="activeLab as lab">
     <div class="dialog-heading">
       <h2 id="details-title">{{ lab.name }}</h2>
-
       <button
         class="close-button"
         type="button"
@@ -531,13 +543,14 @@
     <p>{{ lab.area }}, {{ lab.city }}</p>
     <p><strong>Listed test:</strong> {{ lab.test }}</p>
     <p><strong>Materials:</strong> {{ lab.materials.join(', ') }}</p>
-    <p>
-      <strong>Accreditation:</strong>
-      {{ lab.nabl ? 'Declared NABL · demo' : 'Independent lab · demo' }}
-    </p>
+    <p><strong>Accreditation:</strong> Not verified — illustrative demo record.</p>
     <p>
       <strong>Priority service:</strong>
-      {{ lab.priority ? 'Offered' : 'Not listed' }}
+      {{ lab.priority ? 'Listed in demo data' : 'Not listed in demo data' }}
+    </p>
+    <p>
+      <strong>Sample pickup:</strong>
+      {{ lab.pickup ? 'Listed in demo data' : 'Not listed in demo data' }}
     </p>
   </div>
 </dialog>
@@ -546,7 +559,6 @@
 <dialog #quoteDialog aria-labelledby="quote-title">
   <div class="dialog-heading">
     <h2 id="quote-title">Request a quote</h2>
-
     <button
       class="close-button"
       type="button"
@@ -602,7 +614,6 @@
       min="1"
       step="1"
       required
-      pattern="[1-9][0-9]*"
       [(ngModel)]="quote.quantity"
       #quantityInput="ngModel"
     />
@@ -620,7 +631,8 @@
     </label>
 
     <p class="description">
-      Demo only. This request stays in memory until you reload the page.
+      Demonstration only. This request is stored temporarily in this
+      component and is not sent to a laboratory or to PickNTest.
     </p>
 
     <button class="primary-button" type="submit">

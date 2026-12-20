@@ -1,129 +1,438 @@
-<!-- Heading -->
+
+<!-- ======================================
+     PICKNTEST - TEST CATALOGUE
+======================================= -->
+
+<!-- HERO BANNER -->
 <header class="catalogue-banner">
+
   <div class="container">
+
     <div class="eyebrow">
-      <span aria-hidden="true"></span>
-      THE TEST CATALOGUE
+      <span class="eyebrow-line"></span>
+      EXPLORE OUR TESTING CATALOGUE
     </div>
 
-    <h1>Know what you're testing.</h1>
+    <div class="banner-content">
 
-    <p>
-      Common tests, clear descriptions, and indicative costs
-      to help you plan your project.
-    </p>
+      <div class="banner-text">
+
+        <h1>
+          Every test.
+          <span>One clear catalogue.</span>
+        </h1>
+
+        <p>
+          Explore construction material testing services,
+          understand testing requirements and find the
+          right laboratory for your project.
+        </p>
+
+        <div class="banner-highlights">
+
+          <span>✓ Clear test descriptions</span>
+          <span>✓ Sample guidance</span>
+          <span>✓ Easy lab discovery</span>
+
+        </div>
+
+      </div>
+
+      <div class="banner-visual" aria-hidden="true">
+
+        <div class="visual-circle circle-one"></div>
+        <div class="visual-circle circle-two"></div>
+
+        <div class="visual-card">
+
+          <span class="visual-icon">◈</span>
+
+          <span class="visual-small">TESTING MADE SIMPLE</span>
+
+          <strong>Quality begins<br/>with testing.</strong>
+
+          <div class="visual-line"></div>
+
+          <span class="visual-bottom">
+            Explore. Understand. Compare.
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
+
 </header>
 
-<!-- Catalogue -->
-<section class="catalogue-section" aria-label="Construction material tests">
+
+<!-- ======================================
+     CATALOGUE SECTION
+======================================= -->
+
+<section
+  class="catalogue-section"
+  aria-label="Construction material testing catalogue"
+>
+
   <div class="container">
 
-    <!-- Notice -->
+    <!-- INFORMATION NOTICE -->
     <aside class="notice">
-      All prices and timelines shown are illustrative, not market quotes.
-      Confirm methods, sample quantity, test age and acceptance criteria
-      with your chosen laboratory. Curing and preparation time may be additional.
+
+      <span class="notice-icon">ⓘ</span>
+
+      <div>
+        <strong>Important pricing information</strong>
+
+        <p>
+          Prices and turnaround times are illustrative estimates
+          for demonstration only, not confirmed laboratory quotations.
+          Actual costs depend on test methods, sample quantity,
+          specimen age and laboratory requirements.
+        </p>
+      </div>
+
     </aside>
 
-    <!-- Filters -->
-    <div class="toolbar">
+
+    <!-- SECTION HEADING -->
+    <div class="section-heading">
+
+      <div>
+        <span class="section-eyebrow">FIND YOUR TEST</span>
+
+        <h2>Explore testing services</h2>
+
+        <p>
+          Select a material category or search for a specific test.
+        </p>
+      </div>
+
+      <div class="catalogue-total">
+
+        <strong>{{ tests.length }}</strong>
+
+        <span>Available demo tests</span>
+
+      </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER TOOLBAR -->
+    <div class="catalogue-toolbar">
+
+      <!-- Search -->
+      <div class="search-box">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="search"
+          id="testSearch"
+          name="testSearch"
+          placeholder="Search tests, materials or keywords..."
+          [(ngModel)]="searchText"
+          autocomplete="off"
+          aria-label="Search tests, materials or keywords"
+        />
+
+        <button
+          *ngIf="searchText"
+          type="button"
+          class="search-clear"
+          aria-label="Clear search"
+          (click)="searchText = ''"
+        >
+          ×
+        </button>
+
+        <span class="search-shortcut" *ngIf="!searchText">
+          SEARCH
+        </span>
+
+      </div>
+
+
+      <!-- Sorting -->
+      <div class="toolbar-actions">
+
+        <label class="sort-control">
+
+          <span>Sort:</span>
+
+          <select
+            [(ngModel)]="sortBy"
+            name="sortBy"
+            aria-label="Sort tests"
+          >
+            <option value="default">Recommended</option>
+            <option value="name">Test name</option>
+            <option value="days">Turnaround time</option>
+          </select>
+
+        </label>
+
+
+        <!-- View Toggle -->
+        <div
+          class="view-toggle"
+          role="group"
+          aria-label="Catalogue layout"
+        >
+
+          <button
+            type="button"
+            [class.active]="viewMode === 'grid'"
+            [attr.aria-pressed]="viewMode === 'grid'"
+            aria-label="Grid view"
+            (click)="viewMode = 'grid'"
+          >
+            ▦
+          </button>
+
+          <button
+            type="button"
+            [class.active]="viewMode === 'list'"
+            [attr.aria-pressed]="viewMode === 'list'"
+            aria-label="List view"
+            (click)="viewMode = 'list'"
+          >
+            ☰
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-section">
+
+      <div class="category-heading">
+        <span>BROWSE BY MATERIAL</span>
+      </div>
+
       <div
         class="category-list"
         role="group"
         aria-label="Filter tests by material"
       >
+
         <button
           *ngFor="let category of categories"
           type="button"
+          class="category-chip"
           [class.active]="selectedCategory === category"
           [attr.aria-pressed]="selectedCategory === category"
           (click)="selectCategory(category)"
         >
-          {{ category }}
+
+          <span class="category-name">
+            {{ category }}
+          </span>
+
+          <span class="category-count">
+            {{ getCategoryCount(category) }}
+          </span>
+
         </button>
+
       </div>
 
-      <div class="search-field">
-        <label for="testSearch" class="sr-only">
-          Search a test or material
-        </label>
-
-        <input
-          id="testSearch"
-          type="search"
-          placeholder="Search a test or material..."
-          [value]="searchText"
-          (input)="onSearch($event)"
-        />
-      </div>
     </div>
 
-    <!-- Count -->
-    <p class="result-count" role="status">
-      {{ filteredTests.length }} common construction material
-      {{ filteredTests.length === 1 ? 'test' : 'tests' }}
-    </p>
 
-    <!-- Cards -->
-    <div class="test-grid">
+    <!-- RESULTS HEADING -->
+    <div class="results-header">
+
+      <div>
+
+        <h3>
+          {{ selectedCategory === 'All tests'
+            ? 'All testing services'
+            : selectedCategory + ' testing'
+          }}
+        </h3>
+
+        <p role="status" aria-live="polite">
+          Showing {{ filteredTests.length }}
+          {{ filteredTests.length === 1 ? 'result' : 'results' }}
+        </p>
+
+      </div>
+
+      <button
+        *ngIf="hasActiveFilters"
+        type="button"
+        class="reset-button"
+        (click)="clearFilters()"
+      >
+        Reset all filters <span>↺</span>
+      </button>
+
+    </div>
+
+
+    <!-- TEST CARDS -->
+    <div
+      class="test-grid"
+      [class.list-view]="viewMode === 'list'"
+      *ngIf="filteredTests.length > 0"
+    >
+
       <article
         class="test-card"
         *ngFor="let test of filteredTests; trackBy: trackByTest"
       >
-        <div class="test-icon" aria-hidden="true">
-          {{ test.icon }}
+
+        <!-- Card top -->
+        <div class="card-top">
+
+          <div class="test-icon" aria-hidden="true">
+            {{ test.icon }}
+          </div>
+
+          <span class="test-category">
+            {{ test.category }}
+          </span>
+
         </div>
 
-        <p class="test-category">
-          {{ test.category }}
-        </p>
 
-        <h2>{{ test.name }}</h2>
+        <!-- Card content -->
+        <div class="card-content">
 
-        <p class="test-description">
-          {{ test.description }}
-        </p>
+          <h3>{{ test.name }}</h3>
 
+          <p class="test-description">
+            {{ test.description }}
+          </p>
+
+        </div>
+
+
+        <!-- Price and timeline -->
         <div class="test-meta">
-          <div class="price">
+
+          <div class="price-info">
+
+            <span class="meta-label">
+              INDICATIVE COST
+            </span>
+
             <strong>{{ test.price }}</strong>
-            <span>Illustrative range · confirm with lab</span>
+
+            <small>Illustrative range</small>
+
           </div>
 
-          <div class="turnaround">
-            <span>{{ test.days }} working days*</span>
-            <small>Typical demo estimate</small>
+          <div class="time-info">
+
+            <span class="meta-label">
+              EST. TURNAROUND
+            </span>
+
+            <strong>
+              {{ test.days }} days
+            </strong>
+
+            <small>Working days*</small>
+
           </div>
+
         </div>
 
-        <details class="sample-guidance">
-          <summary>Sample guidance &amp; timing</summary>
 
-          <p>{{ test.guidance }}</p>
+        <!-- Sample guidance -->
+        <details class="sample-guidance">
+
+          <summary>
+
+            <span>Sample guidance &amp; requirements</span>
+
+            <span class="details-arrow">⌄</span>
+
+          </summary>
+
+          <div class="guidance-content">
+
+            <strong>Before submitting your sample</strong>
+
+            <p>{{ test.guidance }}</p>
+
+          </div>
+
         </details>
 
+
+        <!-- Card action -->
         <a
           class="find-button"
           routerLink="/find-labs"
-          [queryParams]="{ test: test.name }"
-          [attr.aria-label]="'Find labs for ' + test.name"
+          [queryParams]="{
+            category: test.category,
+            testName: test.name
+          }"
+          [attr.aria-label]="'Find laboratories for ' + test.name"
         >
-          Find labs for this test
-          <span aria-hidden="true">↗</span>
+
+          <span>Find laboratories</span>
+
+          <span class="button-arrow">↗</span>
+
         </a>
+
       </article>
+
     </div>
 
-    <!-- No results -->
-    <div class="empty-state" *ngIf="filteredTests.length === 0">
-      <h2>No matching tests found</h2>
-      <p>Try another keyword or choose a different category.</p>
 
-      <button type="button" (click)="clearFilters()">
-        Clear filters
+    <!-- EMPTY STATE -->
+    <div
+      class="empty-state"
+      *ngIf="filteredTests.length === 0"
+    >
+
+      <div class="empty-icon">⌕</div>
+
+      <h3>No matching tests found</h3>
+
+      <p>
+        We couldn't find any tests matching your search.
+        Try another keyword or select a different material.
+      </p>
+
+      <button
+        type="button"
+        (click)="clearFilters()"
+      >
+        <span>↺</span>
+        Clear all filters
       </button>
+
+    </div>
+
+
+    <!-- FOOTER NOTE -->
+    <div class="catalogue-footer">
+
+      <div class="footer-icon">ⓘ</div>
+
+      <p>
+        *Turnaround estimates exclude additional specimen
+        preparation, curing, transportation and reporting time.
+        Confirm the applicable testing standard and schedule
+        directly with the selected laboratory.
+      </p>
+
     </div>
 
   </div>
+
 </section>

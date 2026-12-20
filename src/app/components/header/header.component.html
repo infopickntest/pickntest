@@ -1,76 +1,98 @@
-<header class="site-header">
+<header class="site-header" [class.scrolled]="isScrolled">
   <div class="header-container">
 
     <!-- Brand -->
-    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="9KLab Home">
+    <a
+      class="brand"
+      routerLink="/"
+      (click)="closeMenu()"
+      aria-label="PickNTest Home">
 
-      <div class="brand-icon">
-        <span class="logo-text">9K</span>
-        <span class="logo-arrow">↗</span>
-      </div>
-
-      <div class="brand-info">
-        <!-- <span class="brand-name">9KLab</span>
-        <span class="brand-tagline">
-          BUILD WITH CONFIDENCE
-        </span> -->
-
-        <a class="brand" routerLink="/">
-          <img src="../../../assets/logo/PickNTest Logo with Tagline.png" alt="PickNTest - Find Compare Test"
-            class="brand-logo" />
-        </a>
-      </div>
+      <img
+        src="assets/logo/PickNTest Logo with Tagline.png"
+        alt="PickNTest - Find, Compare and Test"
+        class="brand-logo">
     </a>
 
-
     <!-- Navigation -->
-    <nav id="main-navigation" class="navbar" [class.menu-open]="isMenuOpen" aria-label="Main navigation">
+    <nav
+      id="main-navigation"
+      class="navbar"
+      [class.menu-open]="isMenuOpen"
+      aria-label="Main navigation">
 
-      <a routerLink="/find-labs" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      <ng-container *ngFor="let item of menuItems">
+
+        <a
+          class="nav-link"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+          [class.requests-link]="item.type === 'requests'"
+          [class.lab-button]="item.type === 'laboratory'"
+          (click)="closeMenu()">
+
+          <span>{{ item.label }}</span>
+
+          <!-- Dynamic request count -->
+          <span
+            *ngIf="item.type === 'requests' && requestCount > 0"
+            class="request-count">
+            {{ requestCount > 99 ? '99+' : requestCount }}
+          </span>
+
+          <!-- Laboratory arrow -->
+          <span
+            *ngIf="item.type === 'laboratory'"
+            class="external-arrow"
+            aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
+      </ng-container>
+
+      <!-- Mobile contact action -->
+      <a
+        class="mobile-contact"
+        routerLink="/how-it-works"
         (click)="closeMenu()">
-        Find labs
-      </a>
-
-      <a routerLink="/test-catalogue" routerLinkActive="active" (click)="closeMenu()">
-        Test catalogue
-      </a>
-
-      <a routerLink="/how-it-works" routerLinkActive="active" (click)="closeMenu()">
-        How it works
-      </a>
-
-      <!-- My Requests -->
-      <a class="requests-link" routerLink="/my-requests" routerLinkActive="active" (click)="closeMenu()">
-
-        My requests
-
-        <span class="request-count">
-          {{ requestCount }}
-        </span>
-      </a>
-
-      <!-- Laboratory -->
-      <a class="lab-button" routerLink="/for-laboratories" routerLinkActive="active" (click)="closeMenu()">
-
-        For laboratories
-
-        <span class="external-arrow" aria-hidden="true">
-          ↗
-        </span>
+        How It Works
+        <span aria-hidden="true">→</span>
       </a>
 
     </nav>
 
-    <!-- Mobile Hamburger -->
-    <button class="menu-toggle" type="button" (click)="toggleMenu()" [class.open]="isMenuOpen"
-      [attr.aria-expanded]="isMenuOpen" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+    <!-- Desktop CTA -->
+    <a
+      class="header-cta"
+      routerLink="/find-labs">
+      Find a Lab
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [class.open]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
       aria-controls="main-navigation">
 
       <span></span>
       <span></span>
       <span></span>
-
     </button>
 
+  </div>
+
+  <!-- Mobile backdrop -->
+  <div
+    class="menu-backdrop"
+    *ngIf="isMenuOpen"
+    (click)="closeMenu()"
+    aria-hidden="true">
   </div>
 </header>

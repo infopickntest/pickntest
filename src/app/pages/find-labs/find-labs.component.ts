@@ -1,7 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
-import { LabSearch, LabSearchService } from 'src/app/services/lab-search.service';
 
+import { Component } from '@angular/core';
+
+import {
+  LabSearch,
+  LabSearchService
+} from 'src/app/services/lab-search.service';
 
 interface Material {
   name: string;
@@ -13,15 +16,13 @@ interface Material {
   templateUrl: './find-labs.component.html',
   styleUrls: ['./find-labs.component.scss']
 })
-export class FindLabsComponent implements OnInit {
+export class FindLabsComponent {
 
-constructor(
-  private router: Router,
-  private labSearchService: LabSearchService
-) {}
+  constructor(
+    private labSearchService: LabSearchService
+  ) {}
 
-  ngOnInit(): void {}
-
+  // Available cities
   cities: string[] = [
     'Nagpur',
     'Pune',
@@ -33,6 +34,7 @@ constructor(
     'Bengaluru'
   ];
 
+  // Testing categories
   testTypes: string[] = [
     'All construction tests',
     'Concrete Testing',
@@ -44,6 +46,7 @@ constructor(
     'Water Testing'
   ];
 
+  // Material categories
   materials: Material[] = [
     { name: 'Concrete', icon: '▧' },
     { name: 'Cement', icon: '◈' },
@@ -54,51 +57,100 @@ constructor(
     { name: 'Water', icon: '♧' }
   ];
 
-  selectedCity: string = 'Nagpur';
-  selectedTest: string = 'All construction tests';
-  searchKeyword: string = '';
-  selectedMaterial: string = '';
+  // Selected search values
+  selectedCity = 'Nagpur';
 
-  selectMaterial(material: string): void {
-    if (this.selectedMaterial === material) {
-      this.selectedMaterial = '';
-      this.selectedTest = 'All construction tests';
-    } else {
-      this.selectedMaterial = material;
-      this.selectedTest = this.getTestForMaterial(material);
-    }
-  }
+  selectedTest = 'All construction tests';
 
-  getTestForMaterial(material: string): string {
-    const testMap: { [key: string]: string } = {
-      Concrete: 'Concrete Testing',
-      Cement: 'Cement Testing',
-      Aggregates: 'Aggregate Testing',
-      Soil: 'Soil Testing',
-      Steel: 'Steel Testing',
-      Bricks: 'Brick Testing',
-      Water: 'Water Testing'
-    };
+  searchKeyword = '';
 
-    return testMap[material] || 'All construction tests';
-  }
+  selectedMaterial = '';
 
-
-findLabs(): void {
-  const searchData: LabSearch = {
-    city: this.selectedCity,
-    test: this.selectedTest,
-    keyword: this.searchKeyword.trim(),
-    material: this.selectedMaterial
+  // Material and test mapping
+  private readonly materialTestMap: {
+    [key: string]: string;
+  } = {
+    Concrete: 'Concrete Testing',
+    Cement: 'Cement Testing',
+    Aggregates: 'Aggregate Testing',
+    Soil: 'Soil Testing',
+    Steel: 'Steel Testing',
+    Bricks: 'Brick Testing',
+    Water: 'Water Testing'
   };
 
-  // Update search data
-  this.labSearchService.updateSearch(searchData);
+  // Select material
+  selectMaterial(material: string): void {
 
-  // Smooth scroll to Lab Results on the same page
-  document.getElementById('lab-results')?.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-}
+    if (this.selectedMaterial === material) {
+
+      this.clearMaterial();
+
+      return;
+    }
+
+    this.selectedMaterial = material;
+
+    this.selectedTest =
+      this.materialTestMap[material] ||
+      'All construction tests';
   }
+
+  // Clear material selection
+  clearMaterial(): void {
+
+    this.selectedMaterial = '';
+
+    this.selectedTest = 'All construction tests';
+  }
+
+  // Synchronize material when test changes
+  onTestChange(): void {
+
+    const matchingMaterial = Object.keys(
+      this.materialTestMap
+    ).find(material =>
+      this.materialTestMap[material] === this.selectedTest
+    );
+
+    this.selectedMaterial = matchingMaterial || '';
+  }
+
+  // Find laboratories
+  findLabs(): void {
+
+    const searchData: LabSearch = {
+
+      city: this.selectedCity,
+
+      test: this.selectedTest,
+
+      keyword: this.searchKeyword.trim(),
+
+      material: this.selectedMaterial
+
+    };
+
+    // Update shared search service
+    this.labSearchService.updateSearch(searchData);
+
+    // Scroll to laboratory results
+    setTimeout(() => {
+
+      const resultsSection =
+        document.getElementById('lab-results');
+
+      if (resultsSection) {
+
+        resultsSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+      }
+
+    }, 100);
+
+  }
+
+}
