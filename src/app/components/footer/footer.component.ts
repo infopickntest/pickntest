@@ -10,23 +10,47 @@ interface FooterLink {
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent implements OnInit {
-footerLinks: FooterLink[] = [
+  ngOnInit(): void {
+    
+  }
+currentYear: number = new Date().getFullYear();
+
+  footerLinks = [
+    { label: 'Home', path: '/' },
+    { label: 'Find Labs', path: '/find-labs' },
+    { label: 'Test Catalogue', path: '/test-catalogue' },
+    { label: 'How It Works', path: '/how-it-works' },
+    { label: 'For Laboratories', path: '/for-laboratories' },
+    { label: 'My Requests', path: '/my-requests' }
+  ];
+
+  socialLinks = [
     {
-      label: 'Explore tests',
-      path: '/test-catalogue'
+      name: 'LinkedIn',
+      icon: 'fa-brands fa-linkedin-in',
+      url: 'https://www.linkedin.com/'
     },
     {
-      label: 'Join as a lab',
-      path: '/for-laboratories'
+      name: 'Instagram',
+      icon: 'fa-brands fa-instagram',
+      url: 'https://www.instagram.com/'
     },
     {
-      label: 'About this prototype',
-      path: '/about'
+      name: 'Facebook',
+      icon: 'fa-brands fa-facebook-f',
+      url: 'https://www.facebook.com/'
+    },
+    {
+      name: 'YouTube',
+      icon: 'fa-brands fa-youtube',
+      url: 'https://www.youtube.com/'
     }
   ];
-  constructor() { }
 
-  ngOnInit(): void {
+  scrollToTop(): void {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   }
-
 }

@@ -1,23 +1,34 @@
 
-$dark: #202e2b;
-$green: #285846;
-$muted: #697772;
-$border: #e3e8e1;
+/* ==========================================
+   PICKNTEST — GLOBAL FOOTER
+   Angular 14 | Responsive Design
+========================================== */
+
+$dark: #101e36;
+$orange: #f58220;
+$muted: #c5cedb;
+$border: rgba(255, 255, 255, 0.14);
 
 :host {
   display: block;
+  width: 100%;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* ==========================================
+   FOOTER MAIN
+========================================== */
+
 .footer {
   width: 100%;
-  min-height: 210px;
-  padding: 54px 24px 65px;
-  background: #ffffff;
-  border-top: 1px solid $border;
+  padding: 55px 24px 22px;
+  background: $dark;
+  color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -32,7 +43,10 @@ $border: #e3e8e1;
   gap: 35px;
 }
 
-// Logo section
+/* ==========================================
+   BRAND
+========================================== */
+
 .footer-brand {
   display: flex;
   flex-direction: column;
@@ -44,82 +58,272 @@ $border: #e3e8e1;
   align-items: center;
   gap: 8px;
 
-  color: $dark;
+  color: #ffffff;
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -1.5px;
   line-height: 1.1;
   text-decoration: none;
 
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
 
   &:hover {
-    color: $green;
+    color: $orange;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange;
+    outline-offset: 5px;
   }
 }
 
 .logo-arrow {
-  color: $green;
-  font-size: 34px;
-  font-weight: 700;
+  color: $orange;
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.footer-logo:hover .logo-arrow {
+  transform: translate(4px, -4px);
 }
 
 .tagline {
-  margin: 20px 0 0;
+  margin: 16px 0 20px;
   color: $muted;
   font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
-// Navigation
+/* ==========================================
+   SOCIAL MEDIA
+========================================== */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid $border;
+  border-radius: 50%;
+
+  font-size: 15px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $orange;
+    border-color: $orange;
+    color: #ffffff;
+    transform: translateY(-4px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange;
+    outline-offset: 4px;
+  }
+}
+
+/* ==========================================
+   FOOTER NAVIGATION
+========================================== */
+
 .footer-navigation {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 30px;
-  padding-top: 22px;
+
+  gap: 20px 24px;
+  padding-top: 20px;
 
   a {
-    color: $dark;
-    font-size: 14px;
-    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: $muted;
+    font-size: 13px;
     text-decoration: none;
     white-space: nowrap;
-    transition: color 0.2s ease;
+
+    transition: color 0.3s ease;
 
     &:hover {
-      color: $green;
-      text-decoration: underline;
+      color: $orange;
     }
 
     &:focus-visible {
-      outline: 2px solid $green;
+      outline: 2px solid $orange;
       outline-offset: 5px;
     }
   }
 }
 
-// Right side
+.footer-link-arrow {
+  color: $orange;
+  font-size: 10px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+}
+
+.footer-navigation a:hover .footer-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   CONTACT INFORMATION
+========================================== */
+
 .footer-info {
-  padding-top: 18px;
+  padding-top: 16px;
   text-align: right;
 
-  p {
-    margin: 0 0 7px;
-    color: $muted;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.4;
+  h3 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 650;
   }
 }
 
-// Tablet
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+
+  margin-bottom: 15px;
+
+  color: $muted;
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+
+  > i:first-child {
+    color: $orange;
+  }
+
+  &:hover {
+    color: $orange;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange;
+    outline-offset: 4px;
+  }
+}
+
+.contact-arrow {
+  color: $orange;
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+.footer-contact:hover .contact-arrow {
+  transform: translate(3px, -2px);
+}
+
+/* ==========================================
+   COPYRIGHT SECTION
+========================================== */
+
+.footer-bottom {
+  width: 100%;
+  max-width: 1305px;
+  margin: 38px auto 0;
+  padding-top: 20px;
+
+  border-top: 1px solid $border;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  p {
+    margin: 0;
+    color: #aab7c8;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ==========================================
+   CIRCULAR BACK TO TOP BUTTON
+========================================== */
+
+.back-to-top {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid $orange;
+  border-radius: 50%;
+
+  background: transparent;
+  color: $orange;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+
+  i {
+    color: inherit;
+    font-size: 17px;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: $orange;
+    border-color: $orange;
+    color: #ffffff;
+    transform: translateY(-4px);
+  }
+
+  &:hover i {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(245, 130, 32, 0.4);
+    outline-offset: 4px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
 @media (max-width: 1024px) {
+
   .footer-container {
     grid-template-columns: 1fr 1fr;
-    row-gap: 28px;
+    gap: 30px;
   }
 
   .footer-navigation {
@@ -131,36 +335,39 @@ $border: #e3e8e1;
     padding-top: 0;
     text-align: left;
   }
+
+  .footer-contact {
+    justify-content: flex-start;
+  }
 }
 
-// Mobile
+/* ==========================================
+   MOBILE
+========================================== */
+
 @media (max-width: 600px) {
+
   .footer {
-    min-height: auto;
-    padding: 40px 20px;
+    padding: 40px 20px 20px;
   }
 
   .footer-container {
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: 27px;
   }
 
   .footer-logo {
     font-size: 30px;
   }
 
-  .logo-arrow {
-    font-size: 30px;
-  }
-
   .tagline {
-    margin-top: 12px;
+    margin: 12px 0 17px;
     font-size: 12px;
   }
 
   .footer-navigation {
     justify-content: flex-start;
-    gap: 16px 24px;
+    gap: 16px 22px;
     padding-top: 0;
 
     a {
@@ -173,9 +380,43 @@ $border: #e3e8e1;
     border-top: 1px solid $border;
     padding-top: 20px;
     text-align: left;
+  }
 
-    p {
-      font-size: 12px;
-    }
+  .footer-info h3 {
+    font-size: 16px;
+  }
+
+  .footer-contact {
+    justify-content: flex-start;
+  }
+
+  .footer-bottom {
+    margin-top: 25px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

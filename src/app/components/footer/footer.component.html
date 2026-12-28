@@ -1,31 +1,109 @@
 
 <footer class="footer">
+
   <div class="footer-container">
 
-    <!-- Left: Logo and tagline -->
+    <!-- BRAND SECTION -->
     <div class="footer-brand">
-  <a routerLink="/" class="footer-logo" aria-label="PickNTest Home">
-  PickNTest <span class="logo-arrow">↗</span>
-</a>
+
+      <a
+        routerLink="/"
+        class="footer-logo"
+        aria-label="PickNTest Home"
+      >
+        PickNTest
+        <i class="fa-solid fa-arrow-up-right-from-square logo-arrow"></i>
+      </a>
 
       <p class="tagline">
         Better testing. Stronger foundations.
       </p>
+
+      <!-- SOCIAL MEDIA -->
+      <div class="footer-social">
+
+        <a
+          *ngFor="let social of socialLinks"
+          [href]="social.url"
+          class="social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="social.name"
+          [title]="social.name"
+        >
+          <i [class]="social.icon"></i>
+        </a>
+
+      </div>
+
     </div>
 
-    <!-- Center: Navigation links -->
-    <nav class="footer-navigation" aria-label="Footer navigation">
+    <!-- FOOTER NAVIGATION -->
+    <nav
+      class="footer-navigation"
+      aria-label="Footer navigation"
+    >
+
       <a
         *ngFor="let link of footerLinks"
-        [routerLink]="link.path">
+        [routerLink]="link.path"
+      >
         {{ link.label }}
+
+        <i class="fa-solid fa-arrow-right footer-link-arrow"></i>
       </a>
+
     </nav>
 
-    <!-- Right: Information -->
+    <!-- CONTACT INFORMATION -->
     <div class="footer-info">
-      <p>Designed for India's construction teams.</p>
+
+      <h3>Get in Touch</h3>
+
+      <a
+        href="mailto:hello@pickntest.com"
+        class="footer-contact"
+      >
+        <i class="fa-solid fa-envelope"></i>
+
+        <span>hello@pickntest.com</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+      </a>
+
+      <a
+        routerLink="/find-labs"
+        class="footer-contact"
+      >
+        <i class="fa-solid fa-location-dot"></i>
+
+        <span>Explore Laboratories</span>
+
+        <i class="fa-solid fa-arrow-right contact-arrow"></i>
+      </a>
+
     </div>
 
   </div>
+
+  <!-- COPYRIGHT AND BACK TO TOP -->
+  <div class="footer-bottom">
+
+    <p>
+      &copy; {{ currentYear }} PickNTest.
+      All rights reserved.
+    </p>
+
+    <button
+      type="button"
+      class="back-to-top"
+      (click)="scrollToTop()"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+  </div>
+
 </footer>
