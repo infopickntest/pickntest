@@ -1,56 +1,48 @@
+
 import {
   Component,
   HostListener,
-  OnDestroy,
   OnInit
 } from '@angular/core';
-
-import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs/operators';
-
-import { RequestService } from '../../services/request.service';
-
-interface MenuItem {
-  label: string;
-  route: string;
-  exact: boolean;
-  type?: 'requests' | 'laboratory';
-}
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements OnInit {
 
-  isMenuOpen = false;
   isScrolled = false;
+  isMenuOpen = false;
+  isSearchOpen = false;
+
   requestCount = 0;
 
-  private subscriptions = new Subscription();
-
-  menuItems: MenuItem[] = [
+  // NAVIGATION ITEMS
+  menuItems = [
     {
       label: 'Home',
       route: '/',
-      exact: true
+      exact: true,
+      type: 'default'
     },
     {
       label: 'Find Labs',
       route: '/find-labs',
-      exact: false
+      exact: false,
+      type: 'default'
     },
     {
       label: 'Test Catalogue',
       route: '/test-catalogue',
-      exact: false
+      exact: false,
+      type: 'default'
     },
     {
       label: 'How It Works',
       route: '/how-it-works',
-      exact: false
+      exact: false,
+      type: 'default'
     },
     {
       label: 'My Requests',
@@ -66,64 +58,63 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   ];
 
-  constructor(
-    private router: Router,
-    private requestService: RequestService
-  ) {}
-
+  // INITIALIZATION
   ngOnInit(): void {
-    this.updateScrollState();
-
-    // Close mobile menu after route navigation
-    const navigationSubscription = this.router.events
-      .pipe(
-        filter(event => event instanceof NavigationEnd)
-      )
-      .subscribe(() => {
-        this.closeMenu();
-      });
-
-    this.subscriptions.add(navigationSubscription);
-
-    // Update request count from RequestService
-    const requestSubscription = this.requestService.requests$
-      .subscribe(requests => {
-        this.requestCount = requests ? requests.length : 0;
-      });
-
-    this.subscriptions.add(requestSubscription);
+    this.onWindowScroll();
   }
 
+  // HEADER SCROLL EFFECT
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.updateScrollState();
+    this.isScrolled = window.scrollY > 20;
   }
 
-  @HostListener('window:resize')
-  onWindowResize(): void {
-    if (window.innerWidth > 991) {
+  // TOGGLE MOBILE MENU
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+
+    if (this.isMenuOpen) {
+      this.closeSearch();
+    }
+  }
+
+  // CLOSE MOBILE MENU
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+
+  // TOGGLE SEARCH
+  toggleSearch(): void {
+    this.isSearchOpen = !this.isSearchOpen;
+
+    if (this.isSearchOpen) {
       this.closeMenu();
     }
   }
 
-  private updateScrollState(): void {
-    this.isScrolled = window.scrollY > 20;
+  // CLOSE SEARCH
+  closeSearch(): void {
+    this.isSearchOpen = false;
   }
 
-  toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
-
-    // Prevent background scrolling while mobile menu is open
-    document.body.style.overflow = this.isMenuOpen ? 'hidden' : '';
+  // UPDATE REQUEST COUNT
+  updateRequestCount(count: number): void {
+    this.requestCount = Math.max(0, count);
   }
 
-  closeMenu(): void {
-    this.isMenuOpen = false;
-    document.body.style.overflow = '';
+  // CLOSE MENU ON DESKTOP RESIZE
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (window.innerWidth > 992) {
+      this.closeMenu();
+    }
   }
 
-  ngOnDestroy(): void {
+  // CLOSE MENU AND SEARCH WITH ESCAPE
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
     this.closeMenu();
-    this.subscriptions.unsubscribe();
+    this.closeSearch();
   }
+
 }
