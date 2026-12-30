@@ -5,16 +5,23 @@
 // ==========================================
 
 // Brand palette
-$primary: #20312d;
-$primary-dark: #172722;
-$accent: #365f50;
-$accent-light: #eaf2ec;
-$lime: #d9f47b;
+// ==========================================
+// PREMIUM PICKNTEST BRAND PALETTE
+// ==========================================
 
-$background: #f5f8f4;
-$white: #ffffff;
-$muted: #74827a;
-$border: #e1e9e1;
+$primary: #173B67;
+$primary-dark: #102A4C;
+$accent: #2478C8;
+$accent-light: #EAF2FA;
+$orange: #F58220;
+
+$background: #F5F8FC;
+$white: #FFFFFF;
+$muted: #718096;
+$border: #E1EAF3;
+
+$shadow: rgba(23, 59, 103, 0.08);
+
 
 :host {
   display: block;
@@ -196,13 +203,13 @@ $border: #e1e9e1;
 
   border-radius: 11px;
   background: rgba(217, 244, 123, 0.15);
-  color: $lime;
+  color: $orange;
   font-size: 22px;
 }
 
 .visual-small {
   margin-top: 15px;
-  color: $lime;
+  color: $orange;
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -212,7 +219,7 @@ $border: #e1e9e1;
   width: 40px;
   height: 3px;
   margin-top: 15px;
-  background: $lime;
+  background: $orange;
 }
 
 .visual-bottom {
