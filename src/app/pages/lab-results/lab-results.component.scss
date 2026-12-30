@@ -1,14 +1,108 @@
+
 // ==========================================
-// Theme
+// Premium PickNTest Theme
 // ==========================================
 
-$primary: #20302d;
-$accent: #365f50;
-$muted: #697874;
-$border: #dbe3d9;
-$light: #f3f6ef;
-$white: #ffffff;
-$error: #b33434;
+$primary: #173B67;
+$primary-dark: #102A4C;
+$accent: #2478C8;
+$accent-light: #EAF2FA;
+$orange: #F58220;
+
+$muted: #718096;
+$border: #E1EAF3;
+$light: #F5F8FC;
+$white: #FFFFFF;
+$error: #B33434;
+
+$shadow: rgba(23, 59, 103, 0.08);
+
+
+// ==========================================
+// Premium Glassmorphism Effects
+// ==========================================
+
+.filter-sidebar,
+.lab-card,
+.compare-modal,
+.rq-modal {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 35px $shadow;
+}
+
+.lab-card {
+  border-radius: 18px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(36, 120, 200, 0.35);
+    box-shadow: 0 18px 40px rgba(23, 59, 103, 0.13);
+  }
+}
+
+.lab-avatar {
+  color: $white;
+  background: linear-gradient(135deg, $primary, $accent);
+  box-shadow: 0 7px 18px rgba(36, 120, 200, 0.2);
+}
+
+.material-tags span {
+  color: $accent;
+  background: $accent-light;
+  border-color: transparent;
+  border-radius: 7px;
+}
+
+.quote-button {
+  background: $orange;
+  border-radius: 9px;
+  box-shadow: 0 6px 15px rgba(245, 130, 32, 0.2);
+
+  &:hover {
+    background: darken($orange, 7%);
+    transform: translateY(-2px);
+  }
+}
+
+.rq-primary,
+.compare-button {
+  background: $primary;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: $accent;
+  }
+}
+
+.rq-steps li.active {
+  color: $accent;
+  background: $accent-light;
+  border-bottom-color: $accent;
+}
+
+.filter-note,
+.rq-note {
+  background: #FFF7ED;
+  border-color: rgba(245, 130, 32, 0.2);
+}
+
+.compare-bar {
+  background: rgba(16, 42, 76, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 15px 40px rgba(16, 42, 76, 0.25);
+}
+
+.modal-backdrop,
+.rq-backdrop {
+  background: rgba(10, 28, 49, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 
 :host {
   display: block;

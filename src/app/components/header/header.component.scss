@@ -1,37 +1,40 @@
 
-/* =====================================================
-   PICKNTEST — PREMIUM DYNAMIC HEADER
-   Angular 14 | Glassmorphism | Responsive
-   Smooth Animation | Interactive Navigation
-===================================================== */
+/* =========================================================
+   PICKNTEST — PREMIUM GLASSMORPHISM HEADER
+   Angular 14 | Navy Blue + Royal Blue + Orange
+   Responsive | Animated | Accessible
+========================================================= */
 
-/* =====================================================
-   01. BRAND VARIABLES
-===================================================== */
 
-$green: #285846;
-$green-dark: #1d4033;
-$green-light: #eaf2ed;
+/* 01. BRAND VARIABLES
+========================================================= */
+
+$navy: #173b67;
+$navy-dark: #102d50;
+
+$blue: #2478c8;
+$blue-light: #eaf2fa;
 
 $orange: #f58220;
 $orange-dark: #e56d12;
 
-$dark: #202e2b;
-$text: #42534b;
-$muted: #697772;
-
 $white: #ffffff;
-$border: #e3e8e1;
+$dark: #202e3b;
+$text: #425466;
+$muted: #697b8c;
 
-$glass: rgba(255, 255, 255, 0.78);
-$glass-border: rgba(40, 88, 70, 0.13);
+$border: #e1e8f0;
 
-$shadow: rgba(24, 48, 37, 0.10);
+$glass: rgba(255, 255, 255, 0.82);
+$glass-strong: rgba(255, 255, 255, 0.96);
+$glass-border: rgba(23, 59, 103, 0.12);
+
+$blue-shadow: rgba(23, 59, 103, 0.12);
+$orange-shadow: rgba(245, 130, 32, 0.22);
 
 
-/* =====================================================
-   02. GLOBAL COMPONENT SETTINGS
-===================================================== */
+/* 02. GLOBAL SETTINGS
+========================================================= */
 
 :host {
   display: block;
@@ -47,265 +50,88 @@ $shadow: rgba(24, 48, 37, 0.10);
 }
 
 
-/* =====================================================
-   03. MAIN HEADER
-===================================================== */
-
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
-
-@media (max-width: 992px) {
-
-  .header-container {
-    position: relative;
-  }
-
-  /* Mobile Menu Button */
-  .menu-toggle {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-
-    width: 44px;
-    height: 44px;
-    padding: 8px;
-
-    border: 1px solid rgba(40, 88, 70, 0.18);
-    border-radius: 10px;
-    background: #ffffff;
-
-    cursor: pointer;
-    z-index: 1002;
-  }
-
-  .menu-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: #285846;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-  }
-
-  /* Hamburger Animation */
-  .menu-toggle.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .menu-toggle.open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .menu-toggle.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* Navigation Dropdown */
-  .main-navigation {
-    display: flex !important;
-    position: absolute;
-
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    padding: 18px 20px;
-
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-
-    background: #ffffff;
-    border-top: 1px solid #e3e8e1;
-    border-radius: 0 0 16px 16px;
-
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transform: translateY(-12px);
-
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s ease,
-      transform 0.3s ease;
-
-    z-index: 1001;
-  }
-
-  /* Open Menu */
-  .main-navigation.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-
-  /* Navigation Links */
-  .main-navigation .nav-link {
-    display: flex;
-    align-items: center;
-
-    width: 100%;
-    padding: 13px 15px;
-
-    color: #202e2b;
-    background: #f7faf8;
-
-    border-radius: 9px;
-    text-decoration: none;
-
-    font-size: 15px;
-    font-weight: 600;
-
-    transition: all 0.25s ease;
-  }
-
-  .main-navigation .nav-link:hover,
-  .main-navigation .nav-link.active {
-    color: #ffffff;
-    background: #285846;
-    transform: translateX(4px);
-  }
-
-  /* CTA */
-  .header-cta {
-    margin-left: auto;
-    padding: 10px 14px;
-    font-size: 13px;
-  }
-
-  /* Backdrop */
-  .menu-backdrop {
-    position: fixed;
-    inset: 0;
-
-    background: rgba(15, 30, 24, 0.35);
-    backdrop-filter: blur(2px);
-
-    z-index: 999;
-  }
-}
-
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
-@media (max-width: 600px) {
-
-  .header-container {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .brand-logo {
-    max-width: 155px;
-    height: auto;
-  }
-
-  .header-cta {
-    display: none;
-  }
-
-  .main-navigation {
-    padding: 15px;
-  }
-
-  .menu-toggle {
-    width: 42px;
-    height: 42px;
-  }
-}
+/* 03. MAIN HEADER
+========================================================= */
 
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
 
   width: 100%;
   z-index: 1000;
 
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.88);
 
-  border-bottom: 1px solid rgba(40, 88, 70, 0.09);
-
-  transition:
-    background 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease,
-    backdrop-filter 0.35s ease;
-}
-
-/* SCROLLED HEADER */
-
-.site-header.scrolled {
-  background: rgba(255, 255, 255, 0.90);
+  border-bottom: 1px solid rgba(23, 59, 103, 0.08);
 
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  border-bottom-color: transparent;
+  box-shadow: 0 4px 22px rgba(23, 59, 103, 0.05);
 
-  box-shadow:
-    0 5px 25px rgba(24, 48, 37, 0.09);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  &.scrolled {
+    background: rgba(255, 255, 255, 0.94);
+
+    border-bottom-color: rgba(23, 59, 103, 0.12);
+
+    box-shadow: 0 8px 28px $blue-shadow;
+
+    .header-container {
+      min-height: 76px;
+    }
+
+    .brand-logo {
+      transform: scale(0.96);
+    }
+  }
 }
 
 
-/* =====================================================
-   04. HEADER CONTAINER
-===================================================== */
+/* 04. HEADER CONTAINER
+========================================================= */
 
 .header-container {
-  width: 100%;
-  max-width: 1650px;
-
-  min-height: 92px;
+  width: min(100% - 64px, 1650px);
+  min-height: 90px;
 
   margin: 0 auto;
-  padding: 0 45px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 28px;
+  gap: 26px;
 
   transition:
     min-height 0.35s ease,
     padding 0.35s ease;
 }
 
-.site-header.scrolled .header-container {
-  min-height: 78px;
-}
 
-
-/* =====================================================
-   05. BRAND LOGO
-===================================================== */
+/* 05. BRAND LOGO
+========================================================= */
 
 .brand {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
 
   flex-shrink: 0;
 
   text-decoration: none;
-
   outline: none;
 }
 
 .brand-logo {
   display: block;
 
-  width: 220px;
+  width: 210px;
   max-width: 100%;
   height: auto;
 
@@ -314,20 +140,19 @@ $shadow: rgba(24, 48, 37, 0.10);
   transition:
     transform 0.35s ease,
     opacity 0.35s ease;
+
+  &:hover {
+    opacity: 0.92;
+  }
 }
 
 .brand:hover .brand-logo {
   transform: scale(1.025);
 }
 
-.brand:active .brand-logo {
-  transform: scale(0.98);
-}
 
-
-/* =====================================================
-   06. MAIN NAVIGATION
-===================================================== */
+/* 06. MAIN NAVIGATION
+========================================================= */
 
 .main-navigation {
   display: flex;
@@ -335,16 +160,12 @@ $shadow: rgba(24, 48, 37, 0.10);
   justify-content: center;
 
   flex: 1;
-
-  gap: 9px;
-
-  transition: all 0.35s ease;
+  gap: 8px;
 }
 
 
-/* =====================================================
-   07. GLASS NAVIGATION BUTTONS
-===================================================== */
+/* 07. NAVIGATION LINKS
+========================================================= */
 
 .nav-link {
   position: relative;
@@ -355,19 +176,15 @@ $shadow: rgba(24, 48, 37, 0.10);
   align-items: center;
   justify-content: center;
 
-  min-height: 43px;
-
+  min-height: 44px;
   padding: 10px 15px;
 
-  color: $dark;
+  color: $navy;
 
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.48);
 
-  border: 1px solid $glass-border;
+  border: 1px solid transparent;
   border-radius: 11px;
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 
   font-size: 13px;
   font-weight: 600;
@@ -376,134 +193,102 @@ $shadow: rgba(24, 48, 37, 0.10);
   text-decoration: none;
   white-space: nowrap;
 
-  box-shadow:
-    0 2px 7px rgba(31, 65, 48, 0.035),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-
   transition:
     color 0.3s ease,
     background 0.3s ease,
     border-color 0.3s ease,
     box-shadow 0.3s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.3s ease;
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.7),
+      rgba(36, 120, 200, 0.06)
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    color: $blue;
+
+    background: $blue-light;
+    border-color: rgba(36, 120, 200, 0.15);
+
+    box-shadow: 0 5px 14px rgba(23, 59, 103, 0.08);
+
+    transform: translateY(-2px);
+
+    &::before {
+      opacity: 1;
+    }
+
+    &::after {
+      width: 30%;
+    }
+  }
+
+  &.active {
+    color: $white;
+
+    background: linear-gradient(
+      135deg,
+      $navy,
+      $blue
+    );
+
+    border-color: transparent;
+
+    box-shadow: 0 5px 15px rgba(23, 59, 103, 0.2);
+
+    &:hover {
+      background: linear-gradient(
+        135deg,
+        $orange,
+        $orange-dark
+      );
+
+      box-shadow: 0 7px 18px $orange-shadow;
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+
+    width: 0;
+    height: 2px;
+
+    background: $orange;
+    border-radius: 10px;
+
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+
+  &:not(.active):hover::after {
+    width: 30%;
+  }
 }
 
 
-/* GLASS LIGHT EFFECT */
-
-.nav-link::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  z-index: -1;
-
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.50),
-    rgba(40, 88, 70, 0.035)
-  );
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-}
-
-
-/* NAVIGATION HOVER */
-
-.nav-link:hover {
-  color: $green;
-
-  background: rgba(40, 88, 70, 0.075);
-
-  border-color: rgba(40, 88, 70, 0.23);
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 7px 17px rgba(40, 88, 70, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.nav-link:hover::before {
-  opacity: 1;
-}
-
-
-/* NAVIGATION CLICK */
-
-.nav-link:active {
-  transform: translateY(0) scale(0.97);
-}
-
-
-/* ACTIVE NAVIGATION */
-
-.nav-link.active {
-  color: $white;
-
-  background: linear-gradient(
-    135deg,
-    $green,
-    $green-dark
-  );
-
-  border-color: transparent;
-
-  box-shadow:
-    0 4px 13px rgba(40, 88, 70, 0.20),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-
-/* ACTIVE HOVER */
-
-.nav-link.active:hover {
-  color: $white;
-
-  background: linear-gradient(
-    135deg,
-    $orange,
-    $orange-dark
-  );
-
-  box-shadow:
-    0 7px 18px rgba(245, 130, 32, 0.23);
-}
-
-
-/* ACTIVE UNDERLINE */
-
-.nav-link::after {
-  content: "";
-
-  position: absolute;
-
-  left: 50%;
-  bottom: 4px;
-
-  width: 0;
-  height: 2px;
-
-  background: $orange;
-
-  border-radius: 10px;
-
-  transform: translateX(-50%);
-
-  transition: width 0.3s ease;
-}
-
-.nav-link:not(.active):hover::after {
-  width: 32%;
-}
-
-
-/* =====================================================
-   08. HEADER CTA BUTTON
-===================================================== */
+/* 08. HEADER CTA
+========================================================= */
 
 .header-cta {
   position: relative;
@@ -515,78 +300,11 @@ $shadow: rgba(24, 48, 37, 0.10);
   justify-content: center;
 
   flex-shrink: 0;
-
-  gap: 11px;
+  gap: 10px;
 
   min-height: 46px;
+  padding: 0 22px;
 
-  padding: 0 23px;
-
-  color: $white;
-
-  background: linear-gradient(
-    135deg,
-    $green,
-    $green-dark
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.20);
-
-  border-radius: 11px;
-
-  font-size: 13.5px;
-  font-weight: 700;
-
-  text-decoration: none;
-  white-space: nowrap;
-
-  box-shadow:
-    0 5px 15px rgba(40, 88, 70, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
-  transition:
-    background 0.35s ease,
-    box-shadow 0.35s ease,
-    transform 0.35s ease,
-    border-color 0.35s ease;
-}
-
-
-/* CTA SHINE */
-
-.header-cta::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: -130%;
-
-  width: 65%;
-  height: 100%;
-
-  z-index: -1;
-
-  background: linear-gradient(
-    110deg,
-    transparent,
-    rgba(255, 255, 255, 0.30),
-    transparent
-  );
-
-  transform: skewX(-22deg);
-
-  transition: left 0.65s ease;
-}
-
-.header-cta:hover::before {
-  left: 150%;
-}
-
-
-/* CTA HOVER */
-
-.header-cta:hover {
   color: $white;
 
   background: linear-gradient(
@@ -595,45 +313,90 @@ $shadow: rgba(24, 48, 37, 0.10);
     $orange-dark
   );
 
-  border-color: rgba(245, 130, 32, 0.50);
+  border: 1px solid transparent;
+  border-radius: 11px;
 
-  transform: translateY(-2px);
+  font-size: 13px;
+  font-weight: 700;
 
-  box-shadow:
-    0 9px 22px rgba(245, 130, 32, 0.23);
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 16px $orange-shadow;
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -130%;
+
+    width: 65%;
+    height: 100%;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      110deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+  }
+
+  &:hover {
+    color: $white;
+
+    background: linear-gradient(
+      135deg,
+      $navy,
+      $blue
+    );
+
+    box-shadow: 0 8px 22px $blue-shadow;
+
+    transform: translateY(-2px);
+
+    &::before {
+      left: 150%;
+    }
+
+    span {
+      transform: translateX(5px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  span {
+    display: inline-block;
+
+    font-size: 19px;
+    line-height: 1;
+
+    transition: transform 0.3s ease;
+  }
 }
 
 
-/* CTA ARROW */
-
-.header-cta span {
-  display: inline-block;
-
-  font-size: 19px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-.header-cta:hover span {
-  transform: translateX(5px);
-}
-
-.header-cta:active {
-  transform: scale(0.97);
-}
-
-
-/* =====================================================
-   09. MOBILE MENU TOGGLE
-===================================================== */
+/* 09. MOBILE MENU BUTTON
+========================================================= */
 
 .menu-toggle {
   display: none;
 
   width: 44px;
   height: 44px;
-
   padding: 10px;
 
   flex-shrink: 0;
@@ -644,10 +407,9 @@ $shadow: rgba(24, 48, 37, 0.10);
 
   gap: 5px;
 
-  background: rgba(255, 255, 255, 0.75);
-
+  background: $glass;
   border: 1px solid $glass-border;
-  border-radius: 10px;
+  border-radius: 11px;
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -658,68 +420,58 @@ $shadow: rgba(24, 48, 37, 0.10);
     background 0.3s ease,
     border-color 0.3s ease,
     transform 0.3s ease;
-}
 
-.menu-toggle:hover {
-  background: $green-light;
-  border-color: $green;
+  &:hover {
+    background: $blue-light;
+    border-color: $blue;
+    transform: translateY(-1px);
+  }
 
-  transform: translateY(-1px);
-}
+  span {
+    display: block;
 
-.menu-toggle span {
-  display: block;
+    width: 21px;
+    height: 2px;
 
-  width: 21px;
-  height: 2px;
+    background: $navy;
+    border-radius: 5px;
 
-  background: $green-dark;
+    transition:
+      transform 0.35s ease,
+      opacity 0.25s ease;
+  }
 
-  border-radius: 5px;
+  &.open {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
 
-  transition:
-    transform 0.35s ease,
-    opacity 0.25s ease;
-}
+    span:nth-child(2) {
+      opacity: 0;
+    }
 
-
-/* HAMBURGER ANIMATION */
-
-.menu-toggle.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu-toggle.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
 }
 
 
-/* =====================================================
-   10. MOBILE BACKDROP
-===================================================== */
+/* 10. MOBILE BACKDROP
+========================================================= */
 
 .menu-backdrop {
   position: fixed;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  inset: 0;
 
   z-index: 998;
 
-  background: rgba(14, 29, 21, 0.48);
+  background: rgba(16, 45, 80, 0.42);
 
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 
-  animation: backdropIn 0.3s ease both;
+  animation: backdropIn 0.25s ease both;
 }
 
 @keyframes backdropIn {
@@ -733,23 +485,22 @@ $shadow: rgba(24, 48, 37, 0.10);
 }
 
 
-/* =====================================================
-   11. TABLET RESPONSIVE
-===================================================== */
+/* 11. TABLET RESPONSIVE
+========================================================= */
 
 @media (max-width: 1200px) {
-
   .header-container {
-    padding: 0 28px;
-    gap: 16px;
+    width: 100%;
+    padding: 0 26px;
+    gap: 15px;
   }
 
   .brand-logo {
-    width: 185px;
+    width: 180px;
   }
 
   .main-navigation {
-    gap: 5px;
+    gap: 3px;
   }
 
   .nav-link {
@@ -758,127 +509,185 @@ $shadow: rgba(24, 48, 37, 0.10);
   }
 
   .header-cta {
-    padding: 0 17px;
-    font-size: 12.5px;
+    padding: 0 15px;
+    font-size: 12px;
   }
 }
 
 
-/* =====================================================
-   12. TABLET / MOBILE
-===================================================== */
+/* 12. TABLET AND MOBILE NAVIGATION
+========================================================= */
 
 @media (max-width: 992px) {
-
   .header-container,
   .site-header.scrolled .header-container {
-    min-height: 82px;
-    padding: 0 24px;
+    min-height: 80px;
+    padding: 0 22px;
   }
 
   .brand-logo {
-    width: 190px;
-  }
-
-  .main-navigation {
-    display: none;
-  }
-
-  .header-cta {
-    margin-left: auto;
+    width: 185px;
   }
 
   .menu-toggle {
     display: flex;
+
+    position: relative;
+    z-index: 1002;
+  }
+
+  .main-navigation {
+    position: absolute;
+
+    top: 100%;
+    left: 22px;
+    right: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 9px;
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid rgba(23, 59, 103, 0.12);
+    border-radius: 0 0 17px 17px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 16px 38px rgba(23, 59, 103, 0.16);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.3s ease;
+
+    z-index: 1001;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      display: flex;
+      justify-content: flex-start;
+
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 15px;
+
+      color: $navy;
+      background: rgba(234, 242, 250, 0.65);
+
+      border: 1px solid transparent;
+
+      font-size: 14px;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover,
+      &.active {
+        color: $white;
+
+        background: linear-gradient(
+          135deg,
+          $navy,
+          $blue
+        );
+
+        transform: translateX(3px);
+      }
+    }
+
+    .header-cta {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 5px;
+    }
   }
 }
 
 
-/* =====================================================
-   13. MOBILE
-===================================================== */
+/* 13. SMALL MOBILE
+========================================================= */
 
 @media (max-width: 600px) {
-
   .header-container,
   .site-header.scrolled .header-container {
-    min-height: 74px;
-    padding: 0 16px;
-    gap: 10px;
+    min-height: 72px;
+    padding: 0 15px;
+    gap: 12px;
   }
 
   .brand-logo {
-    width: 160px;
-  }
-
-  .header-cta {
-    min-height: 40px;
-    padding: 0 13px;
-    gap: 7px;
-
-    font-size: 11.5px;
-  }
-
-  .header-cta span {
-    font-size: 16px;
+    width: 155px;
   }
 
   .menu-toggle {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .main-navigation {
+    left: 12px;
+    right: 12px;
+    padding: 14px;
   }
 }
 
 
-/* =====================================================
-   14. SMALL MOBILE
-===================================================== */
+/* 14. EXTRA SMALL MOBILE
+========================================================= */
 
 @media (max-width: 380px) {
-
   .header-container,
   .site-header.scrolled .header-container {
     padding: 0 11px;
-    gap: 7px;
+    gap: 8px;
   }
 
   .brand-logo {
-    width: 135px;
-  }
-
-  .header-cta {
-    min-height: 37px;
-    padding: 0 9px;
-    font-size: 10.5px;
+    width: 140px;
   }
 
   .menu-toggle {
-    width: 37px;
-    height: 37px;
-    padding: 8px;
+    width: 39px;
+    height: 39px;
   }
 }
 
 
-/* =====================================================
-   15. ACCESSIBILITY
-===================================================== */
+/* 15. ACCESSIBILITY
+========================================================= */
 
 .brand:focus-visible,
 .nav-link:focus-visible,
 .header-cta:focus-visible,
 .menu-toggle:focus-visible {
-  outline: 3px solid rgba(245, 130, 32, 0.60);
-  outline-offset: 4px;
+  outline: 3px solid rgba(245, 130, 32, 0.7);
+  outline-offset: 3px;
 }
 
 
-/* =====================================================
-   16. REDUCED MOTION
-===================================================== */
+/* 16. REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -887,5 +696,4 @@ $shadow: rgba(24, 48, 37, 0.10);
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
 }

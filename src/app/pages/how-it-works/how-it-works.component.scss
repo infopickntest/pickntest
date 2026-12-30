@@ -1,62 +1,79 @@
+// ==========================================
+// PICKNTEST – HOW IT WORKS
+// Premium Blue + Orange Theme
+// ==========================================
 
-$primary: #20312d;
-$accent: #315e50;
-$muted: #697874;
-$background: #f5f7f2;
-$border: #dce4d9;
-$lime: #d8ef8c;
+// Brand Colors
+$primary: #173b67;
+$primary-dark: #102a4c;
+$accent: #2478c8;
+$orange: #f58220;
+
+// Neutral Colors
+$muted: #718096;
+$background: #f5f8fc;
+$light-blue: #eaf2fa;
+$border: #e1eaf3;
 $white: #ffffff;
 
-:host {
-  display: block;
-  color: $primary;
-  background: $white;
+// Effects
+$shadow: 0 12px 35px rgba(23, 59, 103, 0.08);
+$shadow-hover: 0 18px 42px rgba(23, 59, 103, 0.14);
+
+// ==========================================
+// GLOBAL SECTION
+// ==========================================
+
+.journey-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 100px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(36, 120, 200, 0.09), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, $background 100%);
+  color: $primary-dark;
   font-family: Arial, Helvetica, sans-serif;
-}
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.container {
-  width: calc(100% - 64px);
-  max-width: 1650px;
-  margin: 0 auto;
-}
-
-a {
-  text-decoration: none;
-}
-
-button,
-a {
-  &:focus-visible {
-    outline: 3px solid #81ad98;
-    outline-offset: 4px;
+  .container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
   }
 }
 
-/* HERO */
-
-.journey-section {
-  padding: 76px 0 100px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 90% 5%, rgba(216, 239, 140, 0.2), transparent 25%),
-    $background;
-}
+// ==========================================
+// PAGE HEADING
+// ==========================================
 
 .page-heading {
-  max-width: 900px;
+  max-width: 780px;
+  margin: 0 auto 85px;
+  text-align: center;
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: $accent;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow-line {
+    width: 28px;
+    height: 2px;
+    border-radius: 5px;
+    background: $orange;
+  }
 
   h1 {
-    margin: 0 0 22px;
-    font-size: clamp(38px, 5vw, 70px);
-    font-weight: 750;
-    line-height: 1.08;
-    letter-spacing: -2.8px;
+    margin: 0;
+    color: $primary-dark;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -1.8px;
 
     span {
       color: $accent;
@@ -64,82 +81,73 @@ a {
   }
 
   .subtitle {
-    max-width: 700px;
-    margin: 0;
+    max-width: 650px;
+    margin: 22px auto 0;
     color: $muted;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.8;
   }
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 25px;
-  color: $accent;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.eyebrow-line {
-  width: 26px;
-  height: 2px;
-  background: $accent;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
-  margin-top: 34px;
+  margin-top: 32px;
 }
 
 .primary-button,
-.secondary-button,
-.detail-button,
-.join-button {
+.secondary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  min-height: 52px;
-  padding: 15px 23px;
-  border-radius: 7px;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
 .primary-button {
-  background: $primary;
   color: $white;
+  background: $primary;
+  box-shadow: 0 8px 20px rgba(23, 59, 103, 0.16);
+
+  span {
+    color: #ffb36f;
+    font-size: 19px;
+  }
 
   &:hover {
-    background: $accent;
-    transform: translateY(-2px);
+    background: $orange;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(245, 130, 32, 0.22);
   }
 }
 
 .secondary-button {
+  color: $primary;
   border: 1px solid $border;
   background: $white;
-  color: $primary;
 
   &:hover {
+    color: $accent;
     border-color: $accent;
-    background: #edf3e9;
+    background: $light-blue;
+    transform: translateY(-3px);
   }
 }
 
-/* JOURNEY STEPS */
+// ==========================================
+// JOURNEY STEPS
+// ==========================================
 
 .steps-section {
-  margin-top: 125px;
+  margin-top: 30px;
 }
 
 .section-intro {
@@ -147,231 +155,260 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
+
+  .section-label {
+    margin: 0 0 10px;
+    color: $orange;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
 
   h2 {
     margin: 0;
-    font-size: clamp(28px, 3vw, 43px);
-    line-height: 1.2;
-    letter-spacing: -1.5px;
+    color: $primary-dark;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
   }
-}
-
-.section-label {
-  margin: 0 0 16px;
-  color: $accent;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
 }
 
 .step-counter {
   padding: 10px 15px;
   border: 1px solid $border;
   border-radius: 30px;
+  color: $primary;
   background: $white;
-  color: $accent;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1px;
   white-space: nowrap;
 }
 
+// ==========================================
+// STEP CARDS
+// ==========================================
+
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .step-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 255px;
-  padding: 27px;
+  min-height: 250px;
+  padding: 26px;
+  overflow: hidden;
   border: 1px solid $border;
-  border-radius: 13px;
+  border-radius: 14px;
   background: $white;
-  color: $primary;
   text-align: left;
   cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease,
-    background 0.3s ease;
+  transition: all 0.28s ease;
 
-  &:hover {
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: $orange;
+    content: "";
+    transition: width 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    border-color: rgba(36, 120, 200, 0.55);
+    box-shadow: $shadow-hover;
     transform: translateY(-5px);
-    border-color: #9eb69f;
-    box-shadow: 0 15px 35px rgba(32, 49, 45, 0.08);
   }
 
   &.active {
-    border-color: $accent;
-    background: #f0f5ed;
-    box-shadow: 0 12px 30px rgba(32, 49, 45, 0.08);
+    background: linear-gradient(145deg, #ffffff, #f1f7fd);
+
+    &::before {
+      width: 100%;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(245, 130, 32, 0.45);
+    outline-offset: 4px;
+  }
+
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    color: $primary;
+    background: $light-blue;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    color: $accent;
+    background: $light-blue;
+
+    svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: $primary-dark;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .step-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 22px;
+    color: $accent;
+    font-size: 12px;
+    font-weight: 800;
+
+    span {
+      color: $orange;
+      font-size: 19px;
+    }
+  }
+}
+
+// ==========================================
+// INTERACTIVE JOURNEY DETAIL
+// ==========================================
+
+.journey-detail {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 45px;
+  margin-top: 25px;
+  padding: 38px;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: $white;
+  box-shadow: $shadow;
+}
+
+.detail-left {
+  .detail-kicker {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: $orange;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
   }
 
   h3 {
     margin: 0 0 12px;
-    font-size: 23px;
+    color: $primary-dark;
+    font-size: 26px;
+    font-weight: 800;
     line-height: 1.3;
-    letter-spacing: -0.6px;
   }
 
-  > p {
+  p {
     margin: 0;
     color: $muted;
-    font-size: 15px;
-    line-height: 1.75;
-  }
-}
-
-.step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 35px;
-}
-
-.step-number {
-  color: $accent;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.step-icon {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  place-items: center;
-  border-radius: 12px;
-  background: #eaf1e6;
-  color: $accent;
-
-  svg {
-    width: 22px;
-    height: 22px;
-  }
-}
-
-.step-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 25px;
-  color: $accent;
-  font-size: 12px;
-  font-weight: 700;
-
-  span {
-    font-size: 19px;
-    transition: transform 0.25s ease;
-  }
-}
-
-.step-card:hover .step-link span,
-.step-card.active .step-link span {
-  transform: translateX(5px);
-}
-
-/* SELECTED STEP DETAIL */
-
-.journey-detail {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 55px;
-  margin-top: 25px;
-  padding: 42px;
-  border-radius: 16px;
-  background: $primary;
-  color: $white;
-  animation: detailAppear 0.35s ease;
-}
-
-@keyframes detailAppear {
-  from {
-    opacity: 0.65;
-    transform: translateY(7px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.detail-kicker {
-  display: inline-block;
-  margin-bottom: 17px;
-  color: $lime;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.detail-left {
-  h3 {
-    max-width: 540px;
-    margin: 0 0 15px;
-    font-size: clamp(25px, 3vw, 36px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-  }
-
-  > p {
-    max-width: 600px;
-    margin: 0;
-    color: #d2ddd5;
-    font-size: 15px;
-    line-height: 1.85;
+    font-size: 14px;
+    line-height: 1.8;
   }
 }
 
 .detail-button {
-  margin-top: 27px;
-  background: $lime;
-  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+  margin-top: 24px;
+  padding: 0 19px;
+  border-radius: 7px;
+  color: $white;
+  background: $primary;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+
+  span {
+    color: #ffb36f;
+    font-size: 18px;
+  }
 
   &:hover {
-    background: #e8f7bd;
+    background: $orange;
     transform: translateY(-2px);
   }
 }
 
 .detail-right {
   align-self: center;
-  padding: 10px 0;
+  padding: 25px;
+  border-radius: 12px;
+  background: $background;
 }
 
 .progress-heading {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 15px;
-  color: #e2e9e3;
+  margin-bottom: 14px;
+  color: $muted;
   font-size: 13px;
+  font-weight: 700;
 
   strong {
-    color: $lime;
+    color: $primary;
+    font-size: 16px;
   }
 }
 
 .progress-track {
-  height: 7px;
+  height: 8px;
   overflow: hidden;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: #dce7f1;
 
   span {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: $lime;
+    background: linear-gradient(90deg, $accent, $orange);
     transition: width 0.35s ease;
   }
 }
@@ -379,23 +416,26 @@ a {
 .progress-steps {
   display: flex;
   justify-content: space-between;
-  margin-top: 16px;
+  margin-top: 18px;
 
   span {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid $border;
     border-radius: 50%;
-    color: #d2ddd5;
+    color: $muted;
+    background: $white;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
+    transition: all 0.25s ease;
 
     &.completed {
-      border-color: $lime;
-      background: $lime;
-      color: $primary;
+      border-color: $accent;
+      color: $white;
+      background: $accent;
     }
   }
 }
@@ -404,286 +444,345 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 28px 0 0;
-  color: #c9d6cd;
+  margin: 22px 0 0;
+  color: $muted;
   font-size: 12px;
   line-height: 1.6;
 }
 
 .note-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
   margin-top: 5px;
   border-radius: 50%;
-  background: $lime;
+  background: $orange;
 }
 
-/* INFORMATION + FAQ */
+// ==========================================
+// INFORMATION + FAQ SECTION
+// ==========================================
 
 .information-section {
-  padding: 105px 0 110px;
+  padding: 90px 0;
   background: $white;
+
+  .container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+  }
 }
 
 .information-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
+  gap: 65px;
   align-items: start;
-  gap: 90px;
 }
 
 .faq-section {
-  min-width: 0;
+  .section-label {
+    margin: 0 0 12px;
+    color: $orange;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
 
-  > h2 {
-    margin: 0 0 14px;
-    font-size: clamp(30px, 3vw, 42px);
-    line-height: 1.2;
-    letter-spacing: -1.3px;
+  h2 {
+    margin: 0;
+    color: $primary-dark;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+  }
+
+  .faq-intro {
+    max-width: 520px;
+    margin: 15px 0 30px;
+    color: $muted;
+    font-size: 14px;
+    line-height: 1.8;
   }
 }
 
-.faq-intro {
-  max-width: 550px;
-  margin: 0 0 35px;
-  color: $muted;
-  font-size: 15px;
-  line-height: 1.8;
+// ==========================================
+// FAQ ACCORDION
+// ==========================================
+
+.faq-list {
+  border-top: 1px solid $border;
 }
 
 .faq-item {
-  border-top: 1px solid $border;
+  border-bottom: 1px solid $border;
 
-  &:last-child {
-    border-bottom: 1px solid $border;
+  h3 {
+    margin: 0;
   }
-}
 
-.faq-item h3 {
-  margin: 0;
+  &.open {
+    .faq-toggle {
+      color: $accent;
+    }
+
+    .faq-arrow {
+      color: $white;
+      background: $orange;
+      transform: rotate(180deg);
+    }
+  }
 }
 
 .faq-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   width: 100%;
-  padding: 23px 0;
+  padding: 21px 0;
   border: 0;
+  color: $primary-dark;
   background: transparent;
-  color: $primary;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.6;
   text-align: left;
   cursor: pointer;
+  transition: color 0.2s ease;
 
   &:hover {
     color: $accent;
   }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+  }
+}
+
+.faq-question {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 .faq-arrow {
-  display: grid;
+  display: flex;
+  flex: 0 0 29px;
+  align-items: center;
+  justify-content: center;
   width: 29px;
   height: 29px;
-  flex-shrink: 0;
-  place-items: center;
-  border: 1px solid $border;
   border-radius: 50%;
   color: $accent;
+  background: $light-blue;
   font-size: 20px;
   transition: all 0.25s ease;
 }
 
-.faq-item.open .faq-arrow {
-  border-color: $accent;
-  background: $accent;
-  color: $white;
-}
-
 .faq-answer {
-  padding: 0 40px 23px 0;
+  padding: 0 42px 20px 0;
 
   p {
     margin: 0;
     color: $muted;
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 13px;
+    line-height: 1.85;
   }
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 30px;
+  gap: 10px;
+  margin-top: 27px;
   color: $accent;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
 
   span {
-    transition: transform 0.25s ease;
+    color: $orange;
+    font-size: 18px;
   }
 
-  &:hover span {
-    transform: translate(3px, -3px);
+  &:hover {
+    color: $orange;
   }
 }
 
-/* LABORATORY CTA */
+// ==========================================
+// LABORATORY CTA CARD
+// ==========================================
 
 .lab-cta {
   position: relative;
+  padding: 38px;
   overflow: hidden;
-  padding: 42px 38px;
   border-radius: 17px;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(216, 239, 140, 0.16), transparent 35%),
-    $primary;
   color: $white;
+  background: linear-gradient(145deg, $primary-dark, $primary);
+  box-shadow: 0 18px 40px rgba(16, 42, 76, 0.18);
 
+  &::before,
   &::after {
     position: absolute;
-    right: -70px;
-    bottom: -100px;
-    width: 230px;
-    height: 230px;
-    border: 1px solid rgba(216, 239, 140, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 50%;
     content: "";
     pointer-events: none;
   }
-}
 
-.cta-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 35px;
-  place-items: center;
-  border-radius: 13px;
-  background: rgba(216, 239, 140, 0.13);
-  color: $lime;
-  font-size: 29px;
-}
+  &::before {
+    top: -110px;
+    right: -90px;
+    width: 260px;
+    height: 260px;
+  }
 
-.cta-label {
-  margin: 0 0 17px;
-  color: $lime;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-}
+  &::after {
+    top: -75px;
+    right: -55px;
+    width: 190px;
+    height: 190px;
+  }
 
-.lab-cta h2 {
-  margin: 0 0 18px;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -1px;
-}
+  .cta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 30px;
+    border-radius: 13px;
+    color: $white;
+    background: $orange;
+    font-size: 27px;
+  }
 
-.cta-description {
-  margin: 0;
-  color: #d1ddd4;
-  font-size: 15px;
-  line-height: 1.8;
+  .cta-label {
+    margin: 0 0 13px;
+    color: #ffb36f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+  }
+
+  h2 {
+    margin: 0;
+    color: $white;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .cta-description {
+    margin: 18px 0 26px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 13px;
+    line-height: 1.85;
+  }
 }
 
 .join-button {
   position: relative;
   z-index: 1;
-  width: 100%;
-  margin-top: 32px;
-  background: $lime;
-  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 49px;
+  padding: 0 18px;
+  border-radius: 7px;
+  color: $primary-dark;
+  background: $orange;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.25s ease;
+
+  span {
+    font-size: 18px;
+  }
 
   &:hover {
-    background: #e8f7bd;
-    transform: translateY(-2px);
+    color: $white;
+    background: $accent;
+    transform: translateY(-3px);
   }
 }
 
 .cta-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-top: 32px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: #d1ddd4;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+
+  span {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 10px;
+    font-weight: 600;
+  }
 }
 
-/* TABLET */
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
 
-@media (max-width: 1100px) {
-  .journey-section {
-    padding: 60px 0 75px;
-  }
-
-  .steps-section {
-    margin-top: 90px;
-  }
-
+@media (max-width: 900px) {
   .steps-grid {
-    gap: 15px;
-  }
-
-  .step-card {
-    padding: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .journey-detail {
+    grid-template-columns: 1fr;
     gap: 30px;
-    padding: 32px;
-  }
-
-  .information-section {
-    padding: 75px 0;
   }
 
   .information-grid {
-    gap: 40px;
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .lab-cta {
+    max-width: 600px;
   }
 }
 
-/* MOBILE */
-
-@media (max-width: 767px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
+@media (max-width: 600px) {
   .journey-section {
-    padding: 42px 0 55px;
+    padding: 65px 0 70px;
+
+    .container {
+      width: min(100% - 30px, 1180px);
+    }
   }
 
-  .page-heading h1 {
-    font-size: 39px;
-    letter-spacing: -1.6px;
-  }
+  .page-heading {
+    margin-bottom: 60px;
 
-  .page-heading .subtitle {
-    font-size: 15px;
+    h1 {
+      font-size: 36px;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+    }
   }
 
   .hero-actions {
     flex-direction: column;
-    align-items: stretch;
-  }
 
-  .steps-section {
-    margin-top: 65px;
+    a {
+      width: 100%;
+    }
   }
 
   .section-intro {
     align-items: flex-start;
     flex-direction: column;
-    margin-bottom: 25px;
+    gap: 15px;
   }
 
   .steps-grid {
@@ -692,75 +791,47 @@ a {
   }
 
   .step-card {
-    min-height: 225px;
+    min-height: 220px;
     padding: 22px;
   }
 
-  .step-top {
-    margin-bottom: 24px;
-  }
-
-  .step-card h3 {
-    font-size: 21px;
-  }
-
   .journey-detail {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin-top: 17px;
-    padding: 27px 23px;
+    padding: 24px 19px;
   }
 
   .detail-left h3 {
-    font-size: 28px;
+    font-size: 23px;
   }
 
-  .detail-left > p {
-    font-size: 14px;
-  }
-
-  .detail-button {
-    width: 100%;
+  .detail-right {
+    padding: 20px 16px;
   }
 
   .information-section {
-    padding: 55px 0 65px;
-  }
+    padding: 65px 0;
 
-  .information-grid {
-    grid-template-columns: 1fr;
-    gap: 55px;
-  }
-
-  .faq-section > h2 {
-    font-size: 32px;
-  }
-
-  .faq-toggle {
-    gap: 12px;
-    padding: 19px 0;
-    font-size: 14px;
-  }
-
-  .faq-answer {
-    padding-right: 15px;
+    .container {
+      width: min(100% - 30px, 1180px);
+    }
   }
 
   .lab-cta {
-    padding: 30px 25px;
+    padding: 28px 23px;
   }
 
-  .cta-icon {
-    margin-bottom: 27px;
+  .cta-footer {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+// ==========================================
+// ACCESSIBILITY
+// ==========================================
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .journey-section *,
+  .information-section * {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

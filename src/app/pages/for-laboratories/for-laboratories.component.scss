@@ -1,13 +1,14 @@
 
 /* =========================================
-   PICKNTEST LABORATORY PARTNER PAGE
-   Angular 14 compatible
+   PICKNTEST - LABORATORY PARTNER PAGE
+   Premium Navy Blue + Orange Theme
+   Angular 14 Compatible
 ========================================= */
 
 :host {
   display: block;
-  color: #20312d;
-  background: #fbfcfa;
+  color: #173B67;
+  background: #F5F8FC;
   overflow: hidden;
 }
 
@@ -35,7 +36,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #d9f47b;
+  color: #F58220;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -57,8 +58,8 @@ textarea {
   overflow: hidden;
   padding: 90px 0 105px;
   background:
-    radial-gradient(circle at 82% 25%, rgba(217, 244, 123, 0.13), transparent 27%),
-    linear-gradient(120deg, #172923 0%, #203c32 55%, #28483b 100%);
+    radial-gradient(circle at 82% 25%, rgba(36, 120, 200, 0.28), transparent 27%),
+    linear-gradient(120deg, #102A4C 0%, #173B67 55%, #245B91 100%);
   color: #fff;
 }
 
@@ -66,7 +67,7 @@ textarea {
 .lab-banner::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(217, 244, 123, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -106,13 +107,13 @@ textarea {
 
 .banner-content h1 span {
   display: block;
-  color: #d9f47b;
+  color: #F58220;
 }
 
 .banner-content > p {
   max-width: 620px;
   margin: 0;
-  color: #c5d2ca;
+  color: #D6E4F2;
   font-size: 16px;
   line-height: 1.9;
 }
@@ -130,9 +131,10 @@ textarea {
   align-items: center;
   gap: 20px;
   padding: 16px 23px;
+  border: 1px solid #F58220;
   border-radius: 9px;
-  background: #d9f47b;
-  color: #20312d;
+  background: #F58220;
+  color: #fff;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -140,13 +142,14 @@ textarea {
 }
 
 .banner-btn:hover {
-  background: #e8ffa0;
+  background: #E66F12;
+  border-color: #E66F12;
   transform: translateY(-3px);
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
 }
 
 .banner-link {
-  color: #d9e4dc;
+  color: #D6E4F2;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -154,7 +157,7 @@ textarea {
 }
 
 .banner-link:hover {
-  color: #d9f47b;
+  color: #F58220;
 }
 
 .hero-points {
@@ -165,13 +168,13 @@ textarea {
 }
 
 .hero-points span {
-  color: #c7d5cc;
+  color: #D6E4F2;
   font-size: 11px;
   font-weight: 600;
 }
 
 .hero-points span::first-letter {
-  color: #d9f47b;
+  color: #F58220;
 }
 
 /* =========================================
@@ -188,7 +191,7 @@ textarea {
 
 .visual-orbit {
   position: absolute;
-  border: 1px solid rgba(217, 244, 123, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -218,15 +221,16 @@ textarea {
   z-index: 2;
   width: min(100%, 370px);
   padding: 27px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 19px;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.18),
     rgba(255, 255, 255, 0.07)
   );
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   animation: floatingCard 5s ease-in-out infinite;
 }
 
@@ -253,17 +257,17 @@ textarea {
   width: 48px;
   height: 48px;
   border-radius: 13px;
-  background: #d9f47b;
-  color: #20312d;
+  background: #F58220;
+  color: #fff;
   font-size: 26px;
   font-weight: 900;
 }
 
 .visual-status {
   padding: 8px 11px;
-  border: 1px solid rgba(217, 244, 123, 0.25);
+  border: 1px solid rgba(245, 130, 32, 0.4);
   border-radius: 30px;
-  color: #d9f47b;
+  color: #FFB36F;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -284,7 +288,7 @@ textarea {
 
 .visual-lines span:first-child {
   width: 83%;
-  background: rgba(217, 244, 123, 0.7);
+  background: rgba(245, 130, 32, 0.85);
 }
 
 .visual-lines span:nth-child(2) {
@@ -305,7 +309,7 @@ textarea {
   padding: 9px 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 7px;
-  color: #e4eee7;
+  color: #E4EEF8;
   font-size: 10px;
 }
 
@@ -316,12 +320,12 @@ textarea {
 }
 
 .visual-footer span {
-  color: #c4d2c8;
+  color: #D6E4F2;
   font-size: 11px;
 }
 
 .visual-footer strong {
-  color: #d9f47b;
+  color: #FFB36F;
   font-size: 11px;
 }
 
@@ -341,12 +345,12 @@ textarea {
 }
 
 .section-heading .eyebrow {
-  color: #47745e;
+  color: #2478C8;
 }
 
 .section-heading h2 {
   margin: 17px 0 12px;
-  color: #20312d;
+  color: #173B67;
   font-size: clamp(28px, 3vw, 40px);
   font-weight: 800;
   letter-spacing: -1.3px;
@@ -354,7 +358,7 @@ textarea {
 
 .section-heading p {
   margin: 0;
-  color: #859189;
+  color: #718096;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -369,7 +373,7 @@ textarea {
   position: relative;
   overflow: hidden;
   padding: 30px;
-  border: 1px solid #e8eee7;
+  border: 1px solid #E1EAF3;
   border-radius: 15px;
   background: #fff;
   transition: 0.3s ease;
@@ -383,14 +387,14 @@ textarea {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: #f3f8e9;
+  background: #EAF2FA;
   transition: 0.3s ease;
 }
 
 .benefit-card:hover {
   transform: translateY(-7px);
-  border-color: #c9dacb;
-  box-shadow: 0 18px 40px rgba(32, 49, 45, 0.08);
+  border-color: #B8D4ED;
+  box-shadow: 0 18px 40px rgba(23, 59, 103, 0.09);
 }
 
 .benefit-card:hover::after {
@@ -405,8 +409,8 @@ textarea {
   width: 51px;
   height: 51px;
   border-radius: 13px;
-  background: #edf5e7;
-  color: #315e50;
+  background: #EAF2FA;
+  color: #2478C8;
   font-size: 25px;
   font-weight: 800;
 }
@@ -415,7 +419,7 @@ textarea {
   position: absolute;
   top: 32px;
   right: 28px;
-  color: #c4d3c4;
+  color: #A8BED3;
   font-size: 12px;
   font-weight: 800;
 }
@@ -424,7 +428,7 @@ textarea {
   position: relative;
   z-index: 1;
   margin: 25px 0 11px;
-  color: #20312d;
+  color: #173B67;
   font-size: 19px;
   font-weight: 800;
 }
@@ -433,7 +437,7 @@ textarea {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: #849087;
+  color: #718096;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -445,8 +449,8 @@ textarea {
 .registration-section {
   padding: 100px 0;
   background:
-    radial-gradient(circle at 8% 20%, rgba(217, 244, 123, 0.09), transparent 24%),
-    #f5f8f3;
+    radial-gradient(circle at 8% 20%, rgba(36, 120, 200, 0.09), transparent 24%),
+    #F5F8FC;
 }
 
 .registration-layout {
@@ -466,12 +470,12 @@ textarea {
 }
 
 .registration-info > .eyebrow {
-  color: #47745e;
+  color: #2478C8;
 }
 
 .registration-info h2 {
   margin: 22px 0 19px;
-  color: #20312d;
+  color: #173B67;
   font-size: clamp(33px, 4vw, 49px);
   line-height: 1.15;
   font-weight: 800;
@@ -480,11 +484,11 @@ textarea {
 
 .registration-info h2 span {
   display: block;
-  color: #47745e;
+  color: #2478C8;
 }
 
 .registration-info > p {
-  color: #829087;
+  color: #718096;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -509,22 +513,22 @@ textarea {
   width: 29px;
   height: 29px;
   border-radius: 9px;
-  background: #e5f0dd;
-  color: #315e50;
+  background: #EAF2FA;
+  color: #2478C8;
   font-size: 13px;
   font-weight: 900;
 }
 
 .info-item h4 {
   margin: 2px 0 6px;
-  color: #263b30;
+  color: #173B67;
   font-size: 14px;
   font-weight: 800;
 }
 
 .info-item p {
   margin: 0;
-  color: #87948a;
+  color: #718096;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -534,9 +538,9 @@ textarea {
   gap: 13px;
   margin-top: 40px;
   padding: 19px;
-  border: 1px solid #dfe9cf;
+  border: 1px solid #F9D7B8;
   border-radius: 12px;
-  background: #f0f6e7;
+  background: #FFF7ED;
 }
 
 .notice-icon {
@@ -546,8 +550,8 @@ textarea {
   width: 25px;
   height: 25px;
   border-radius: 50%;
-  background: #dceabd;
-  color: #49632e;
+  background: #FDE5D0;
+  color: #C96514;
   font-size: 13px;
   font-weight: 800;
 }
@@ -555,13 +559,13 @@ textarea {
 .notice-card strong {
   display: block;
   margin-bottom: 7px;
-  color: #405a31;
+  color: #A94F0C;
   font-size: 12px;
 }
 
 .notice-card p {
   margin: 0;
-  color: #77856d;
+  color: #8B684C;
   font-size: 11px;
   line-height: 1.8;
 }
@@ -572,10 +576,10 @@ textarea {
 
 .registration-card {
   padding: 36px;
-  border: 1px solid #e7ede5;
+  border: 1px solid #E1EAF3;
   border-radius: 19px;
   background: #fff;
-  box-shadow: 0 18px 55px rgba(32, 49, 45, 0.055);
+  box-shadow: 0 18px 55px rgba(23, 59, 103, 0.07);
 }
 
 .form-heading {
@@ -584,16 +588,16 @@ textarea {
   justify-content: space-between;
   gap: 15px;
   padding-bottom: 27px;
-  border-bottom: 1px solid #edf0eb;
+  border-bottom: 1px solid #EAF0F6;
 }
 
 .form-heading .eyebrow {
-  color: #47745e;
+  color: #2478C8;
 }
 
 .form-heading h2 {
   margin: 12px 0 8px;
-  color: #20312d;
+  color: #173B67;
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.7px;
@@ -601,16 +605,16 @@ textarea {
 
 .form-heading p {
   margin: 0;
-  color: #8a968d;
+  color: #718096;
   font-size: 12px;
 }
 
 .form-badge {
   padding: 8px 11px;
-  border: 1px solid #e1eacb;
+  border: 1px solid #F9D7B8;
   border-radius: 30px;
-  background: #f4f8e8;
-  color: #587238;
+  background: #FFF7ED;
+  color: #C96514;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 1px;
@@ -623,9 +627,9 @@ textarea {
 .form-progress {
   margin: 26px 0 38px;
   padding: 18px;
-  border: 1px solid #e8eee3;
+  border: 1px solid #E1EAF3;
   border-radius: 11px;
-  background: #fafcf7;
+  background: #F8FAFD;
 }
 
 .progress-info {
@@ -633,13 +637,13 @@ textarea {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 11px;
-  color: #748176;
+  color: #718096;
   font-size: 11px;
   font-weight: 700;
 }
 
 .progress-info strong {
-  color: #315e50;
+  color: #2478C8;
   font-size: 15px;
 }
 
@@ -647,20 +651,20 @@ textarea {
   overflow: hidden;
   height: 7px;
   border-radius: 20px;
-  background: #e6ecdf;
+  background: #DCE8F3;
 }
 
 .progress-track span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #47745e, #b7dc65);
+  background: linear-gradient(90deg, #2478C8, #F58220);
   transition: width 0.35s ease;
 }
 
 .form-progress > p {
   margin: 9px 0 0;
-  color: #9aa49a;
+  color: #8998AA;
   font-size: 10px;
 }
 
@@ -674,7 +678,7 @@ textarea {
   gap: 14px;
   margin: 37px 0 23px;
   padding-bottom: 15px;
-  border-bottom: 1px solid #edf0eb;
+  border-bottom: 1px solid #EAF0F6;
 }
 
 .form-section-title > span {
@@ -684,22 +688,22 @@ textarea {
   width: 35px;
   height: 35px;
   border-radius: 10px;
-  background: #eaf2e7;
-  color: #315e50;
+  background: #EAF2FA;
+  color: #2478C8;
   font-size: 12px;
   font-weight: 900;
 }
 
 .form-section-title h3 {
   margin: 0 0 5px;
-  color: #263a30;
+  color: #173B67;
   font-size: 15px;
   font-weight: 800;
 }
 
 .form-section-title p {
   margin: 0;
-  color: #9aa49a;
+  color: #8998AA;
   font-size: 11px;
 }
 
@@ -715,13 +719,13 @@ textarea {
 .form-group label {
   display: block;
   margin-bottom: 9px;
-  color: #35463c;
+  color: #36516F;
   font-size: 12px;
   font-weight: 750;
 }
 
 .form-group label > span {
-  color: #d45b50;
+  color: #D45B50;
 }
 
 .form-group input,
@@ -731,11 +735,11 @@ textarea {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid #e1e8df;
+  border: 1px solid #DCE5EF;
   border-radius: 8px;
   outline: none;
   background: #fff;
-  color: #263a30;
+  color: #173B67;
   font-size: 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease,
     background 0.2s ease;
@@ -749,22 +753,22 @@ textarea {
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #a7b1a9;
+  color: #9AAABD;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #47745e;
-  box-shadow: 0 0 0 3px rgba(71, 116, 94, 0.09);
-  background: #fdfffc;
+  border-color: #2478C8;
+  box-shadow: 0 0 0 3px rgba(36, 120, 200, 0.1);
+  background: #fff;
 }
 
 .form-group input.invalid,
 .form-group select.invalid,
 .form-group textarea.invalid {
-  border-color: #d76b61;
-  background: #fffafa;
+  border-color: #D76B61;
+  background: #FFFAFA;
 }
 
 .form-row {
@@ -776,7 +780,7 @@ textarea {
 .error {
   display: block;
   margin-top: 7px;
-  color: #c54e45;
+  color: #C54E45;
   font-size: 10px;
   line-height: 1.5;
 }
@@ -784,16 +788,16 @@ textarea {
 .field-hint {
   display: block;
   margin-top: 8px;
-  color: #849185;
+  color: #8998AA;
   font-size: 10px;
   line-height: 1.6;
 }
 
 .certificate-field {
   padding: 16px;
-  border: 1px solid #e4edda;
+  border: 1px solid #DCE8F3;
   border-radius: 10px;
-  background: #f9fbf5;
+  background: #F8FAFD;
   animation: revealField 0.25s ease;
 }
 
@@ -824,7 +828,7 @@ textarea {
   gap: 12px;
   min-height: 76px;
   padding: 13px;
-  border: 1px solid #e2e9df;
+  border: 1px solid #DCE5EF;
   border-radius: 10px;
   background: #fff;
   cursor: pointer;
@@ -832,14 +836,14 @@ textarea {
 }
 
 .radio-card:hover {
-  border-color: #9eb89f;
-  background: #f9fcf7;
+  border-color: #9FC5E8;
+  background: #F8FBFF;
 }
 
 .radio-card.selected {
-  border-color: #47745e;
-  background: #f2f8ee;
-  box-shadow: 0 0 0 2px rgba(71, 116, 94, 0.07);
+  border-color: #2478C8;
+  background: #EFF6FD;
+  box-shadow: 0 0 0 2px rgba(36, 120, 200, 0.07);
 }
 
 .radio-card input {
@@ -847,7 +851,7 @@ textarea {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: #315e50;
+  accent-color: #2478C8;
   cursor: pointer;
 }
 
@@ -858,12 +862,12 @@ textarea {
 
 .radio-card strong {
   margin-bottom: 5px;
-  color: #35463c;
+  color: #36516F;
   font-size: 11px;
 }
 
 .radio-card small {
-  color: #919d93;
+  color: #8998AA;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -878,13 +882,13 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 13px;
-  color: #536459;
+  color: #536D87;
   font-size: 11px;
   font-weight: 700;
 }
 
 .capability-heading strong {
-  color: #47745e;
+  color: #2478C8;
   font-size: 10px;
 }
 
@@ -900,10 +904,10 @@ textarea {
   gap: 10px;
   min-height: 48px;
   padding: 11px 12px;
-  border: 1px solid #e4eae2;
+  border: 1px solid #DCE5EF;
   border-radius: 9px;
   background: #fff;
-  color: #5b6b5e;
+  color: #536D87;
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
@@ -911,14 +915,14 @@ textarea {
 }
 
 .capability-option:hover {
-  border-color: #a8c0a4;
-  background: #f8fbf5;
+  border-color: #9FC5E8;
+  background: #F8FBFF;
 }
 
 .capability-option.selected {
-  border-color: #6c9470;
-  background: #f0f7eb;
-  color: #315e50;
+  border-color: #2478C8;
+  background: #EFF6FD;
+  color: #173B67;
 }
 
 .capability-option input {
@@ -934,22 +938,22 @@ textarea {
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 1px solid #d9e2d7;
+  border: 1px solid #DCE5EF;
   border-radius: 6px;
   background: #fff;
-  color: #87968a;
+  color: #8998AA;
   font-size: 12px;
   transition: 0.2s ease;
 }
 
 .capability-option.selected .capability-check {
-  border-color: #47745e;
-  background: #47745e;
+  border-color: #2478C8;
+  background: #2478C8;
   color: #fff;
 }
 
 .capability-option:focus-within {
-  outline: 2px solid #47745e;
+  outline: 2px solid #2478C8;
   outline-offset: 2px;
 }
 
@@ -960,16 +964,16 @@ textarea {
 .consent-box {
   margin-top: 27px;
   padding: 16px;
-  border: 1px solid #e8eee1;
+  border: 1px solid #E1EAF3;
   border-radius: 9px;
-  background: #fafcf7;
+  background: #F8FAFD;
 }
 
 .consent-box label {
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #728074;
+  color: #718096;
   font-size: 10px;
   line-height: 1.8;
   cursor: pointer;
@@ -980,7 +984,7 @@ textarea {
   width: 16px;
   height: 16px;
   margin-top: 2px;
-  accent-color: #315e50;
+  accent-color: #2478C8;
 }
 
 /* =========================================
@@ -998,7 +1002,7 @@ textarea {
   padding: 0 20px;
   border: 0;
   border-radius: 9px;
-  background: #203a30;
+  background: #F58220;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -1007,8 +1011,8 @@ textarea {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #315e50;
-  box-shadow: 0 9px 22px rgba(32, 58, 48, 0.16);
+  background: #E66F12;
+  box-shadow: 0 9px 22px rgba(245, 130, 32, 0.2);
   transform: translateY(-2px);
 }
 
@@ -1023,13 +1027,13 @@ textarea {
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.16);
   font-size: 17px;
 }
 
 .form-footer {
   margin: 13px 0 0;
-  color: #9aa49a;
+  color: #8998AA;
   font-size: 10px;
   line-height: 1.7;
   text-align: center;
@@ -1038,10 +1042,10 @@ textarea {
 .form-error {
   margin-top: 15px;
   padding: 12px;
-  border: 1px solid #f0d4d0;
+  border: 1px solid #F0D4D0;
   border-radius: 8px;
-  background: #fff6f4;
-  color: #b34c42;
+  background: #FFF6F4;
+  color: #B34C42;
   font-size: 11px;
 }
 
@@ -1057,7 +1061,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(14, 29, 22, 0.7);
+  background: rgba(16, 42, 76, 0.72);
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
@@ -1089,11 +1093,11 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #edf0eb;
+  border-bottom: 1px solid #EAF0F6;
 }
 
 .modal-header .eyebrow {
-  color: #47745e;
+  color: #2478C8;
 }
 
 .close-btn {
@@ -1103,14 +1107,14 @@ textarea {
   height: 35px;
   border: 0;
   border-radius: 8px;
-  background: #f1f5ef;
-  color: #536257;
+  background: #EAF2FA;
+  color: #173B67;
   font-size: 23px;
   cursor: pointer;
 }
 
 .close-btn:hover {
-  background: #e5eee1;
+  background: #DCEBFA;
 }
 
 .modal-body {
@@ -1124,9 +1128,9 @@ textarea {
   width: 65px;
   height: 65px;
   margin: 0 auto 22px;
-  border: 7px solid #eaf5e5;
+  border: 7px solid #FFF0E3;
   border-radius: 50%;
-  background: #47745e;
+  background: #F58220;
   color: #fff;
   font-size: 25px;
   font-weight: 800;
@@ -1134,7 +1138,7 @@ textarea {
 
 .modal-body h2 {
   margin: 0;
-  color: #20312d;
+  color: #173B67;
   font-size: 24px;
   font-weight: 800;
   line-height: 1.35;
@@ -1142,7 +1146,7 @@ textarea {
 
 .lab-details {
   margin: 12px 0;
-  color: #7d8a80;
+  color: #718096;
   font-size: 13px;
 }
 
@@ -1152,13 +1156,13 @@ textarea {
   gap: 8px;
   margin: 24px 0;
   padding: 17px;
-  border: 1px dashed #b7cbaa;
+  border: 1px dashed #A9C9E7;
   border-radius: 10px;
-  background: #f6faef;
+  background: #F4F8FD;
 }
 
 .reference-box span {
-  color: #849078;
+  color: #718096;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -1166,13 +1170,13 @@ textarea {
 }
 
 .reference-box strong {
-  color: #315e50;
+  color: #2478C8;
   font-size: 19px;
   letter-spacing: 1px;
 }
 
 .demo-disclaimer {
-  color: #929c91;
+  color: #8998AA;
   font-size: 11px;
   line-height: 1.8;
 }
@@ -1187,7 +1191,7 @@ textarea {
   padding: 0 18px;
   border: 0;
   border-radius: 9px;
-  background: #203a30;
+  background: #173B67;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -1196,7 +1200,7 @@ textarea {
 }
 
 .view-applications-btn:hover {
-  background: #315e50;
+  background: #102A4C;
 }
 
 /* =========================================
@@ -1366,6 +1370,15 @@ textarea {
   }
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid rgba(36, 120, 200, 0.45);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1373,5 +1386,6 @@ textarea {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

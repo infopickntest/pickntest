@@ -1,19 +1,21 @@
+// PRIMARY BRAND COLORS
+$primary: #173B67;
+$primary-dark: #102A4C;
+$accent: #2478C8;
+$accent-light: #EAF2FA;
+$orange: #F58220;
 
-$primary: #20312d;
-$primary-dark: #172722;
-$accent: #365f50;
-$accent-light: #eaf2ec;
-$lime: #d9f47b;
+// BACKGROUND COLORS
+$background: #F5F8FC;
+$white: #FFFFFF;
 
-$background: #f5f8f4;
-$white: #ffffff;
+// TEXT COLORS
+$text: #1D2D40;
+$muted: #718096;
 
-$text: #263a33;
-$muted: #75827b;
-
-$border: #e2e9e2;
-$shadow: rgba(31, 54, 43, 0.07);
-
+// BORDER & SHADOW
+$border: #E1EAF3;
+$shadow: rgba(23, 59, 103, 0.08);
 
 // ========================================
 // GLOBAL
@@ -29,7 +31,14 @@ $shadow: rgba(31, 54, 43, 0.07);
 *::after {
   box-sizing: border-box;
 }
-
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 35px $shadow;
+  border-radius: 20px;
+}
 .find-labs-section {
   position: relative;
   width: 100%;
