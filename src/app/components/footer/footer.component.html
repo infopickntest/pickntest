@@ -1,109 +1,231 @@
 
-<footer class="footer">
+<footer class="site-footer">
 
   <div class="footer-container">
 
     <!-- BRAND SECTION -->
-    <div class="footer-brand">
+    <div class="footer-column footer-brand">
 
-      <a
-        routerLink="/"
-        class="footer-logo"
-        aria-label="PickNTest Home"
-      >
-        PickNTest
-        <i class="fa-solid fa-arrow-up-right-from-square logo-arrow"></i>
+      <a routerLink="/" class="footer-logo" aria-label="PickNTest Home">
+        <img
+          src="/assets/logo/PickNTest Location Logo.png"
+          alt="PickNTest - Find, Compare and Test"
+          loading="lazy">
       </a>
 
-      <p class="tagline">
-        Better testing. Stronger foundations.
+      <p class="brand-description">
+        PickNTest connects customers with material testing laboratories.
+        Find testing services, compare options and request quotations
+        with confidence.
       </p>
 
-      <!-- SOCIAL MEDIA -->
       <div class="footer-social">
-
         <a
           *ngFor="let social of socialLinks"
           [href]="social.url"
-          class="social-link"
           target="_blank"
           rel="noopener noreferrer"
           [attr.aria-label]="social.name"
-          [title]="social.name"
-        >
+          [title]="social.name">
+
           <i [class]="social.icon"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-column">
+
+      <h3 class="footer-heading">Quick Links</h3>
+
+      <ul class="footer-links">
+        <li *ngFor="let link of footerLinks">
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+
+            <i class="fa-solid fa-angle-right"></i>
+            {{ link.label }}
+
+          </a>
+        </li>
+      </ul>
+
+    </div>
+
+    <!-- TESTING SERVICES -->
+    <div class="footer-column">
+
+      <h3 class="footer-heading">Testing Services</h3>
+
+      <ul class="footer-links">
+        <li *ngFor="let service of serviceLinks">
+          <a [routerLink]="service.path">
+            <i class="fa-solid fa-angle-right"></i>
+            {{ service.label }}
+          </a>
+        </li>
+      </ul>
+
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="footer-column">
+
+      <h3 class="footer-heading">Get In Touch</h3>
+
+      <ul class="contact-list">
+
+        <li>
+          <span class="contact-icon">
+            <i class="fa-regular fa-envelope"></i>
+          </span>
+
+          <div>
+            <small>Email Address</small>
+            <a href="mailto:hello@pickntest.com">
+              hello@pickntest.com
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <span class="contact-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+
+          <div>
+            <small>Our Location</small>
+            <span>Nagpur, Maharashtra, India</span>
+          </div>
+        </li>
+
+      </ul>
+
+      <a routerLink="/for-laboratories" class="lab-partner-link">
+        Partner With Us
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+    <!-- FULL WIDTH NEWSLETTER -->
+    <div class="newsletter-column">
+
+      <div class="newsletter-card">
+
+        <div class="newsletter-content">
+
+          <div class="newsletter-icon">
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+
+          <div>
+            <h3>Stay Connected With PickNTest</h3>
+
+            <p>
+              Get updates about material testing services,
+              industry insights and PickNTest announcements.
+            </p>
+          </div>
+
+        </div>
+
+        <form
+          class="newsletter-form"
+          (ngSubmit)="subscribeNewsletter()"
+          #newsletterForm="ngForm"
+          novalidate>
+
+          <label for="newsletter-email">
+            Your Email Address
+          </label>
+
+          <div class="newsletter-input-group">
+
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+              maxlength="254">
+
+            <button
+              type="submit"
+              [disabled]="isSubmitting">
+
+              <i class="fa-regular fa-paper-plane"></i>
+
+              {{ isSubmitting ? 'Please wait...' : 'Subscribe' }}
+
+            </button>
+
+          </div>
+
+          <p
+            *ngIf="newsletterMessage"
+            class="newsletter-message"
+            [class.success]="newsletterSuccess"
+            role="status"
+            aria-live="polite">
+
+            {{ newsletterMessage }}
+
+          </p>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+
+    <div class="footer-bottom-container">
+
+      <p class="copyright">
+        © {{ currentYear }} PickNTest. All Rights Reserved.
+      </p>
+
+      <div class="footer-bottom-links">
+
+        <a routerLink="/privacy-policy">
+          Privacy Policy
+        </a>
+
+        <a routerLink="/terms-and-conditions">
+          Terms &amp; Conditions
+        </a>
+
+        <a routerLink="/contact">
+          Contact Us
         </a>
 
       </div>
 
     </div>
 
-    <!-- FOOTER NAVIGATION -->
-    <nav
-      class="footer-navigation"
-      aria-label="Footer navigation"
-    >
-
-      <a
-        *ngFor="let link of footerLinks"
-        [routerLink]="link.path"
-      >
-        {{ link.label }}
-
-        <i class="fa-solid fa-arrow-right footer-link-arrow"></i>
-      </a>
-
-    </nav>
-
-    <!-- CONTACT INFORMATION -->
-    <div class="footer-info">
-
-      <h3>Get in Touch</h3>
-
-      <a
-        href="mailto:hello@pickntest.com"
-        class="footer-contact"
-      >
-        <i class="fa-solid fa-envelope"></i>
-
-        <span>hello@pickntest.com</span>
-
-        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-      </a>
-
-      <a
-        routerLink="/find-labs"
-        class="footer-contact"
-      >
-        <i class="fa-solid fa-location-dot"></i>
-
-        <span>Explore Laboratories</span>
-
-        <i class="fa-solid fa-arrow-right contact-arrow"></i>
-      </a>
-
-    </div>
-
   </div>
 
-  <!-- COPYRIGHT AND BACK TO TOP -->
-  <div class="footer-bottom">
+  <!-- BACK TO TOP -->
+  <button
+    type="button"
+    class="back-to-top"
+    [class.visible]="showBackToTop"
+    (click)="scrollToTop()"
+    aria-label="Back to top"
+    title="Back to top">
 
-    <p>
-      &copy; {{ currentYear }} PickNTest.
-      All rights reserved.
-    </p>
+    <i class="fa-solid fa-arrow-up"></i>
 
-    <button
-      type="button"
-      class="back-to-top"
-      (click)="scrollToTop()"
-      aria-label="Back to top"
-      title="Back to top"
-    >
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-  </div>
+  </button>
 
 </footer>
