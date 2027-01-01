@@ -14,6 +14,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FooterComponent } from './components/footer/footer.component';
 import { LabResultsComponent } from './pages/lab-results/lab-results.component';
 import { HeroComponent } from './components/hero/hero.component';
+import { CustomerEnquiryComponent } from './pages/customer-enquiry/customer-enquiry.component';
+import { HttpClientModule } from '@angular/common/http';
 
 
 
@@ -28,7 +30,8 @@ import { HeroComponent } from './components/hero/hero.component';
     MyRequestssComponent,
     LabResultsComponent,
     FooterComponent,
-    HeroComponent
+    HeroComponent,
+    CustomerEnquiryComponent
     
   ],
   imports: [
@@ -36,6 +39,7 @@ import { HeroComponent } from './components/hero/hero.component';
     RouterModule,
     CommonModule,
     FormsModule,
+    HttpClientModule,
     ReactiveFormsModule,
     AppRoutingModule
   ],

@@ -1,0 +1,176 @@
+
+<section class="enquiry-section">
+
+  <div class="enquiry-container">
+
+    <div class="enquiry-info">
+      <span class="small-heading">WE ARE HERE TO HELP</span>
+
+      <h1>Customer <span>Enquiry</span></h1>
+
+      <p>
+        Have questions about our diagnostic tests or health packages?
+        Send us your enquiry and our team will get back to you.
+      </p>
+
+      <div class="info-item">
+        <div class="info-icon">✉</div>
+        <div>
+          <h4>Email Support</h4>
+          <p>Contact our support team for assistance.</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">☎</div>
+        <div>
+          <h4>Customer Support</h4>
+          <p>We are happy to assist you.</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">♥</div>
+        <div>
+          <h4>Your Health Matters</h4>
+          <p>Get information about our diagnostic services.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="enquiry-card">
+
+      <h2>Send Your Enquiry</h2>
+      <p class="form-subtitle">
+        Please fill in the details below.
+      </p>
+
+      <div class="alert success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="alert error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="enquiryForm"
+            (ngSubmit)="submitEnquiry()">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Customer Name *</label>
+
+            <input type="text"
+                   formControlName="customerName"
+                   placeholder="Enter your full name">
+
+            <small *ngIf="f['customerName'].touched &&
+                          f['customerName'].errors">
+              Please enter at least 3 characters.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address *</label>
+
+            <input type="email"
+                   formControlName="email"
+                   placeholder="example@gmail.com">
+
+            <small *ngIf="f['email'].touched &&
+                          f['email'].errors">
+              Please enter a valid email address.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Mobile Number *</label>
+
+            <input type="tel"
+                   maxlength="10"
+                   formControlName="phone"
+                   placeholder="Enter 10-digit mobile number">
+
+            <small *ngIf="f['phone'].touched &&
+                          f['phone'].errors">
+              Enter a valid 10-digit mobile number.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Service Required *</label>
+
+            <select formControlName="service">
+              <option value="">Select a service</option>
+
+              <option *ngFor="let item of services"
+                      [value]="item">
+                {{ item }}
+              </option>
+            </select>
+
+            <small *ngIf="f['service'].touched &&
+                          f['service'].errors">
+              Please select a service.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>Subject *</label>
+
+          <input type="text"
+                 formControlName="subject"
+                 placeholder="Enter enquiry subject">
+
+          <small *ngIf="f['subject'].touched &&
+                        f['subject'].errors">
+            Subject is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message *</label>
+
+          <textarea rows="5"
+                    formControlName="message"
+                    placeholder="Write your enquiry here...">
+          </textarea>
+
+          <small *ngIf="f['message'].touched &&
+                        f['message'].errors">
+            Please enter at least 10 characters.
+          </small>
+        </div>
+
+        <div class="form-actions">
+
+          <button type="button"
+                  class="reset-btn"
+                  (click)="resetForm()">
+            Reset
+          </button>
+
+          <button type="submit"
+                  class="submit-btn"
+                  [disabled]="isSubmitting">
+
+            {{ isSubmitting ? 'Submitting...' : 'Submit Enquiry' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,13 +1,12 @@
+
 <div id="lab-results" class="lab-results-page">
   <div class="page-container">
 
-    <!-- Page Header -->
+    <!-- PAGE HEADER -->
     <div class="page-header">
       <div>
         <p class="eyebrow">YOUR LAB SHORTLIST</p>
-
         <h1>Suitable labs, side by side.</h1>
-
         <p class="subtitle">
           Compare capabilities, indicative cost and sample logistics
           before requesting a quote.
@@ -22,26 +21,21 @@
 
     <div class="content-layout">
 
-      <!-- Filter Sidebar -->
+      <!-- FILTER SIDEBAR -->
       <aside class="filter-sidebar">
         <div class="filter-heading">
           <h3>Refine your search</h3>
-
-          <button type="button" (click)="resetFilters()">
-            Reset
-          </button>
+          <button type="button" (click)="resetFilters()">Reset</button>
         </div>
 
         <div class="filter-group">
           <label for="material">Material category</label>
-
           <select
             id="material"
             [(ngModel)]="selectedMaterial"
             (ngModelChange)="applyFilters()"
           >
             <option value="">All materials</option>
-
             <option *ngFor="let item of materials" [value]="item">
               {{ item }}
             </option>
@@ -50,7 +44,6 @@
 
         <div class="filter-group">
           <label for="price">Indicative cost / unit</label>
-
           <select
             id="price"
             [(ngModel)]="selectedPrice"
@@ -101,14 +94,13 @@
         </div>
       </aside>
 
-      <!-- Main Results -->
+      <!-- MAIN RESULTS -->
       <main class="results-content">
         <div class="results-toolbar">
           <span>{{ filteredLabs.length }} demo labs in Nagpur</span>
 
           <div class="sort-box">
             <label for="sort">Sort by</label>
-
             <select
               id="sort"
               [(ngModel)]="sortBy"
@@ -123,16 +115,12 @@
           </div>
         </div>
 
-        <!-- Lab Cards -->
+        <!-- LAB CARDS -->
         <div class="labs-grid">
-          <article
-            class="lab-card"
-            *ngFor="let lab of filteredLabs"
-          >
+          <article class="lab-card" *ngFor="let lab of filteredLabs">
+
             <div class="card-top">
-              <div class="lab-avatar">
-                {{ lab.initials }}
-              </div>
+              <div class="lab-avatar">{{ lab.initials }}</div>
 
               <span
                 class="accreditation-badge"
@@ -152,9 +140,7 @@
             </p>
 
             <div class="material-tags">
-              <span
-                *ngFor="let material of lab.materials | slice:0:4"
-              >
+              <span *ngFor="let material of lab.materials | slice:0:4">
                 {{ material }}
               </span>
 
@@ -167,10 +153,7 @@
 
             <div class="lab-stats">
               <div class="price-info">
-                <span class="stat-label">
-                  INDICATIVE TEST PRICE
-                </span>
-
+                <span class="stat-label">INDICATIVE TEST PRICE</span>
                 <div class="price">
                   ₹{{ lab.price }}
                   <small>/ {{ lab.unit }}</small>
@@ -178,10 +161,7 @@
               </div>
 
               <div class="tat-info">
-                <span class="stat-label">
-                  REPORT TURNAROUND
-                </span>
-
+                <span class="stat-label">REPORT TURNAROUND</span>
                 <p>
                   {{ lab.tat }} working
                   {{ lab.tat === 1 ? 'day' : 'days' }}*
@@ -189,9 +169,7 @@
               </div>
             </div>
 
-            <p class="test-description">
-              {{ lab.testName }}
-            </p>
+            <p class="test-description">{{ lab.testName }}</p>
 
             <div class="card-actions">
               <label class="compare-checkbox">
@@ -203,7 +181,6 @@
                 Compare
               </label>
 
-              <!-- Opens the quote popup -->
               <button
                 class="quote-button"
                 type="button"
@@ -216,33 +193,21 @@
             </div>
 
             <div class="card-footer">
-              <a
-                href="#"
-                (click)="viewDetails($event, lab)"
-              >
+              <a href="#" (click)="viewDetails($event, lab)">
                 View lab &amp; test details
               </a>
 
               <span [class.no-pickup]="!lab.pickup">
-                {{ lab.pickup
-                  ? '✓ Pickup offered'
-                  : 'Drop-off only' }}
+                {{ lab.pickup ? '✓ Pickup offered' : 'Drop-off only' }}
               </span>
             </div>
           </article>
         </div>
 
-        <!-- Empty Results -->
-        <div
-          class="empty-state"
-          *ngIf="filteredLabs.length === 0"
-        >
+        <!-- EMPTY RESULTS -->
+        <div class="empty-state" *ngIf="filteredLabs.length === 0">
           <h3>No matching laboratories found</h3>
-
-          <p>
-            Try changing your filters to see more laboratories.
-          </p>
-
+          <p>Try changing your filters to see more laboratories.</p>
           <button type="button" (click)="resetFilters()">
             Clear filters
           </button>
@@ -260,7 +225,7 @@
   </div>
 </div>
 
-<!-- Compare Bottom Bar -->
+<!-- COMPARE BOTTOM BAR -->
 <div
   class="compare-bar"
   *ngIf="compareIds.length > 0 && !quoteOpen"
@@ -271,11 +236,7 @@
   </div>
 
   <div class="compare-actions">
-    <button
-      type="button"
-      class="clear-button"
-      (click)="clearCompare()"
-    >
+    <button type="button" class="clear-button" (click)="clearCompare()">
       Clear
     </button>
 
@@ -290,7 +251,7 @@
   </div>
 </div>
 
-<!-- Comparison Modal -->
+<!-- COMPARISON MODAL -->
 <div
   class="modal-backdrop"
   *ngIf="showComparison"
@@ -320,7 +281,6 @@
         <thead>
           <tr>
             <th scope="col">Details</th>
-
             <th scope="col" *ngFor="let lab of comparedLabs">
               {{ lab.name }}
             </th>
@@ -353,9 +313,7 @@
           <tr>
             <td>Accreditation</td>
             <td *ngFor="let lab of comparedLabs">
-              {{ lab.nabl
-                ? 'Declared NABL (demo)'
-                : 'Independent' }}
+              {{ lab.nabl ? 'Declared NABL (demo)' : 'Independent' }}
             </td>
           </tr>
 
@@ -379,12 +337,8 @@
 </div>
 
 <!-- REQUEST QUOTE MODAL -->
-<!-- Keep this outside the lab cards and comparison modal. -->
-<div
-  class="rq-backdrop"
-  *ngIf="quoteOpen"
-  (click)="closeQuote()"
->
+<div class="rq-backdrop" *ngIf="quoteOpen" (click)="closeQuote()">
+
   <section
     #quoteDialog
     class="rq-modal"
@@ -395,12 +349,10 @@
     (click)="$event.stopPropagation()"
     (keydown)="onQuoteKeydown($event)"
   >
+
     <header class="rq-header">
       <div>
-        <p class="rq-eyebrow">
-          SIMULATED TESTING REQUEST
-        </p>
-
+        <p class="rq-eyebrow">TESTING REQUEST</p>
         <h2 id="rq-title">Request a testing quote</h2>
 
         <p class="rq-lab">
@@ -413,6 +365,7 @@
         type="button"
         class="rq-close"
         aria-label="Close quote form"
+        [disabled]="paymentLoading"
         (click)="closeQuote()"
       >
         ×
@@ -420,10 +373,12 @@
     </header>
 
     <div class="rq-body">
+
+      <!-- FOUR STEP PROGRESS -->
       <ng-container *ngIf="!quoteCompleted">
 
-        <!-- Step indicator -->
         <ol class="rq-steps" aria-label="Request progress">
+
           <li
             [class.active]="quoteStep === 1"
             [attr.aria-current]="quoteStep === 1 ? 'step' : null"
@@ -444,6 +399,14 @@
           >
             3. Review
           </li>
+
+          <li
+            [class.active]="quoteStep === 4"
+            [attr.aria-current]="quoteStep === 4 ? 'step' : null"
+          >
+            4. Payment
+          </li>
+
         </ol>
 
         <!-- STEP 1: TEST AND SAMPLES -->
@@ -452,6 +415,7 @@
           #sampleForm="ngForm"
           (ngSubmit)="nextQuoteStep(sampleForm)"
         >
+
           <div class="rq-field">
             <label for="rq-test">Test required *</label>
 
@@ -473,6 +437,7 @@
           </div>
 
           <div class="rq-grid">
+
             <div class="rq-field">
               <label for="rq-quantity">
                 Quantity ({{ selectedQuoteLab?.unit }}) *
@@ -525,12 +490,11 @@
                 Select a preferred date.
               </small>
             </div>
+
           </div>
 
           <div class="rq-field">
-            <label for="rq-logistics">
-              Sample logistics *
-            </label>
+            <label for="rq-logistics">Sample logistics *</label>
 
             <select
               id="rq-logistics"
@@ -551,8 +515,7 @@
             </select>
 
             <small>
-              For on-site tests, choose a visit date. Availability
-              requires laboratory confirmation in a live service.
+              Availability requires laboratory confirmation.
             </small>
           </div>
 
@@ -571,7 +534,6 @@
 
             <div class="rq-cost-row">
               <span>Pickup / travel</span>
-
               <span>
                 {{ quoteData.logistics === 'pickup'
                   ? 'To be quoted'
@@ -581,15 +543,14 @@
 
             <div class="rq-cost-row rq-total">
               <span>Estimated base cost</span>
-
               <strong>
                 ₹{{ quoteTotal | number:'1.0-0' }}
               </strong>
             </div>
 
             <small>
-              Illustrative only. GST, sample preparation, pickup and
-              travel are excluded. No payment is collected.
+              GST, sample preparation, pickup and travel are excluded.
+              Final price is subject to backend confirmation.
             </small>
           </div>
 
@@ -597,9 +558,6 @@
             Indicative report turnaround:
             {{ selectedQuoteLab?.tat }} working
             {{ selectedQuoteLab?.tat === 1 ? 'day' : 'days' }}.
-            Confirm the reporting schedule and required test age
-            with the laboratory. Curing and preparation may take
-            additional time.
           </p>
 
           <footer class="rq-actions">
@@ -615,6 +573,7 @@
               Continue ↗
             </button>
           </footer>
+
         </form>
 
         <!-- STEP 2: PROJECT AND CONTACT -->
@@ -623,10 +582,9 @@
           #contactForm="ngForm"
           (ngSubmit)="nextQuoteStep(contactForm)"
         >
+
           <div class="rq-field">
-            <label for="rq-project">
-              Project / company
-            </label>
+            <label for="rq-project">Project / company</label>
 
             <input
               id="rq-project"
@@ -638,9 +596,7 @@
           </div>
 
           <div class="rq-field">
-            <label for="rq-location">
-              Project location *
-            </label>
+            <label for="rq-location">Project location *</label>
 
             <input
               id="rq-location"
@@ -654,6 +610,7 @@
           </div>
 
           <div class="rq-grid">
+
             <div class="rq-field">
               <label for="rq-name">Full name *</label>
 
@@ -669,9 +626,7 @@
             </div>
 
             <div class="rq-field">
-              <label for="rq-phone">
-                Mobile number *
-              </label>
+              <label for="rq-phone">Mobile number *</label>
 
               <input
                 id="rq-phone"
@@ -685,12 +640,11 @@
                 required
               />
             </div>
+
           </div>
 
           <div class="rq-field">
-            <label for="rq-email">
-              Email address
-            </label>
+            <label for="rq-email">Email address</label>
 
             <input
               id="rq-email"
@@ -707,8 +661,7 @@
             role="alert"
             *ngIf="contactForm.submitted && contactForm.invalid"
           >
-            Complete all required fields. Enter a valid 10-digit
-            Indian mobile number and check your email if provided.
+            Complete all required fields and check your contact details.
           </p>
 
           <footer class="rq-actions">
@@ -724,13 +677,16 @@
               Review request ↗
             </button>
           </footer>
+
         </form>
 
         <!-- STEP 3: REVIEW -->
         <div *ngIf="quoteStep === 3">
+
           <h3>Review your request</h3>
 
           <dl class="rq-review">
+
             <div>
               <dt>Laboratory</dt>
               <dd>{{ selectedQuoteLab?.name }}</dd>
@@ -744,8 +700,7 @@
             <div>
               <dt>Quantity</dt>
               <dd>
-                {{ quoteData.quantity }}
-                {{ selectedQuoteLab?.unit }}
+                {{ quoteData.quantity }} {{ selectedQuoteLab?.unit }}
               </dd>
             </div>
 
@@ -790,15 +745,14 @@
 
             <div>
               <dt>Estimated base cost</dt>
-              <dd>
-                ₹{{ quoteTotal | number:'1.0-0' }}
-              </dd>
+              <dd>₹{{ quoteTotal | number:'1.0-0' }}</dd>
             </div>
+
           </dl>
 
           <p class="rq-note">
-            This is a simulated request. No laboratory is contacted
-            and no payment is collected.
+            Please check your details before continuing to payment.
+            The final amount will be calculated by the server.
           </p>
 
           <footer class="rq-actions">
@@ -813,25 +767,139 @@
             <button
               type="button"
               class="rq-primary"
-              (click)="completeQuote()"
+              (click)="setQuoteStep(4)"
             >
-              Complete demo request ↗
+              Continue to payment ↗
             </button>
           </footer>
+
         </div>
+
+        <!-- STEP 4: PAYMENT -->
+        <div *ngIf="quoteStep === 4" class="rq-payment">
+
+          <h3>Complete your payment</h3>
+
+          <p class="rq-note">
+            Review your selected laboratory and estimated base cost.
+            Your final payable amount will be confirmed by the server.
+          </p>
+
+          <div class="rq-estimate">
+            <div class="rq-cost-row">
+              <span>Selected laboratory</span>
+              <strong>{{ selectedQuoteLab?.name }}</strong>
+            </div>
+
+            <div class="rq-cost-row">
+              <span>Test</span>
+              <strong>{{ quoteData.testName }}</strong>
+            </div>
+
+            <div class="rq-cost-row">
+              <span>Quantity</span>
+              <strong>
+                {{ quoteData.quantity }} {{ selectedQuoteLab?.unit }}
+              </strong>
+            </div>
+
+            <div class="rq-cost-row rq-total">
+              <span>Estimated base cost</span>
+              <strong>
+                ₹{{ quoteTotal | number:'1.0-0' }}
+              </strong>
+            </div>
+          </div>
+
+          <div
+            class="rq-error"
+            role="alert"
+            *ngIf="paymentError"
+          >
+            {{ paymentError }}
+          </div>
+
+          <div
+            class="rq-note"
+            *ngIf="paymentLoading"
+            role="status"
+          >
+            Processing payment request. Please wait...
+          </div>
+
+          <p class="rq-note">
+            Secure checkout powered by Razorpay. Available payment
+            methods will be shown at checkout.
+          </p>
+
+          <footer class="rq-actions">
+
+            <button
+              type="button"
+              class="rq-secondary"
+              [disabled]="paymentLoading"
+              (click)="setQuoteStep(3)"
+            >
+              ← Back
+            </button>
+
+            <button
+              type="button"
+              class="rq-primary"
+              [disabled]="paymentLoading || paymentSuccess"
+              (click)="payWithRazorpay()"
+            >
+              {{ paymentLoading
+                ? 'Please wait...'
+                : 'Pay securely ↗' }}
+            </button>
+
+          </footer>
+
+        </div>
+
       </ng-container>
 
-      <!-- DEMO COMPLETION -->
+      <!-- PAYMENT SUCCESS -->
       <div
-        *ngIf="quoteCompleted"
+        *ngIf="quoteCompleted && paymentSuccess"
         class="rq-success"
         role="status"
       >
-        <h3>Demo request completed ✓</h3>
+
+        <h3>Payment successful ✓</h3>
 
         <p>
-          Your form for {{ selectedQuoteLab?.name }} is complete.
-          No request has been sent or saved.
+          Your payment has been verified successfully.
+        </p>
+
+        <div class="rq-review">
+          <div>
+            <dt>Laboratory</dt>
+            <dd>{{ selectedQuoteLab?.name }}</dd>
+          </div>
+
+          <div>
+            <dt>Payment ID</dt>
+            <dd>{{ paymentId }}</dd>
+          </div>
+
+          <div>
+            <dt>Order ID</dt>
+            <dd>{{ paymentOrderId }}</dd>
+          </div>
+
+          <div>
+            <dt>Quantity</dt>
+            <dd>
+              {{ quoteData.quantity }} {{ selectedQuoteLab?.unit }}
+            </dd>
+          </div>
+        </div>
+
+        <p class="rq-note">
+          Payment verification succeeded. Your enquiry details
+          should also be saved by the backend.
         </p>
 
         <button
@@ -841,7 +909,9 @@
         >
           Done
         </button>
+
       </div>
+
     </div>
   </section>
 </div>

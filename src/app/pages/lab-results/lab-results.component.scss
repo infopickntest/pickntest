@@ -104,6 +104,11 @@ $shadow: rgba(23, 59, 103, 0.08);
   -webkit-backdrop-filter: blur(8px);
 }
 
+
+// ==========================================
+// Global styles
+// ==========================================
+
 :host {
   display: block;
   color: $primary;
@@ -155,6 +160,7 @@ input[type='checkbox'] {
   flex-shrink: 0;
   accent-color: $accent;
 }
+
 
 // ==========================================
 // Page and heading
@@ -225,6 +231,7 @@ input[type='checkbox'] {
     text-decoration: underline;
   }
 }
+
 
 // ==========================================
 // Main layout and filters
@@ -328,6 +335,7 @@ input[type='checkbox'] {
   line-height: 1.8;
 }
 
+
 // ==========================================
 // Toolbar and results
 // ==========================================
@@ -376,6 +384,7 @@ input[type='checkbox'] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
+
 
 // ==========================================
 // Lab cards
@@ -618,6 +627,7 @@ input[type='checkbox'] {
   }
 }
 
+
 // ==========================================
 // Floating comparison bar
 // ==========================================
@@ -679,6 +689,7 @@ input[type='checkbox'] {
   color: $primary;
 }
 
+
 // ==========================================
 // Dialog backdrops
 // ==========================================
@@ -703,6 +714,7 @@ input[type='checkbox'] {
 .rq-backdrop {
   z-index: 1100;
 }
+
 
 // ==========================================
 // Comparison dialog
@@ -780,6 +792,7 @@ input[type='checkbox'] {
     font-weight: 600;
   }
 }
+
 
 // ==========================================
 // Quote dialog
@@ -864,13 +877,14 @@ input[type='checkbox'] {
   }
 }
 
+
 // ==========================================
-// Quote progress
+// Four-step quote progress
 // ==========================================
 
 .rq-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 0 0 26px;
   padding: 0;
@@ -894,6 +908,7 @@ input[type='checkbox'] {
     }
   }
 }
+
 
 // ==========================================
 // Quote fields and validation
@@ -974,6 +989,7 @@ input[type='checkbox'] {
   line-height: 1.7;
 }
 
+
 // ==========================================
 // Quote estimate
 // ==========================================
@@ -1020,10 +1036,15 @@ input[type='checkbox'] {
 
 .rq-note {
   margin: 18px 0;
+  padding: 12px;
+  border: 1px solid rgba(245, 130, 32, 0.2);
+  border-radius: 8px;
+  background: #FFF7ED;
   color: $muted;
   font-size: 12px;
   line-height: 1.8;
 }
+
 
 // ==========================================
 // Quote buttons
@@ -1070,6 +1091,7 @@ input[type='checkbox'] {
     background: $light;
   }
 }
+
 
 // ==========================================
 // Quote review and success
@@ -1119,7 +1141,58 @@ input[type='checkbox'] {
     font-size: 14px;
     line-height: 1.8;
   }
+
+  .rq-review {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid $border;
+    border-radius: 10px;
+    background: $light;
+    text-align: left;
+  }
+
+  .rq-primary {
+    min-width: 150px;
+  }
 }
+
+
+// ==========================================
+// Razorpay payment screen
+// ==========================================
+
+.rq-payment {
+  h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .rq-estimate {
+    margin: 20px 0;
+  }
+
+  .rq-primary {
+    background: $accent;
+    border-color: $accent;
+
+    &:hover:not(:disabled) {
+      background: darken($accent, 7%);
+    }
+  }
+
+  .rq-error {
+    display: block;
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid rgba(179, 52, 52, 0.2);
+    border-radius: 7px;
+    background: #fff1f1;
+    color: $error;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
 
 // ==========================================
 // Tablet
@@ -1150,6 +1223,7 @@ input[type='checkbox'] {
     align-items: flex-start;
   }
 }
+
 
 // ==========================================
 // Mobile
@@ -1241,6 +1315,7 @@ input[type='checkbox'] {
   }
 
   .rq-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px;
 
     li {
@@ -1254,6 +1329,11 @@ input[type='checkbox'] {
     gap: 5px;
   }
 }
+
+
+// ==========================================
+// Small mobile
+// ==========================================
 
 @media (max-width: 420px) {
   .lab-card {
@@ -1318,9 +1398,18 @@ input[type='checkbox'] {
   }
 }
 
+
+// ==========================================
+// Accessibility: reduced motion
+// ==========================================
+
 @media (prefers-reduced-motion: reduce) {
   button,
   .lab-card {
     transition: none;
+  }
+
+  .lab-card:hover {
+    transform: none;
   }
 }
